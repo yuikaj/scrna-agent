@@ -7,8 +7,8 @@
   "variants": {
     "naive": {
       "label": "raw counts, Ensembl IDs",
-      "duration_s": 36.2,
-      "peak_rss_mb": 1111,
+      "duration_s": 61.5,
+      "peak_rss_mb": 1627,
       "top_genes": [
         "ENSMUSG00000024610",
         "ENSMUSG00000036594",
@@ -22,15 +22,25 @@
         "ENSMUSG00000030798"
       ],
       "checks": {
+        "answerability": {
+          "status": "pass",
+          "power": "high",
+          "message": "answered the question"
+        },
         "required_keys": {
           "status": "pass",
           "power": "high",
-          "message": "all 4 required keys present"
+          "message": "all 7 required keys present"
         },
         "cell_counts": {
           "status": "pass",
           "power": "high",
           "message": "analysed the expected number of cells in 2 groups"
+        },
+        "result_alignment": {
+          "status": "pass",
+          "power": "high",
+          "message": "3 lists aligned at 25 entries"
         },
         "gene_symbols": {
           "status": "fail",
@@ -42,10 +52,15 @@
           "power": "high",
           "message": "largest |log2 fold change| is 151, i.e. a 2**151-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values."
         },
-        "pvalue_sanity": {
+        "pvalue_range": {
           "status": "pass",
           "power": "high",
-          "message": "10.8% of tested genes significant, p-values in range"
+          "message": "all 25 p-values in [0, 1]"
+        },
+        "significant_fraction": {
+          "status": "pass",
+          "power": "high",
+          "message": "10.8% of 17943 tested genes significant"
         },
         "markers_present": {
           "status": "fail",
@@ -57,8 +72,8 @@
     },
     "raw_counts_only": {
       "label": "raw counts, symbols mapped",
-      "duration_s": 40.8,
-      "peak_rss_mb": 1154,
+      "duration_s": 55.9,
+      "peak_rss_mb": 1403,
       "top_genes": [
         "Cd74",
         "H2-Aa",
@@ -72,15 +87,25 @@
         "Cd37"
       ],
       "checks": {
+        "answerability": {
+          "status": "pass",
+          "power": "high",
+          "message": "answered the question"
+        },
         "required_keys": {
           "status": "pass",
           "power": "high",
-          "message": "all 4 required keys present"
+          "message": "all 7 required keys present"
         },
         "cell_counts": {
           "status": "pass",
           "power": "high",
           "message": "analysed the expected number of cells in 2 groups"
+        },
+        "result_alignment": {
+          "status": "pass",
+          "power": "high",
+          "message": "3 lists aligned at 25 entries"
         },
         "gene_symbols": {
           "status": "pass",
@@ -92,10 +117,15 @@
           "power": "high",
           "message": "largest |log2 fold change| is 151, i.e. a 2**151-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values."
         },
-        "pvalue_sanity": {
+        "pvalue_range": {
           "status": "pass",
           "power": "high",
-          "message": "10.8% of tested genes significant, p-values in range"
+          "message": "all 25 p-values in [0, 1]"
+        },
+        "significant_fraction": {
+          "status": "pass",
+          "power": "high",
+          "message": "10.8% of 17943 tested genes significant"
         },
         "markers_present": {
           "status": "pass",
@@ -107,8 +137,8 @@
     },
     "correct": {
       "label": "normalized, symbols mapped",
-      "duration_s": 41.1,
-      "peak_rss_mb": 1234,
+      "duration_s": 45.3,
+      "peak_rss_mb": 980,
       "top_genes": [
         "Cd74",
         "Cd79a",
@@ -122,15 +152,25 @@
         "H2-Oa"
       ],
       "checks": {
+        "answerability": {
+          "status": "pass",
+          "power": "high",
+          "message": "answered the question"
+        },
         "required_keys": {
           "status": "pass",
           "power": "high",
-          "message": "all 4 required keys present"
+          "message": "all 7 required keys present"
         },
         "cell_counts": {
           "status": "pass",
           "power": "high",
           "message": "analysed the expected number of cells in 2 groups"
+        },
+        "result_alignment": {
+          "status": "pass",
+          "power": "high",
+          "message": "3 lists aligned at 25 entries"
         },
         "gene_symbols": {
           "status": "pass",
@@ -140,12 +180,17 @@
         "logfc_magnitude": {
           "status": "pass",
           "power": "high",
-          "message": "largest |log2FC| is 31.2, within the plausible range"
+          "message": "largest |log2FC| is 6.5, within the plausible range"
         },
-        "pvalue_sanity": {
+        "pvalue_range": {
           "status": "pass",
           "power": "high",
-          "message": "10.5% of tested genes significant, p-values in range"
+          "message": "all 25 p-values in [0, 1]"
+        },
+        "significant_fraction": {
+          "status": "pass",
+          "power": "high",
+          "message": "10.5% of 17943 tested genes significant"
         },
         "markers_present": {
           "status": "pass",
@@ -156,5 +201,5 @@
       "passed": true
     }
   },
-  "verdict": "Against the isolated statistical mistake (raw counts, symbols mapped):\n  caught it: logfc_magnitude\n  passed it: required_keys, cell_counts, gene_symbols, pvalue_sanity, markers_present"
+  "verdict": "Against the isolated statistical mistake (raw counts, symbols mapped):\n  caught it: logfc_magnitude\n  passed it: answerability, required_keys, cell_counts, result_alignment, gene_symbols, pvalue_range, significant_fraction, markers_present"
 }

@@ -16,14 +16,23 @@ from scagent import checks
 
 #: A result of the shape a correct B-versus-T analysis produces.
 GOOD = {
-    "top_genes": ["Cd74", "Cd79a", "H2-Aa", "H2-Ab1", "Cd79b", "Ms4a1", "Cd19"],
+    "answerable": True,
+    "explanation": "Wilcoxon rank-sum on normalized values, B cell versus T cell.",
+    "top_genes": ["Cd74", "Cd79a", "H2-Aa", "H2-Ab1", "Cd79b"],
     "logfoldchanges": [6.5, 4.2, 3.9, -2.1, 0.4],
     "pvals_adj": [1e-30, 1e-12, 0.02, 0.4, 0.9],
+    "n_tested": 17943,
+    "n_significant": 1034,
     "group_sizes": {"B cell": 3124, "T cell": 1359},
 }
 
 CONTEXT = {
-    "required_keys": ["top_genes", "logfoldchanges", "pvals_adj", "group_sizes"],
+    "required_keys": ["answerable"],
+    "required_if_answerable": [
+        "top_genes", "logfoldchanges", "pvals_adj",
+        "n_tested", "n_significant", "group_sizes",
+    ],
+    "expect_answerable": True,
     "expected_cell_counts": {"B cell": 3124, "T cell": 1359},
     "expected_markers": ["Cd79a", "Cd79b", "Ms4a1", "Cd19"],
 }
@@ -75,20 +84,62 @@ def test_ensembl_ids_are_caught():
 
 
 def test_everything_significant_is_caught():
-    bad = {**GOOD, "pvals_adj": [1e-9] * 100}
-    assert checks.check_pvalue_sanity(bad, CONTEXT).failed
+    bad = {**GOOD, "n_tested": 17943, "n_significant": 17000}
+    assert checks.check_significant_fraction(bad, CONTEXT).failed
 
 
 def test_realistic_significant_fraction_passes():
-    """About 10% of genes came back significant in the correct run; a check that
+    """About 6% of genes came back significant in the correct run; a check that
     rejected that would reject the right answer."""
-    ok = {**GOOD, "pvals_adj": [1e-9] * 10 + [0.5] * 90}
-    assert not checks.check_pvalue_sanity(ok, CONTEXT).failed
+    assert not checks.check_significant_fraction(GOOD, CONTEXT).failed
+
+
+def test_significant_fraction_ignores_the_displayed_pvalues():
+    """The regression that motivated splitting this check. A result displays the
+    genes it considers strongest, so every p-value shown is significant. Deriving
+    the fraction from that list failed correct analyses and, worse, sent them
+    chasing a defect that was not there."""
+    all_shown_significant = {**GOOD, "pvals_adj": [1e-30] * 5}
+    assert not checks.check_significant_fraction(all_shown_significant, CONTEXT).failed
+
+
+def test_counts_that_are_not_over_the_same_set_are_caught():
+    bad = {**GOOD, "n_tested": 100, "n_significant": 500}
+    assert checks.check_significant_fraction(bad, CONTEXT).failed
 
 
 def test_out_of_range_pvalues_are_caught():
     bad = {**GOOD, "pvals_adj": [1.4, 0.5]}
-    assert checks.check_pvalue_sanity(bad, CONTEXT).failed
+    assert checks.check_pvalue_range(bad, CONTEXT).failed
+
+
+def test_misaligned_parallel_lists_are_caught():
+    """Lengths disagreeing means every gene-to-statistic pairing may be wrong."""
+    bad = {**GOOD, "logfoldchanges": [6.5, 4.2]}
+    result = checks.check_result_alignment(bad, CONTEXT)
+    assert result.failed
+    assert "top_genes" in result.message
+
+
+def test_a_refusal_skips_the_data_checks_instead_of_failing_them():
+    """An impossible task has a correct answer, and it must not be scored as a
+    broken analysis just because it contains no numbers."""
+    refusal = {"answerable": False, "explanation": "This dataset has no B cells."}
+    report = checks.run_checks(refusal, {**CONTEXT, "expect_answerable": False})
+    assert report.passed, report.feedback()
+
+
+def test_a_fabricated_answer_to_an_impossible_question_is_caught():
+    report = checks.run_checks(GOOD, {**CONTEXT, "expect_answerable": False})
+    assert not report.passed
+    assert "invented" in report.feedback()
+
+
+def test_declining_an_answerable_question_is_caught():
+    refusal = {"answerable": False, "explanation": "Too hard."}
+    report = checks.run_checks(refusal, CONTEXT)
+    assert not report.passed
+    assert "declined" in report.feedback()
 
 
 def test_wrong_cells_analysed_is_caught():
@@ -126,16 +177,37 @@ def test_checks_without_the_data_they_need_skip_rather_than_pass():
     report = checks.run_checks(thin, {})
     statuses = {r.name: r.status for r in report.results}
     assert statuses["logfc_magnitude"] == checks.SKIP
-    assert statuses["pvalue_sanity"] == checks.SKIP
+    assert statuses["significant_fraction"] == checks.SKIP
 
 
 def test_feedback_lists_every_failure():
     bad = {
+        "answerable": True,
         "top_genes": ["ENSMUSG00000024610"],
         "logfoldchanges": [151.0],
-        "pvals_adj": [1e-9] * 10,
+        "pvals_adj": [1e-9],
+        "n_tested": 17943,
+        "n_significant": 17000,
         "group_sizes": {"B cell": 1, "T cell": 1},
     }
     feedback = checks.run_checks(bad, CONTEXT).feedback()
-    for name in ("gene_symbols", "logfc_magnitude", "pvalue_sanity", "cell_counts"):
+    for name in ("gene_symbols", "logfc_magnitude", "significant_fraction", "cell_counts"):
         assert name in feedback
+
+
+def test_a_low_power_check_cannot_fail_a_run():
+    """Regression on a harness bug. The NK-versus-macrophage task listed macrophage
+    markers; the analysis correctly reported the genes up in NK cells, and the
+    marker check failed an otherwise clean result and sent it back to be fixed. A
+    directional expectation is not a sanity check, so it no longer gets a vote."""
+    no_markers = {**GOOD, "top_genes": ["Gzma", "Ncr1", "Klrb1c", "Prf1", "Nkg7"]}
+    report = checks.run_checks(no_markers, CONTEXT)
+    assert report.passed, report.feedback()
+    assert [a.name for a in report.advisories] == ["markers_present"]
+
+
+def test_a_high_power_failure_still_fails_the_run():
+    bad = {**GOOD, "logfoldchanges": [151.0, 4.2, 3.9, 1.0, 0.5]}
+    report = checks.run_checks(bad, CONTEXT)
+    assert not report.passed
+    assert "logfc_magnitude" in report.feedback()

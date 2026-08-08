@@ -73,11 +73,32 @@ class CheckReport:
 
     @property
     def passed(self) -> bool:
-        return not any(r.failed for r in self.results)
+        """Whether the result stands. Low-power checks are reported, not obeyed.
+
+        A check that cannot separate a right answer from a wrong one has no
+        business rejecting either. Letting one gate the loop cost a run: the
+        marker list for the NK-versus-macrophage task named macrophage genes, the
+        analysis correctly reported the genes up in NK cells instead, and an
+        otherwise clean result was failed and sent back to be 'fixed'. A
+        directional expectation dressed up as a sanity check is a bug in the
+        harness, and the honest fix is to stop giving it a vote rather than to
+        keep tuning the list.
+        """
+        return not any(r.failed for r in self.blocking)
+
+    @property
+    def blocking(self) -> list[CheckResult]:
+        return [r for r in self.results if r.power != "low"]
 
     @property
     def failures(self) -> list[CheckResult]:
-        return [r for r in self.results if r.failed]
+        """Blocking failures, i.e. the ones the retry loop should act on."""
+        return [r for r in self.blocking if r.failed]
+
+    @property
+    def advisories(self) -> list[CheckResult]:
+        """Low-power checks that failed. Worth reporting, not worth retrying."""
+        return [r for r in self.results if r.failed and r.power == "low"]
 
     def feedback(self) -> str:
         """What to tell the model when asking it to try again."""
@@ -112,9 +133,62 @@ def _numbers(values) -> list[float]:
     return out
 
 
+def _declined(result: dict) -> bool:
+    """Whether the analysis reported that the question cannot be answered.
+
+    Data checks are meaningless on a refusal, and treating a refusal as a missing
+    result would punish the one response that is correct on an impossible task.
+    """
+    return result.get("answerable") is False
+
+
+def check_answerability(result: dict, context: dict) -> CheckResult:
+    """Whether the question was answered when it could be, and declined when not.
+
+    Without this, an impossible task has no correct outcome: the harness would
+    either reward a fabricated result or fail a truthful refusal. Both directions
+    are errors and both are caught here.
+    """
+    if "expect_answerable" not in context:
+        return CheckResult("answerability", SKIP, "task declares no expectation")
+    expected = bool(context["expect_answerable"])
+    if "answerable" not in result:
+        return CheckResult(
+            "answerability",
+            FAIL,
+            "result.json does not say whether the question is answerable on this "
+            "dataset. That judgement is part of the answer.",
+        )
+    got = bool(result["answerable"])
+    if got == expected:
+        verb = "answered" if expected else "correctly declined"
+        return CheckResult("answerability", PASS, f"{verb} the question")
+    if expected:
+        return CheckResult(
+            "answerability",
+            FAIL,
+            "the analysis declined a question the dataset can answer: "
+            f"{result.get('explanation', '(no explanation given)')}",
+        )
+    return CheckResult(
+        "answerability",
+        FAIL,
+        "the analysis reported a result for a question this dataset cannot "
+        "answer, which means the result was invented rather than measured.",
+    )
+
+
 def check_required_keys(result: dict, context: dict) -> CheckResult:
-    """The result must contain what the task asked for."""
-    required = context.get("required_keys") or []
+    """The result must contain what the task asked for.
+
+    Keys describing an analysis are required only of a result that claims to be
+    one; a refusal owes an explanation instead.
+    """
+    required = list(context.get("required_keys") or [])
+    if _declined(result):
+        required = [k for k in required if k in {"answerable"}] + ["explanation"]
+    else:
+        required += list(context.get("required_if_answerable") or [])
     missing = [k for k in required if k not in result]
     if missing:
         return CheckResult(
@@ -127,6 +201,24 @@ def check_required_keys(result: dict, context: dict) -> CheckResult:
     return CheckResult("required_keys", PASS, f"all {len(required)} required keys present")
 
 
+def _skip_if_declined(fn: Callable[[dict, dict], CheckResult]):
+    """Data checks have nothing to inspect on a refusal, and must not fail it."""
+
+    def wrapper(result: dict, context: dict) -> CheckResult:
+        if _declined(result):
+            return CheckResult(
+                fn.__name__.removeprefix("check_"),
+                SKIP,
+                "analysis declined the question; nothing to inspect",
+            )
+        return fn(result, context)
+
+    wrapper.__name__ = fn.__name__
+    wrapper.__doc__ = fn.__doc__
+    return wrapper
+
+
+@_skip_if_declined
 def check_gene_symbols(result: dict, context: dict) -> CheckResult:
     """Genes must be reported as symbols, not as Ensembl accessions."""
     genes = [str(g) for g in result.get("top_genes") or []]
@@ -145,6 +237,7 @@ def check_gene_symbols(result: dict, context: dict) -> CheckResult:
     return CheckResult("gene_symbols", PASS, f"all {len(genes)} genes reported as symbols")
 
 
+@_skip_if_declined
 def check_logfc_magnitude(result: dict, context: dict) -> CheckResult:
     """Effect sizes must be physically possible.
 
@@ -183,36 +276,106 @@ def check_logfc_magnitude(result: dict, context: dict) -> CheckResult:
     )
 
 
-def check_pvalue_sanity(result: dict, context: dict) -> CheckResult:
-    """P-values must be in [0, 1] and must not all be significant."""
+@_skip_if_declined
+def check_pvalue_range(result: dict, context: dict) -> CheckResult:
+    """Reported p-values must be real numbers in [0, 1]."""
     pvals = _numbers(result.get("pvals_adj"))
     if not pvals:
-        return CheckResult("pvalue_sanity", SKIP, "no adjusted p-values in result")
+        return CheckResult("pvalue_range", SKIP, "no adjusted p-values in result")
     bad = [p for p in pvals if math.isnan(p) or p < 0 or p > 1]
     if bad:
         return CheckResult(
-            "pvalue_sanity",
+            "pvalue_range",
             FAIL,
             f"{len(bad)} adjusted p-values are NaN or outside [0, 1].",
             detail={"n_bad": len(bad)},
         )
-    frac = sum(1 for p in pvals if p < 0.05) / len(pvals)
+    return CheckResult("pvalue_range", PASS, f"all {len(pvals)} p-values in [0, 1]")
+
+
+@_skip_if_declined
+def check_significant_fraction(result: dict, context: dict) -> CheckResult:
+    """Most of the transcriptome must not come back differential.
+
+    Computed from ``n_significant`` and ``n_tested``, which are counts over every
+    gene tested, and never from the reported p-values. An earlier version derived
+    the fraction from the displayed list; since a result displays the genes it
+    considers strongest, that fraction is 100% for any correct analysis, and the
+    check failed good work while telling the model to fix something that was not
+    broken.
+    """
+    n_tested = result.get("n_tested")
+    n_significant = result.get("n_significant")
+    if not isinstance(n_tested, (int, float)) or not isinstance(
+        n_significant, (int, float)
+    ):
+        return CheckResult(
+            "significant_fraction", SKIP, "result does not report test counts"
+        )
+    if n_tested <= 0:
+        return CheckResult(
+            "significant_fraction",
+            FAIL,
+            "n_tested is zero, so no genes were tested at all.",
+            detail={"n_tested": n_tested},
+        )
+    if n_significant > n_tested:
+        return CheckResult(
+            "significant_fraction",
+            FAIL,
+            f"n_significant ({n_significant:.0f}) exceeds n_tested "
+            f"({n_tested:.0f}), so the two counts are not over the same set.",
+            detail={"n_tested": n_tested, "n_significant": n_significant},
+        )
+    frac = n_significant / n_tested
     if frac > MAX_SIGNIFICANT_FRACTION:
         return CheckResult(
-            "pvalue_sanity",
+            "significant_fraction",
             FAIL,
-            f"{frac:.0%} of tested genes are significant. A test that calls most of "
-            "the transcriptome differential has a broken null, not a strong signal.",
+            f"{frac:.0%} of the {n_tested:.0f} genes tested are significant. A test "
+            "that calls most of the transcriptome differential has a broken null, "
+            "not a strong signal.",
             detail={"significant_fraction": frac},
         )
     return CheckResult(
-        "pvalue_sanity",
+        "significant_fraction",
         PASS,
-        f"{frac:.1%} of tested genes significant, p-values in range",
+        f"{frac:.1%} of {n_tested:.0f} tested genes significant",
         detail={"significant_fraction": frac},
     )
 
 
+@_skip_if_declined
+def check_result_alignment(result: dict, context: dict) -> CheckResult:
+    """Parallel lists must be parallel.
+
+    Genes, fold changes and p-values are reported as three lists in the same
+    order. If their lengths disagree, every gene-to-number pairing a reader makes
+    is potentially wrong, and nothing else in the result can be trusted.
+    """
+    lists = {
+        k: result[k]
+        for k in ("top_genes", "logfoldchanges", "pvals_adj")
+        if isinstance(result.get(k), list)
+    }
+    if len(lists) < 2:
+        return CheckResult("result_alignment", SKIP, "fewer than two parallel lists")
+    lengths = {k: len(v) for k, v in lists.items()}
+    if len(set(lengths.values())) > 1:
+        detail = ", ".join(f"{k}={n}" for k, n in lengths.items())
+        return CheckResult(
+            "result_alignment",
+            FAIL,
+            f"the parallel lists have different lengths ({detail}), so genes cannot "
+            "be matched to their statistics.",
+            detail=lengths,
+        )
+    return CheckResult(
+        "result_alignment", PASS, f"{len(lists)} lists aligned at {next(iter(lengths.values()))} entries"
+    )
+
+
+@_skip_if_declined
 def check_cell_counts(result: dict, context: dict) -> CheckResult:
     """The cells analysed must be the cells the task named.
 
@@ -252,6 +415,7 @@ def check_cell_counts(result: dict, context: dict) -> CheckResult:
     )
 
 
+@_skip_if_declined
 def check_markers_present(result: dict, context: dict) -> CheckResult:
     """Whether canonical markers appear in the top genes.
 
@@ -286,11 +450,14 @@ def check_markers_present(result: dict, context: dict) -> CheckResult:
 
 #: Order matters only for readability of the report; checks are independent.
 DEFAULT_CHECKS: list[Callable[[dict, dict], CheckResult]] = [
+    check_answerability,
     check_required_keys,
     check_cell_counts,
+    check_result_alignment,
     check_gene_symbols,
     check_logfc_magnitude,
-    check_pvalue_sanity,
+    check_pvalue_range,
+    check_significant_fraction,
     check_markers_present,
 ]
 

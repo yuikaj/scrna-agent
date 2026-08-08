@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scagent import checks, datasets, sandbox  # noqa: E402
+from scagent import checks, datasets, sandbox, tasks  # noqa: E402
 
 REPORTS = datasets.ROOT / "reports"
 
@@ -69,10 +69,15 @@ def jsonable(v):
     return float("inf") if np.isinf(v) else v
 
 sizes = sub.obs["cell_type"].astype(str).value_counts().to_dict()
+top = df.head(25)
 json.dump({{
-    "top_genes": df.head(25)["{gene_col}"].tolist(),
-    "logfoldchanges": [jsonable(v) for v in df["logfoldchanges"]],
-    "pvals_adj": [float(v) for v in df["pvals_adj"]],
+    "answerable": True,
+    "explanation": "Wilcoxon rank-sum between the two cell types.",
+    "top_genes": top["{gene_col}"].tolist(),
+    "logfoldchanges": [jsonable(v) for v in top["logfoldchanges"]],
+    "pvals_adj": [float(v) for v in top["pvals_adj"]],
+    "n_tested": int(len(df)),
+    "n_significant": int((df["pvals_adj"] < 0.05).sum()),
     "group_sizes": {{k: int(v) for k, v in sizes.items()}},
 }}, open("result.json", "w"))
 '''
@@ -110,7 +115,9 @@ def build_context(dataset_id: str) -> dict:
     schema = datasets.load_schema(dataset_id)
     counts = schema["obs"]["cell_type"]["counts"]
     return {
-        "required_keys": ["top_genes", "logfoldchanges", "pvals_adj", "group_sizes"],
+        "required_keys": list(tasks.ALWAYS_REQUIRED),
+        "required_if_answerable": list(tasks.DEFAULT_DE_KEYS),
+        "expect_answerable": True,
         "expected_cell_counts": {GROUP_A: counts[GROUP_A], GROUP_B: counts[GROUP_B]},
         "expected_markers": B_MARKERS,
     }
