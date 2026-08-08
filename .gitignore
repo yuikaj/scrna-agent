@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Datasets are large and live in scrna-specificity; data/ holds symlinks to them.
+# The profiled schema files are small, are what every prompt is rendered from,
+# and are committed so a run can be reproduced without re-reading 650 MB of h5ad.
+data/*
+!data/schema/
