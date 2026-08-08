@@ -1,0 +1,160 @@
+{
+  "dataset": "kidney",
+  "groups": [
+    "B cell",
+    "T cell"
+  ],
+  "variants": {
+    "naive": {
+      "label": "raw counts, Ensembl IDs",
+      "duration_s": 36.2,
+      "peak_rss_mb": 1111,
+      "top_genes": [
+        "ENSMUSG00000024610",
+        "ENSMUSG00000036594",
+        "ENSMUSG00000003379",
+        "ENSMUSG00000073421",
+        "ENSMUSG00000040592",
+        "ENSMUSG00000060586",
+        "ENSMUSG00000034634",
+        "ENSMUSG00000024673",
+        "ENSMUSG00000024334",
+        "ENSMUSG00000030798"
+      ],
+      "checks": {
+        "required_keys": {
+          "status": "pass",
+          "power": "high",
+          "message": "all 4 required keys present"
+        },
+        "cell_counts": {
+          "status": "pass",
+          "power": "high",
+          "message": "analysed the expected number of cells in 2 groups"
+        },
+        "gene_symbols": {
+          "status": "fail",
+          "power": "high",
+          "message": "25 of 25 reported genes are Ensembl IDs (e.g. ENSMUSG00000024610). Map var_names through var['feature_name'] so the genes are readable."
+        },
+        "logfc_magnitude": {
+          "status": "fail",
+          "power": "high",
+          "message": "largest |log2 fold change| is 151, i.e. a 2**151-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values."
+        },
+        "pvalue_sanity": {
+          "status": "pass",
+          "power": "high",
+          "message": "10.8% of tested genes significant, p-values in range"
+        },
+        "markers_present": {
+          "status": "fail",
+          "power": "low",
+          "message": "none of the 4 canonical markers (Cd79a, Cd79b, Ms4a1, Cd19) appear in the reported genes."
+        }
+      },
+      "passed": false
+    },
+    "raw_counts_only": {
+      "label": "raw counts, symbols mapped",
+      "duration_s": 40.8,
+      "peak_rss_mb": 1154,
+      "top_genes": [
+        "Cd74",
+        "H2-Aa",
+        "Cd79a",
+        "H2-Ab1",
+        "Cd79b",
+        "H2-Eb1",
+        "Ly6d",
+        "Ms4a1",
+        "H2-Oa",
+        "Cd37"
+      ],
+      "checks": {
+        "required_keys": {
+          "status": "pass",
+          "power": "high",
+          "message": "all 4 required keys present"
+        },
+        "cell_counts": {
+          "status": "pass",
+          "power": "high",
+          "message": "analysed the expected number of cells in 2 groups"
+        },
+        "gene_symbols": {
+          "status": "pass",
+          "power": "high",
+          "message": "all 25 genes reported as symbols"
+        },
+        "logfc_magnitude": {
+          "status": "fail",
+          "power": "high",
+          "message": "largest |log2 fold change| is 151, i.e. a 2**151-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values."
+        },
+        "pvalue_sanity": {
+          "status": "pass",
+          "power": "high",
+          "message": "10.8% of tested genes significant, p-values in range"
+        },
+        "markers_present": {
+          "status": "pass",
+          "power": "low",
+          "message": "4 of 4 canonical markers present: Cd79a, Cd79b, Ms4a1, Cd19"
+        }
+      },
+      "passed": false
+    },
+    "correct": {
+      "label": "normalized, symbols mapped",
+      "duration_s": 41.1,
+      "peak_rss_mb": 1234,
+      "top_genes": [
+        "Cd74",
+        "Cd79a",
+        "H2-Aa",
+        "H2-Ab1",
+        "Cd79b",
+        "H2-Eb1",
+        "Ly6d",
+        "Ms4a1",
+        "Cd37",
+        "H2-Oa"
+      ],
+      "checks": {
+        "required_keys": {
+          "status": "pass",
+          "power": "high",
+          "message": "all 4 required keys present"
+        },
+        "cell_counts": {
+          "status": "pass",
+          "power": "high",
+          "message": "analysed the expected number of cells in 2 groups"
+        },
+        "gene_symbols": {
+          "status": "pass",
+          "power": "high",
+          "message": "all 25 genes reported as symbols"
+        },
+        "logfc_magnitude": {
+          "status": "pass",
+          "power": "high",
+          "message": "largest |log2FC| is 31.2, within the plausible range"
+        },
+        "pvalue_sanity": {
+          "status": "pass",
+          "power": "high",
+          "message": "10.5% of tested genes significant, p-values in range"
+        },
+        "markers_present": {
+          "status": "pass",
+          "power": "low",
+          "message": "4 of 4 canonical markers present: Cd79a, Cd79b, Ms4a1, Cd19"
+        }
+      },
+      "passed": true
+    }
+  },
+  "verdict": "Against the isolated statistical mistake (raw counts, symbols mapped):\n  caught it: logfc_magnitude\n  passed it: required_keys, cell_counts, gene_symbols, pvalue_sanity, markers_present"
+}
