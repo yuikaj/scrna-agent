@@ -4,6 +4,12 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 
+# Sandbox working directories, one per attempt, and the model-response cache.
+# The cache is reproducible by re-running and would otherwise be the largest
+# thing in the repo; what matters from it is already in reports/.
+.runs/
+.cache/
+
 # Datasets are large and live in scrna-specificity; data/ holds symlinks to them.
 # The profiled schema files are small, are what every prompt is rendered from,
 # and are committed so a run can be reproduced without re-reading 650 MB of h5ad.

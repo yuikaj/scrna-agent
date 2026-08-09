@@ -53,6 +53,32 @@ _ENSEMBL_RE = re.compile(r"^ENS(MUS)?G\d{6,}", re.IGNORECASE)
 
 PASS, FAIL, SKIP = "pass", "fail", "skip"
 
+#: The two ways of telling a model that its fold changes are impossible. The
+#: difference is the subject of scripts/03_feedback_ablation.py, and it exists
+#: because the diagnosis wording demonstrably failed to fix the analysis.
+#:
+#: On the liver task the model read the diagnosis, did something competent and
+#: on point (copied .raw.X into .X, then normalize_total and log1p), and the fold
+#: change stayed at 301, unchanged to the digit. The pipeline it built was
+#: correct and the test never looked at it, because rank_genes_groups still
+#: defaulted to use_raw=True and read .raw. The wording named the symptom's
+#: apparent cause; the defect lives in a default argument.
+DIAGNOSIS = "diagnosis"
+MECHANISM = "mechanism"
+
+_RAW_COUNTS_CAUSE = {
+    DIAGNOSIS: (
+        "The test was almost certainly run on raw counts rather than normalized "
+        "values."
+    ),
+    MECHANISM: (
+        "sc.tl.rank_genes_groups defaults to use_raw=True, which reads adata.raw "
+        "and ignores adata.X entirely. On this dataset adata.raw holds raw counts, "
+        "so the test ran on counts no matter what adata.X contains. Normalizing "
+        "adata.X does not change this; the call has to be told not to use .raw."
+    ),
+}
+
 
 @dataclass
 class CheckResult:
@@ -264,8 +290,8 @@ def check_logfc_magnitude(result: dict, context: dict) -> CheckResult:
             "logfc_magnitude",
             FAIL,
             f"largest |log2 fold change| is {worst:.0f}, i.e. a 2**{worst:.0f}-fold "
-            "difference, which is not biologically possible. The test was almost "
-            "certainly run on raw counts rather than normalized values.",
+            "difference, which is not biologically possible. "
+            + _RAW_COUNTS_CAUSE[context.get("feedback_style", DIAGNOSIS)],
             detail={"max_abs": worst},
         )
     return CheckResult(

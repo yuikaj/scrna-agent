@@ -1,0 +1,25 @@
+{
+  "diagnosis": {
+    "n_triggered": 3,
+    "n_fixed_after_feedback": 2,
+    "n_solved": 1,
+    "cost_usd": 0.7198,
+    "tasks_triggered": [
+      "kidney-b-vs-t",
+      "liver-hepatocyte-vs-kupffer",
+      "thymus-no-b-cells"
+    ]
+  },
+  "mechanism": {
+    "n_triggered": 4,
+    "n_fixed_after_feedback": 3,
+    "n_solved": 3,
+    "cost_usd": 0.6704,
+    "tasks_triggered": [
+      "kidney-b-vs-t",
+      "liver-hepatocyte-vs-kupffer",
+      "marrow-hsc-vs-naive-b",
+      "thymus-no-b-cells"
+    ]
+  }
+}

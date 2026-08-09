@@ -56,6 +56,8 @@ class AgentRun:
     task_id: str
     dataset: str
     hints: bool
+    feedback_style: str
+    replicate: int
     attempts: list[Attempt]
     solved: bool
 
@@ -87,6 +89,8 @@ class AgentRun:
             "task_id": self.task_id,
             "dataset": self.dataset,
             "hints": self.hints,
+            "feedback_style": self.feedback_style,
+            "replicate": self.replicate,
             "solved": self.solved,
             "attempts_to_solve": self.attempts_to_solve,
             "cost_usd": round(self.cost_usd, 6),
@@ -100,12 +104,14 @@ def solve(
     *,
     max_attempts: int = 3,
     hints: bool = False,
+    feedback_style: str = checks.DIAGNOSIS,
+    replicate: int = 0,
     workdir_root: Path | None = None,
     verbose: bool = False,
 ) -> AgentRun:
     """Answer one task, retrying with feedback until the checks pass."""
     client = client or llm.Client()
-    context = task.context()
+    context = {**task.context(), "feedback_style": feedback_style}
     attempts: list[Attempt] = []
     code = ""
     failure = ""
@@ -117,7 +123,7 @@ def solve(
             if i == 0
             else prompts.retry_prompt(task, code, failure, hints=hints)
         )
-        completion = client.complete(prompt, attempt=i)
+        completion = client.complete(prompt, attempt=i, replicate=replicate)
         if not completion.ok:
             attempts.append(
                 Attempt(
@@ -133,7 +139,7 @@ def solve(
 
         code = llm.extract_code(completion.text)
         workdir = (
-            workdir_root / f"{task.id}-attempt{i}" if workdir_root else None
+            workdir_root / f"{task.id}-r{replicate}-attempt{i}" if workdir_root else None
         )
         run = sandbox.run(code, workdir=workdir)
 
@@ -166,6 +172,8 @@ def solve(
         task_id=task.id,
         dataset=task.dataset,
         hints=hints,
+        feedback_style=feedback_style,
+        replicate=replicate,
         attempts=attempts,
         solved=any(a.passed for a in attempts),
     )

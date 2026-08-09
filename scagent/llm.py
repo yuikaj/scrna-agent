@@ -17,11 +17,14 @@ two flags that look like noise are the ones that matter most:
     context. Asking it to write scanpy code while feeding it this repo's
     instructions about how to write scanpy code would measure the instructions.
 
-**The cache key includes an attempt index.** Asking the same question twice and
-watching the answer move is a measurement this project needs, and a cache keyed on
-the prompt alone would return the first answer forever and report a stability that
-does not exist. Re-running an experiment is free; each attempt is a genuinely
-separate call the first time it is made.
+**The cache key includes an attempt index and a replicate index.** Asking the same
+question twice and watching the answer move is a measurement this project needs,
+and a cache keyed on the prompt alone would return the first answer forever and
+report a stability that does not exist. The attempt index separates positions in
+one retry chain; the replicate index separates independent repeats of the whole
+chain, which is what makes run-to-run variance visible rather than absent. Five
+tasks in a single pass cannot tell an effect from noise. Re-running an experiment
+is free; each attempt is a genuinely separate call the first time it is made.
 """
 
 from __future__ import annotations
@@ -95,15 +98,29 @@ class Client:
         # Never invoke from a project directory; see module docstring.
         self.cwd = Path(neutral_cwd) if neutral_cwd else Path(tempfile.gettempdir())
 
-    def _cache_path(self, prompt: str, attempt: int) -> Path:
-        key = hashlib.sha256(
-            f"{self.config.fingerprint()}\x00{attempt}\x00{prompt}".encode()
-        ).hexdigest()
+    def _cache_path(self, prompt: str, attempt: int, replicate: int) -> Path:
+        # Replicate 0 keeps the key it had before the replicate axis existed.
+        # Folding it in unconditionally would have changed every key and thrown
+        # away a cache of completed experiments that cost real money to fill,
+        # for no gain: replicate 0 is exactly the run those entries recorded.
+        parts = [self.config.fingerprint()]
+        if replicate:
+            parts.append(f"r{replicate}")
+        parts += [str(attempt), prompt]
+        key = hashlib.sha256("\x00".join(parts).encode()).hexdigest()
         return self.cache_dir / f"{key}.json"
 
-    def complete(self, prompt: str, attempt: int = 0) -> Completion:
-        """One completion. ``attempt`` separates repeated asks of the same prompt."""
-        path = self._cache_path(prompt, attempt)
+    def complete(self, prompt: str, attempt: int = 0, replicate: int = 0) -> Completion:
+        """One completion.
+
+        ``attempt`` is the position in a retry chain; ``replicate`` is an
+        independent repeat of the whole chain. Both are in the cache key, because
+        the model is stochastic and a single pass over five tasks cannot separate
+        a real effect from the run-to-run noise. Without a replicate axis the
+        cache would hand back the first answer forever and the variance would be
+        invisible rather than absent.
+        """
+        path = self._cache_path(prompt, attempt, replicate)
         if path.exists():
             data = json.loads(path.read_text())
             return Completion(
@@ -115,7 +132,8 @@ class Client:
         path.write_text(
             json.dumps(
                 {"text": text, "cost_usd": cost, "error": error,
-                 "prompt": prompt, "attempt": attempt, "config": asdict(self.config)},
+                 "prompt": prompt, "attempt": attempt, "replicate": replicate,
+                 "config": asdict(self.config)},
                 indent=2,
             )
         )

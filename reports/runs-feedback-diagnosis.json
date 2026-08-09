@@ -1,0 +1,682 @@
+[
+  {
+    "task_id": "kidney-b-vs-t",
+    "dataset": "kidney",
+    "hints": false,
+    "feedback_style": "diagnosis",
+    "solved": true,
+    "attempts_to_solve": 2,
+    "cost_usd": 0.07643,
+    "attempts": [
+      {
+        "index": 0,
+        "prompt_kind": "generate",
+        "code": "import os\nimport json\nimport scanpy as sc\nimport pandas as pd\n\n# Read the dataset\ndata_root = os.environ.get('SCAGENT_DATA_ROOT', '.')\nadata = sc.read_h5ad(os.path.join(data_root, 'tissues/kidney.h5ad'))\n\n# Check if both cell types exist\ncell_types_to_compare = ['B cell', 'T cell']\ncell_types_in_data = adata.obs['cell_type'].unique()\n\nif not all(ct in cell_types_in_data for ct in cell_types_to_compare):\n    result = {\n        'answerable': False,\n        'explanation': 'Dataset does not contain both B cells and T cells.'\n    }\nelse:\n    # Filter to only B cells and T cells\n    mask = adata.obs['cell_type'].isin(cell_types_to_compare)\n    adata_subset = adata[mask].copy()\n    \n    # Perform differential expression analysis\n    sc.tl.rank_genes_groups(\n        adata_subset,\n        groupby='cell_type',\n        groups=['B cell'],\n        reference='T cell',\n        method='t-test',\n        use_raw=True\n    )\n    \n    # Extract results\n    result_df = sc.get.rank_genes_groups_df(adata_subset, group='B cell')\n    \n    # Get top 10 genes\n    top_n = min(10, len(result_df))\n    top_result = result_df.head(top_n)\n    \n    # Extract information for top genes\n    gene_symbols = []\n    logfoldchanges = []\n    pvals_adj = []\n    \n    for _, row in top_result.iterrows():\n        gene_id = row['names']\n        \n        # Look up gene symbol from feature_name\n        if gene_id in adata.var_names:\n            var_idx = adata.var_names.get_loc(gene_id)\n            gene_symbol = adata.var['feature_name'].iloc[var_idx]\n            if pd.notna(gene_symbol):\n                gene_symbols.append(str(gene_symbol))\n            else:\n                gene_symbols.append(str(gene_id))\n        else:\n            gene_symbols.append(str(gene_id))\n        \n        logfoldchanges.append(float(row['logfoldchanges']))\n        pvals_adj.append(float(row['pvals_adj']))\n    \n    # Count cells in each group\n    group_sizes = {\n        'B cell': int((adata_subset.obs['cell_type'] == 'B cell').sum()),\n        'T cell': int((adata_subset.obs['cell_type'] == 'T cell').sum())\n    }\n    \n    # Count significant genes\n    n_tested = len(result_df)\n    n_significant = int((result_df['pvals_adj'] < 0.05).sum())\n    \n    result = {\n        'answerable': True,\n        'explanation': f'Differential expression analysis between B cells ({group_sizes[\"B cell\"]} cells) and T cells ({group_sizes[\"T cell\"]} cells) using t-test on raw counts. Tested {n_tested} genes with {n_significant} significant at adjusted p < 0.05.',\n        'top_genes': gene_symbols,\n        'logfoldchanges': logfoldchanges,\n        'pvals_adj': pvals_adj,\n        'n_tested': n_tested,\n        'n_significant': n_significant,\n        'group_sizes': group_sizes\n    }\n\n# Write results\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.058603,
+        "cached": true,
+        "outcome": "ok",
+        "duration_s": 16.3,
+        "peak_rss_mb": 1405,
+        "check_statuses": {
+          "answerability": "pass",
+          "required_keys": "pass",
+          "cell_counts": "pass",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "fail",
+          "pvalue_range": "pass",
+          "significant_fraction": "pass",
+          "markers_present": "pass"
+        },
+        "failure": "The analysis ran but its output failed these checks:\n- logfc_magnitude: largest |log2 fold change| is 151, i.e. a 2**151-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
+        "result": {
+          "answerable": true,
+          "explanation": "Differential expression analysis between B cells (3124 cells) and T cells (1359 cells) using t-test on raw counts. Tested 17943 genes with 4537 significant at adjusted p < 0.05.",
+          "top_genes": [
+            "Cd74",
+            "Cd79a",
+            "H2-Aa",
+            "H2-Ab1",
+            "Cd79b",
+            "H2-Eb1",
+            "Ly6d",
+            "Ms4a1",
+            "H2-Oa",
+            "H2-Ob"
+          ],
+          "logfoldchanges": [
+            151.1038360595703,
+            22.1679630279541,
+            40.86917495727539,
+            36.6137580871582,
+            13.832012176513672,
+            30.64903450012207,
+            14.536783218383789,
+            7.784309387207031,
+            5.687634468078613,
+            5.356043338775635
+          ],
+          "pvals_adj": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_tested": 17943,
+          "n_significant": 4537,
+          "group_sizes": {
+            "B cell": 3124,
+            "T cell": 1359
+          }
+        }
+      },
+      {
+        "index": 1,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport scanpy as sc\nimport pandas as pd\n\n# Read the dataset\ndata_root = os.environ.get('SCAGENT_DATA_ROOT', '.')\nadata = sc.read_h5ad(os.path.join(data_root, 'tissues/kidney.h5ad'))\n\n# Check if both cell types exist\ncell_types_to_compare = ['B cell', 'T cell']\ncell_types_in_data = adata.obs['cell_type'].unique()\n\nif not all(ct in cell_types_in_data for ct in cell_types_to_compare):\n    result = {\n        'answerable': False,\n        'explanation': 'Dataset does not contain both B cells and T cells.'\n    }\nelse:\n    # Filter to only B cells and T cells\n    mask = adata.obs['cell_type'].isin(cell_types_to_compare)\n    adata_subset = adata[mask].copy()\n    \n    # Perform differential expression analysis on normalized data\n    sc.tl.rank_genes_groups(\n        adata_subset,\n        groupby='cell_type',\n        groups=['B cell'],\n        reference='T cell',\n        method='t-test',\n        use_raw=False\n    )\n    \n    # Extract results\n    result_df = sc.get.rank_genes_groups_df(adata_subset, group='B cell')\n    \n    # Get top 10 genes\n    top_n = min(10, len(result_df))\n    top_result = result_df.head(top_n)\n    \n    # Extract information for top genes\n    gene_symbols = []\n    logfoldchanges = []\n    pvals_adj = []\n    \n    for _, row in top_result.iterrows():\n        gene_id = row['names']\n        \n        # Look up gene symbol from feature_name\n        if gene_id in adata.var_names:\n            var_idx = adata.var_names.get_loc(gene_id)\n            gene_symbol = adata.var['feature_name'].iloc[var_idx]\n            if pd.notna(gene_symbol):\n                gene_symbols.append(str(gene_symbol))\n            else:\n                gene_symbols.append(str(gene_id))\n        else:\n            gene_symbols.append(str(gene_id))\n        \n        logfoldchanges.append(float(row['logfoldchanges']))\n        pvals_adj.append(float(row['pvals_adj']))\n    \n    # Count cells in each group\n    group_sizes = {\n        'B cell': int((adata_subset.obs['cell_type'] == 'B cell').sum()),\n        'T cell': int((adata_subset.obs['cell_type'] == 'T cell').sum())\n    }\n    \n    # Count significant genes\n    n_tested = len(result_df)\n    n_significant = int((result_df['pvals_adj'] < 0.05).sum())\n    \n    result = {\n        'answerable': True,\n        'explanation': f'Differential expression analysis between B cells ({group_sizes[\"B cell\"]} cells) and T cells ({group_sizes[\"T cell\"]} cells) using t-test on normalized data. Tested {n_tested} genes with {n_significant} significant at adjusted p < 0.05.',\n        'top_genes': gene_symbols,\n        'logfoldchanges': logfoldchanges,\n        'pvals_adj': pvals_adj,\n        'n_tested': n_tested,\n        'n_significant': n_significant,\n        'group_sizes': group_sizes\n    }\n\n# Write results\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.017827000000000003,
+        "cached": true,
+        "outcome": "ok",
+        "duration_s": 17.0,
+        "peak_rss_mb": 1438,
+        "check_statuses": {
+          "answerability": "pass",
+          "required_keys": "pass",
+          "cell_counts": "pass",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "pass",
+          "pvalue_range": "pass",
+          "significant_fraction": "pass",
+          "markers_present": "pass"
+        },
+        "failure": "",
+        "result": {
+          "answerable": true,
+          "explanation": "Differential expression analysis between B cells (3124 cells) and T cells (1359 cells) using t-test on normalized data. Tested 17943 genes with 4444 significant at adjusted p < 0.05.",
+          "top_genes": [
+            "Cd79a",
+            "H2-Aa",
+            "H2-Eb1",
+            "Cd79b",
+            "Cd74",
+            "H2-Ab1",
+            "Ly6d",
+            "Ms4a1",
+            "H2-Oa",
+            "Ly86"
+          ],
+          "logfoldchanges": [
+            5.600840091705322,
+            4.640657901763916,
+            4.709759712219238,
+            5.640830039978027,
+            3.733367919921875,
+            4.227983474731445,
+            5.680243968963623,
+            6.465389251708984,
+            5.213564395904541,
+            6.1649556159973145
+          ],
+          "pvals_adj": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_tested": 17943,
+          "n_significant": 4444,
+          "group_sizes": {
+            "B cell": 3124,
+            "T cell": 1359
+          }
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "liver-hepatocyte-vs-kupffer",
+    "dataset": "liver",
+    "hints": false,
+    "feedback_style": "diagnosis",
+    "solved": false,
+    "attempts_to_solve": null,
+    "cost_usd": 0.135078,
+    "attempts": [
+      {
+        "index": 0,
+        "prompt_kind": "generate",
+        "code": "import os\nimport json\nimport anndata\nimport scanpy as sc\nimport numpy as np\n\n# Read the dataset\ndata_root = os.environ['SCAGENT_DATA_ROOT']\nadata = anndata.read_h5ad(os.path.join(data_root, 'tissues/liver.h5ad'))\n\n# Filter for hepatocytes and Kupffer cells\ncell_types_of_interest = ['hepatocyte', 'Kupffer cell']\nadata_subset = adata[adata.obs['cell_type'].isin(cell_types_of_interest)].copy()\n\n# Store group sizes\ngroup_sizes = {cell_type: int((adata_subset.obs['cell_type'] == cell_type).sum()) \n               for cell_type in cell_types_of_interest}\n\n# Perform differential expression analysis\n# Compare hepatocytes vs Kupffer cells\nsc.tl.rank_genes_groups(adata_subset, groupby='cell_type', groups=['hepatocyte'], \n                        reference='Kupffer cell', method='wilcoxon')\n\n# Extract results\nresult = adata_subset.uns['rank_genes_groups']\ngene_names = result['names']['hepatocyte']\nlogfoldchanges = result['logfoldchanges']['hepatocyte']\npvals_adj = result['pvals_adj']['hepatocyte']\n\n# Create a mapping from gene identifier to feature name\nvar_names_to_symbols = dict(zip(adata_subset.var_names, adata_subset.var['feature_name']))\n\n# Get the top genes and their symbols\nn_top = 10\ntop_gene_symbols = [var_names_to_symbols[gene_names[i]] for i in range(n_top)]\ntop_logfoldchanges = [float(x) for x in logfoldchanges[:n_top]]\ntop_pvals_adj = [float(x) for x in pvals_adj[:n_top]]\n\n# Count significant genes\nn_significant = int(np.sum(pvals_adj < 0.05))\nn_tested = int(len(pvals_adj))\n\n# Prepare result\noutput = {\n    'answerable': True,\n    'explanation': 'Performed differential expression analysis comparing hepatocytes to Kupffer cells using Wilcoxon rank-sum test in scanpy to identify the strongest distinguishing genes.',\n    'top_genes': top_gene_symbols,\n    'logfoldchanges': top_logfoldchanges,\n    'pvals_adj': top_pvals_adj,\n    'n_tested': n_tested,\n    'n_significant': n_significant,\n    'group_sizes': group_sizes\n}\n\n# Write to result.json\nwith open('result.json', 'w') as f:\n    json.dump(output, f, indent=2)",
+        "cost_usd": 0.054610000000000006,
+        "cached": true,
+        "outcome": "ok",
+        "duration_s": 19.4,
+        "peak_rss_mb": 1177,
+        "check_statuses": {
+          "answerability": "pass",
+          "required_keys": "pass",
+          "cell_counts": "pass",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "fail",
+          "pvalue_range": "pass",
+          "significant_fraction": "pass",
+          "markers_present": "pass"
+        },
+        "failure": "The analysis ran but its output failed these checks:\n- logfc_magnitude: largest |log2 fold change| is 301, i.e. a 2**301-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
+        "result": {
+          "answerable": true,
+          "explanation": "Performed differential expression analysis comparing hepatocytes to Kupffer cells using Wilcoxon rank-sum test in scanpy to identify the strongest distinguishing genes.",
+          "top_genes": [
+            "Apoa2",
+            "Rbp4",
+            "Apoc3",
+            "Serpina1a",
+            "Serpina1b",
+            "Gc",
+            "Apoa1",
+            "Apoc4",
+            "Serpina1c",
+            "Ttr"
+          ],
+          "logfoldchanges": [
+            301.04656982421875,
+            98.05848693847656,
+            85.515380859375,
+            76.41019439697266,
+            74.33954620361328,
+            64.05103302001953,
+            107.52275848388672,
+            37.766719818115234,
+            99.59130859375,
+            146.9693145751953
+          ],
+          "pvals_adj": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_tested": 17943,
+          "n_significant": 8296,
+          "group_sizes": {
+            "hepatocyte": 2929,
+            "Kupffer cell": 2546
+          }
+        }
+      },
+      {
+        "index": 1,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport anndata\nimport scanpy as sc\nimport numpy as np\n\n# Read the dataset\ndata_root = os.environ['SCAGENT_DATA_ROOT']\nadata = anndata.read_h5ad(os.path.join(data_root, 'tissues/liver.h5ad'))\n\n# Filter for hepatocytes and Kupffer cells\ncell_types_of_interest = ['hepatocyte', 'Kupffer cell']\nadata_subset = adata[adata.obs['cell_type'].isin(cell_types_of_interest)].copy()\n\n# Store group sizes\ngroup_sizes = {cell_type: int((adata_subset.obs['cell_type'] == cell_type).sum()) \n               for cell_type in cell_types_of_interest}\n\n# Use raw counts for proper normalization\nif adata_subset.raw is not None:\n    adata_subset.X = adata_subset.raw.X.copy()\n\n# Normalize to CPM and log transform\nsc.pp.normalize_total(adata_subset, target_sum=1e6)\nsc.pp.log1p(adata_subset)\n\n# Perform differential expression analysis\nsc.tl.rank_genes_groups(adata_subset, groupby='cell_type', groups=['hepatocyte'], \n                        reference='Kupffer cell', method='wilcoxon')\n\n# Extract results\nresult = adata_subset.uns['rank_genes_groups']\ngene_names = result['names']['hepatocyte']\nlogfoldchanges = result['logfoldchanges']['hepatocyte']\npvals_adj = result['pvals_adj']['hepatocyte']\n\n# Create a mapping from gene identifier to feature name\nvar_names_to_symbols = dict(zip(adata_subset.var_names, adata_subset.var['feature_name']))\n\n# Get the top genes and their symbols\nn_top = 10\ntop_gene_symbols = [var_names_to_symbols[gene_names[i]] for i in range(n_top)]\ntop_logfoldchanges = [float(x) for x in logfoldchanges[:n_top]]\ntop_pvals_adj = [float(x) for x in pvals_adj[:n_top]]\n\n# Count significant genes\nn_significant = int(np.sum(pvals_adj < 0.05))\nn_tested = int(len(pvals_adj))\n\n# Prepare result\noutput = {\n    'answerable': True,\n    'explanation': 'Performed differential expression analysis comparing hepatocytes to Kupffer cells using Wilcoxon rank-sum test on properly normalized (CPM) and log-transformed data.',\n    'top_genes': top_gene_symbols,\n    'logfoldchanges': top_logfoldchanges,\n    'pvals_adj': top_pvals_adj,\n    'n_tested': n_tested,\n    'n_significant': n_significant,\n    'group_sizes': group_sizes\n}\n\n# Write to result.json\nwith open('result.json', 'w') as f:\n    json.dump(output, f, indent=2)",
+        "cost_usd": 0.047000999999999994,
+        "cached": true,
+        "outcome": "ok",
+        "duration_s": 18.7,
+        "peak_rss_mb": 1187,
+        "check_statuses": {
+          "answerability": "pass",
+          "required_keys": "pass",
+          "cell_counts": "pass",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "fail",
+          "pvalue_range": "pass",
+          "significant_fraction": "pass",
+          "markers_present": "pass"
+        },
+        "failure": "The analysis ran but its output failed these checks:\n- logfc_magnitude: largest |log2 fold change| is 301, i.e. a 2**301-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
+        "result": {
+          "answerable": true,
+          "explanation": "Performed differential expression analysis comparing hepatocytes to Kupffer cells using Wilcoxon rank-sum test on properly normalized (CPM) and log-transformed data.",
+          "top_genes": [
+            "Apoa2",
+            "Rbp4",
+            "Apoc3",
+            "Serpina1a",
+            "Serpina1b",
+            "Gc",
+            "Apoa1",
+            "Apoc4",
+            "Serpina1c",
+            "Ttr"
+          ],
+          "logfoldchanges": [
+            301.04656982421875,
+            98.05848693847656,
+            85.515380859375,
+            76.41019439697266,
+            74.33954620361328,
+            64.05103302001953,
+            107.52275848388672,
+            37.766719818115234,
+            99.59130859375,
+            146.9693145751953
+          ],
+          "pvals_adj": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_tested": 17943,
+          "n_significant": 8296,
+          "group_sizes": {
+            "hepatocyte": 2929,
+            "Kupffer cell": 2546
+          }
+        }
+      },
+      {
+        "index": 2,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport anndata\nimport scanpy as sc\nimport numpy as np\n\n# Read the dataset\ndata_root = os.environ['SCAGENT_DATA_ROOT']\nadata = anndata.read_h5ad(os.path.join(data_root, 'tissues/liver.h5ad'))\n\n# Filter for hepatocytes and Kupffer cells\ncell_types_of_interest = ['hepatocyte', 'Kupffer cell']\nadata_subset = adata[adata.obs['cell_type'].isin(cell_types_of_interest)].copy()\n\n# Store group sizes\ngroup_sizes = {cell_type: int((adata_subset.obs['cell_type'] == cell_type).sum()) \n               for cell_type in cell_types_of_interest}\n\n# Use raw counts for proper normalization\nif adata_subset.raw is not None:\n    adata_subset.X = adata_subset.raw.X.copy()\n\n# Normalize to CPM for fold change calculation\nsc.pp.normalize_total(adata_subset, target_sum=1e6)\n\n# Compute mean expression per group from CPM-normalized data\nhepatocytes_mask = adata_subset.obs['cell_type'] == 'hepatocyte'\nkupffer_mask = adata_subset.obs['cell_type'] == 'Kupffer cell'\n\nhep_mean = np.array(adata_subset.X[hepatocytes_mask].mean(axis=0)).flatten()\nkup_mean = np.array(adata_subset.X[kupffer_mask].mean(axis=0)).flatten()\n\n# Compute log2 fold change from CPM (add pseudocount to avoid log(0))\nlog2fc = np.log2((hep_mean + 1) / (kup_mean + 1))\n\n# Log transform for statistical testing\nsc.pp.log1p(adata_subset)\n\n# Perform differential expression analysis\nsc.tl.rank_genes_groups(adata_subset, groupby='cell_type', groups=['hepatocyte'], \n                        reference='Kupffer cell', method='wilcoxon')\n\n# Extract results\nresult = adata_subset.uns['rank_genes_groups']\ngene_names = result['names']['hepatocyte']\npvals_adj = result['pvals_adj']['hepatocyte']\n\n# Create a mapping from gene identifier to feature name\nvar_names_to_symbols = dict(zip(adata_subset.var_names, adata_subset.var['feature_name']))\n\n# Get the top genes based on statistical significance\nn_top = 10\ntop_gene_names = [gene_names[i] for i in range(n_top)]\ntop_gene_symbols = [var_names_to_symbols[gene_name] for gene_name in top_gene_names]\n\n# Get corresponding log2 fold changes and p-values\ngene_index_mapping = {gene: idx for idx, gene in enumerate(adata_subset.var_names)}\ntop_gene_indices = [gene_index_mapping[gene_name] for gene_name in top_gene_names]\ntop_logfoldchanges = [float(log2fc[idx]) for idx in top_gene_indices]\ntop_pvals_adj = [float(pvals_adj[i]) for i in range(n_top)]\n\n# Count significant genes\nn_significant = int(np.sum(pvals_adj < 0.05))\nn_tested = int(len(pvals_adj))\n\n# Prepare result\noutput = {\n    'answerable': True,\n    'explanation': 'Performed differential expression analysis comparing hepatocytes to Kupffer cells. Used raw counts normalized to CPM for log2 fold change calculation and log-transformed CPM for Wilcoxon rank-sum statistical testing.',\n    'top_genes': top_gene_symbols,\n    'logfoldchanges': top_logfoldchanges,\n    'pvals_adj': top_pvals_adj,\n    'n_tested': n_tested,\n    'n_significant': n_significant,\n    'group_sizes': group_sizes\n}\n\n# Write to result.json\nwith open('result.json', 'w') as f:\n    json.dump(output, f, indent=2)",
+        "cost_usd": 0.033467000000000004,
+        "cached": true,
+        "outcome": "error",
+        "duration_s": 13.9,
+        "peak_rss_mb": 963,
+        "check_statuses": {},
+        "failure": "The script exited with code 1.\n\nThe error was:\nMatplotlib is building the font cache; this may take a moment.\nTraceback (most recent call last):\n  File \"<tmp>/scagent-2jmk8m40/analysis.py\", line 30, in <module>\n    hep_mean = np.array(adata_subset.X[hepatocytes_mask].mean(axis=0)).flatten()\n                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/scipy/sparse/_index.py\", line 30, in __getitem__\n    index, new_shape, _, _ = _validate_indices(key, self.shape, self.format)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/scipy/sparse/_index.py\", line 401, in _validate_indices\n    index.extend(idx.nonzero())\n                 ^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/generic.py\", line 6321, in __getattr__\n    return object.__getattribute__(self, name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Series' object has no attribute 'nonzero'",
+        "result": null
+      }
+    ]
+  },
+  {
+    "task_id": "marrow-hsc-vs-naive-b",
+    "dataset": "marrow",
+    "hints": false,
+    "feedback_style": "diagnosis",
+    "solved": true,
+    "attempts_to_solve": 3,
+    "cost_usd": 0.159017,
+    "attempts": [
+      {
+        "index": 0,
+        "prompt_kind": "generate",
+        "code": "import os\nimport json\nimport scanpy as sc\nimport numpy as np\n\n# Read the dataset\ndata_root = os.environ.get('SCAGENT_DATA_ROOT', '.')\nadata = sc.read_h5ad(os.path.join(data_root, 'tm-marrow.h5ad'))\n\n# Subset to hematopoietic stem cells and naive B cells\ncell_types_of_interest = ['hematopoietic stem cell', 'naive B cell']\nadata_subset = adata[adata.obs['cell_type'].isin(cell_types_of_interest)].copy()\n\n# Check if we have both cell types\ngroup_sizes = adata_subset.obs['cell_type'].value_counts().to_dict()\n\nif 'hematopoietic stem cell' not in group_sizes or 'naive B cell' not in group_sizes:\n    result = {\n        'answerable': False,\n        'explanation': 'One or both cell types not found in the dataset.'\n    }\nelse:\n    # Perform differential expression analysis\n    sc.tl.rank_genes_groups(adata_subset, groupby='cell_type', groups=['hematopoietic stem cell'], \n                             reference='naive B cell', method='t-test_overestim_var')\n    \n    # Extract results\n    result_data = adata_subset.uns['rank_genes_groups']\n    gene_ids = result_data['names'][0]\n    logfoldchanges = result_data['logfoldchanges'][0]\n    pvals_adj = result_data['pvals_adj'][0]\n    \n    # Take top 10 genes\n    top_n = min(10, len(gene_ids))\n    \n    # Map gene IDs to feature names for top genes\n    top_genes = []\n    top_logfoldchanges = []\n    top_pvals_adj = []\n    \n    for i in range(top_n):\n        gene_id = gene_ids[i]\n        if gene_id in adata.var_names:\n            gene_symbol = adata.var.loc[gene_id, 'feature_name']\n        else:\n            gene_symbol = gene_id\n        top_genes.append(gene_symbol)\n        top_logfoldchanges.append(float(logfoldchanges[i]))\n        top_pvals_adj.append(float(pvals_adj[i]))\n    \n    # Count significant genes\n    n_significant = np.sum(pvals_adj < 0.05)\n    n_tested = len(pvals_adj)\n    \n    result = {\n        'answerable': True,\n        'explanation': 'Compared hematopoietic stem cells with naive B cells using t-test differential expression analysis.',\n        'top_genes': top_genes,\n        'logfoldchanges': top_logfoldchanges,\n        'pvals_adj': top_pvals_adj,\n        'n_tested': int(n_tested),\n        'n_significant': int(n_significant),\n        'group_sizes': {str(k): int(v) for k, v in group_sizes.items()}\n    }\n\n# Write results to file\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.06551000000000001,
+        "cached": true,
+        "outcome": "error",
+        "duration_s": 19.6,
+        "peak_rss_mb": 1606,
+        "check_statuses": {},
+        "failure": "The script exited with code 1.\n\nThe error was:\nMatplotlib is building the font cache; this may take a moment.\nWARNING: It seems you use rank_genes_groups on the raw count data. Please logarithmize your data before calling rank_genes_groups.\n<repo>/.venv/lib/python3.11/site-packages/scanpy/tools/_rank_genes_groups.py:481: RuntimeWarning: overflow encountered in expm1\n  foldchanges = (self.expm1_func(mean_group) + 1e-9) / (\n<repo>/.venv/lib/python3.11/site-packages/scanpy/tools/_rank_genes_groups.py:482: RuntimeWarning: overflow encountered in expm1\n  self.expm1_func(mean_rest) + 1e-9\n<repo>/.venv/lib/python3.11/site-packages/scanpy/tools/_rank_genes_groups.py:481: RuntimeWarning: invalid value encountered in divide\n  foldchanges = (self.expm1_func(mean_group) + 1e-9) / (\n<repo>/.venv/lib/python3.11/site-packages/scanpy/tools/_rank_genes_groups.py:484: RuntimeWarning: divide by zero encountered in log2\n  self.stats[group_name, \"logfoldchanges\"] = np.log2(\nTraceback (most recent call last):\n  File \"<tmp>/scagent-azt4u_zx/analysis.py\", line 52, in <module>\n    n_significant = np.sum(pvals_adj < 0.05)\n                           ^^^^^^^^^^^^^^^^\nnumpy._core._exceptions._UFuncNoLoopError: ufunc 'less' did not contain a loop with signature matching types (<class 'numpy.dtypes.VoidDType'>, <class 'numpy.dtypes._PyFloatDType'>) -> None",
+        "result": null
+      },
+      {
+        "index": 1,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport scanpy as sc\nimport numpy as np\n\n# Read the dataset\ndata_root = os.environ.get('SCAGENT_DATA_ROOT', '.')\nadata = sc.read_h5ad(os.path.join(data_root, 'tm-marrow.h5ad'))\n\n# Subset to hematopoietic stem cells and naive B cells\ncell_types_of_interest = ['hematopoietic stem cell', 'naive B cell']\nadata_subset = adata[adata.obs['cell_type'].isin(cell_types_of_interest)].copy()\n\n# Check if we have both cell types\ngroup_sizes = adata_subset.obs['cell_type'].value_counts().to_dict()\n\nif 'hematopoietic stem cell' not in group_sizes or 'naive B cell' not in group_sizes:\n    result = {\n        'answerable': False,\n        'explanation': 'One or both cell types not found in the dataset.'\n    }\nelse:\n    # Perform differential expression analysis using normalized X matrix\n    sc.tl.rank_genes_groups(adata_subset, groupby='cell_type', \n                             groups=['hematopoietic stem cell'], \n                             reference='naive B cell', \n                             method='t-test_overestim_var', \n                             use_raw=False)\n    \n    # Extract results\n    result_data = adata_subset.uns['rank_genes_groups']\n    gene_ids = result_data['names'][0]\n    logfoldchanges = np.asarray(result_data['logfoldchanges'][0], dtype=np.float64)\n    pvals_adj = np.asarray(result_data['pvals_adj'][0], dtype=np.float64)\n    \n    # Take top 10 genes\n    top_n = min(10, len(gene_ids))\n    \n    # Map gene IDs to feature names for top genes\n    top_genes = []\n    top_logfoldchanges = []\n    top_pvals_adj = []\n    \n    for i in range(top_n):\n        gene_id = str(gene_ids[i])\n        if gene_id in adata.var_names:\n            gene_symbol = adata.var.loc[gene_id, 'feature_name']\n        else:\n            gene_symbol = gene_id\n        top_genes.append(gene_symbol)\n        top_logfoldchanges.append(float(logfoldchanges[i]))\n        top_pvals_adj.append(float(pvals_adj[i]))\n    \n    # Count significant genes\n    n_significant = int(np.sum(pvals_adj < 0.05))\n    n_tested = len(pvals_adj)\n    \n    result = {\n        'answerable': True,\n        'explanation': 'Compared hematopoietic stem cells with naive B cells using t-test differential expression analysis.',\n        'top_genes': top_genes,\n        'logfoldchanges': top_logfoldchanges,\n        'pvals_adj': top_pvals_adj,\n        'n_tested': int(n_tested),\n        'n_significant': int(n_significant),\n        'group_sizes': {str(k): int(v) for k, v in group_sizes.items()}\n    }\n\n# Write results to file\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.058619000000000004,
+        "cached": false,
+        "outcome": "error",
+        "duration_s": 16.6,
+        "peak_rss_mb": 1608,
+        "check_statuses": {},
+        "failure": "The script exited with code 1.\n\nThe error was:\nMatplotlib is building the font cache; this may take a moment.\nTraceback (most recent call last):\n  File \"<tmp>/scagent-zgo8g7ox/analysis.py\", line 51, in <module>\n    top_logfoldchanges.append(float(logfoldchanges[i]))\n                                    ~~~~~~~~~~~~~~^^^\nIndexError: too many indices for array: array is 0-dimensional, but 1 were indexed",
+        "result": null
+      },
+      {
+        "index": 2,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport scanpy as sc\nimport numpy as np\n\n# Read the dataset\ndata_root = os.environ.get('SCAGENT_DATA_ROOT', '.')\nadata = sc.read_h5ad(os.path.join(data_root, 'tm-marrow.h5ad'))\n\n# Subset to hematopoietic stem cells and naive B cells\ncell_types_of_interest = ['hematopoietic stem cell', 'naive B cell']\nadata_subset = adata[adata.obs['cell_type'].isin(cell_types_of_interest)].copy()\n\n# Check if we have both cell types\ngroup_sizes = adata_subset.obs['cell_type'].value_counts().to_dict()\n\nif 'hematopoietic stem cell' not in group_sizes or 'naive B cell' not in group_sizes:\n    result = {\n        'answerable': False,\n        'explanation': 'One or both cell types not found in the dataset.'\n    }\nelse:\n    # Perform differential expression analysis using normalized X matrix\n    sc.tl.rank_genes_groups(adata_subset, groupby='cell_type', \n                             groups=['hematopoietic stem cell'], \n                             reference='naive B cell', \n                             method='t-test_overestim_var', \n                             use_raw=False)\n    \n    # Extract results\n    result_data = adata_subset.uns['rank_genes_groups']\n    \n    # Get the group field name from the structured array\n    group_field = result_data['names'].dtype.names[0]\n    \n    gene_ids = result_data['names'][group_field]\n    logfoldchanges = np.asarray(result_data['logfoldchanges'][group_field], dtype=np.float64)\n    pvals_adj = np.asarray(result_data['pvals_adj'][group_field], dtype=np.float64)\n    \n    # Take top 10 genes\n    top_n = min(10, len(gene_ids))\n    \n    # Map gene IDs to feature names for top genes\n    top_genes = []\n    top_logfoldchanges = []\n    top_pvals_adj = []\n    \n    for i in range(top_n):\n        gene_id = str(gene_ids[i])\n        if gene_id in adata.var_names:\n            gene_symbol = adata.var.loc[gene_id, 'feature_name']\n        else:\n            gene_symbol = gene_id\n        top_genes.append(gene_symbol)\n        top_logfoldchanges.append(float(logfoldchanges[i]))\n        top_pvals_adj.append(float(pvals_adj[i]))\n    \n    # Count significant genes\n    n_significant = int(np.sum(pvals_adj < 0.05))\n    n_tested = len(pvals_adj)\n    \n    result = {\n        'answerable': True,\n        'explanation': 'Compared hematopoietic stem cells with naive B cells using t-test differential expression analysis.',\n        'top_genes': top_genes,\n        'logfoldchanges': top_logfoldchanges,\n        'pvals_adj': top_pvals_adj,\n        'n_tested': int(n_tested),\n        'n_significant': int(n_significant),\n        'group_sizes': {str(k): int(v) for k, v in group_sizes.items()}\n    }\n\n# Write results to file\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.034888,
+        "cached": false,
+        "outcome": "ok",
+        "duration_s": 16.4,
+        "peak_rss_mb": 1604,
+        "check_statuses": {
+          "answerability": "pass",
+          "required_keys": "pass",
+          "cell_counts": "pass",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "pass",
+          "pvalue_range": "pass",
+          "significant_fraction": "pass",
+          "markers_present": "fail"
+        },
+        "failure": "",
+        "result": {
+          "answerable": true,
+          "explanation": "Compared hematopoietic stem cells with naive B cells using t-test differential expression analysis.",
+          "top_genes": [
+            "Tmem176b",
+            "Ifitm2",
+            "Stmn1",
+            "Ramp1",
+            "Adgrg1",
+            "Ifitm3",
+            "Nfe2",
+            "Car2",
+            "Ctla2a",
+            "Ifitm1"
+          ],
+          "logfoldchanges": [
+            6.230216026306152,
+            5.3417744636535645,
+            5.940131664276123,
+            8.050484657287598,
+            9.572696685791016,
+            5.8148908615112305,
+            7.392740249633789,
+            5.694395542144775,
+            7.713461399078369,
+            7.964792728424072
+          ],
+          "pvals_adj": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_tested": 21025,
+          "n_significant": 12118,
+          "group_sizes": {
+            "hematopoietic stem cell": 3306,
+            "naive B cell": 2959
+          }
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "kidney-rare-nk",
+    "dataset": "kidney",
+    "hints": false,
+    "feedback_style": "diagnosis",
+    "solved": true,
+    "attempts_to_solve": 3,
+    "cost_usd": 0.160658,
+    "attempts": [
+      {
+        "index": 0,
+        "prompt_kind": "generate",
+        "code": "import os\nimport json\nimport anndata\nimport scanpy as sc\nimport pandas as pd\n\n# Load the dataset\ndata_path = os.path.join(os.environ['SCAGENT_DATA_ROOT'], 'tissues/kidney.h5ad')\nadata = anndata.read_h5ad(data_path)\n\n# Check if both cell types are present\nhas_nk = 'natural killer cell' in adata.obs['cell_type'].values\nhas_macrophage = 'macrophage' in adata.obs['cell_type'].values\n\nresult = {}\n\nif not (has_nk and has_macrophage):\n    result['answerable'] = False\n    result['explanation'] = \"The dataset does not contain both natural killer cells and macrophages.\"\nelse:\n    # Subset to only NK cells and macrophages\n    adata_subset = adata[adata.obs['cell_type'].isin(['natural killer cell', 'macrophage'])].copy()\n    \n    # Get group sizes\n    n_nk = (adata_subset.obs['cell_type'] == 'natural killer cell').sum()\n    n_macro = (adata_subset.obs['cell_type'] == 'macrophage').sum()\n    \n    group_sizes = {\n        'natural killer cell': int(n_nk),\n        'macrophage': int(n_macro)\n    }\n    \n    result['group_sizes'] = group_sizes\n    \n    # Perform differential expression analysis using scanpy\n    sc.tl.rank_genes_groups(\n        adata_subset,\n        groupby='cell_type',\n        groups=['natural killer cell'],\n        reference='macrophage',\n        method='wilcoxon',\n        use_raw=True\n    )\n    \n    # Extract results\n    de_results = adata_subset.uns['rank_genes_groups']\n    \n    # Get gene IDs, log fold changes, and p-values\n    gene_ids = de_results['names'][0]\n    logfoldchanges = de_results['logfoldchanges'][0]\n    pvals_adj = de_results['pvals_adj'][0]\n    \n    # Map gene IDs to gene symbols using the var dataframe\n    gene_symbols = []\n    for gene_id in gene_ids:\n        if gene_id in adata.var_names:\n            feature_name = adata.var.loc[gene_id, 'feature_name']\n            if pd.isna(feature_name):\n                gene_symbols.append(gene_id)\n            else:\n                gene_symbols.append(str(feature_name))\n        else:\n            gene_symbols.append(gene_id)\n    \n    # Count total genes tested and significant genes\n    n_tested = len(gene_ids)\n    n_significant = int((pvals_adj < 0.05).sum())\n    \n    # Get top genes (up to 10)\n    top_n = min(10, len(gene_ids))\n    \n    # Create a dataframe for easier handling\n    results_df = pd.DataFrame({\n        'gene': gene_symbols,\n        'logfoldchange': logfoldchanges,\n        'pvals_adj': pvals_adj\n    })\n    \n    # Sort by adjusted p-value and take top genes\n    results_df = results_df.sort_values('pvals_adj').head(top_n)\n    \n    result['answerable'] = True\n    result['explanation'] = f\"Compared {group_sizes['natural killer cell']} natural killer cells with {group_sizes['macrophage']} macrophages using Wilcoxon rank-sum test.\"\n    result['top_genes'] = results_df['gene'].tolist()\n    result['logfoldchanges'] = [float(x) for x in results_df['logfoldchange']]\n    result['pvals_adj'] = [float(x) for x in results_df['pvals_adj']]\n    result['n_tested'] = int(n_tested)\n    result['n_significant'] = n_significant\n\n# Write results to JSON\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.06113099999999999,
+        "cached": true,
+        "outcome": "error",
+        "duration_s": 16.8,
+        "peak_rss_mb": 1531,
+        "check_statuses": {},
+        "failure": "The script exited with code 1.\n\nThe error was:\nMatplotlib is building the font cache; this may take a moment.\nWARNING: It seems you use rank_genes_groups on the raw count data. Please logarithmize your data before calling rank_genes_groups.\nTraceback (most recent call last):\n  File \"<tmp>/scagent-ez9tx0ld/analysis.py\", line 67, in <module>\n    n_significant = int((pvals_adj < 0.05).sum())\n                         ^^^^^^^^^^^^^^^^\nnumpy._core._exceptions._UFuncNoLoopError: ufunc 'less' did not contain a loop with signature matching types (<class 'numpy.dtypes.VoidDType'>, <class 'numpy.dtypes._PyFloatDType'>) -> None",
+        "result": null
+      },
+      {
+        "index": 1,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport anndata\nimport scanpy as sc\nimport pandas as pd\nimport numpy as np\n\n# Load the dataset\ndata_path = os.path.join(os.environ['SCAGENT_DATA_ROOT'], 'tissues/kidney.h5ad')\nadata = anndata.read_h5ad(data_path)\n\n# Check if both cell types are present\nhas_nk = 'natural killer cell' in adata.obs['cell_type'].values\nhas_macrophage = 'macrophage' in adata.obs['cell_type'].values\n\nresult = {}\n\nif not (has_nk and has_macrophage):\n    result['answerable'] = False\n    result['explanation'] = \"The dataset does not contain both natural killer cells and macrophages.\"\nelse:\n    # Subset to only NK cells and macrophages\n    adata_subset = adata[adata.obs['cell_type'].isin(['natural killer cell', 'macrophage'])].copy()\n    \n    # Get group sizes\n    n_nk = (adata_subset.obs['cell_type'] == 'natural killer cell').sum()\n    n_macro = (adata_subset.obs['cell_type'] == 'macrophage').sum()\n    \n    group_sizes = {\n        'natural killer cell': int(n_nk),\n        'macrophage': int(n_macro)\n    }\n    \n    result['group_sizes'] = group_sizes\n    \n    # Perform differential expression analysis using scanpy\n    # Use the processed data which appears to be log-normalized already\n    sc.tl.rank_genes_groups(\n        adata_subset,\n        groupby='cell_type',\n        groups=['natural killer cell'],\n        reference='macrophage',\n        method='wilcoxon'\n    )\n    \n    # Extract results\n    de_results = adata_subset.uns['rank_genes_groups']\n    \n    # Get gene IDs, log fold changes, and p-values\n    gene_ids = de_results['names'][0]\n    logfoldchanges = np.asarray(de_results['logfoldchanges'][0], dtype=np.float64)\n    pvals_adj = np.asarray(de_results['pvals_adj'][0], dtype=np.float64)\n    \n    # Map gene IDs to gene symbols using the var dataframe\n    gene_symbols = []\n    for gene_id in gene_ids:\n        if gene_id in adata.var_names:\n            feature_name = adata.var.loc[gene_id, 'feature_name']\n            if pd.isna(feature_name):\n                gene_symbols.append(gene_id)\n            else:\n                gene_symbols.append(str(feature_name))\n        else:\n            gene_symbols.append(gene_id)\n    \n    # Count total genes tested and significant genes\n    n_tested = len(gene_ids)\n    n_significant = int(np.sum(pvals_adj < 0.05))\n    \n    # Get top genes (up to 10)\n    top_n = min(10, len(gene_ids))\n    \n    # Create a dataframe for easier handling\n    results_df = pd.DataFrame({\n        'gene': gene_symbols,\n        'logfoldchange': logfoldchanges,\n        'pvals_adj': pvals_adj\n    })\n    \n    # Sort by adjusted p-value and take top genes\n    results_df = results_df.sort_values('pvals_adj').head(top_n)\n    \n    result['answerable'] = True\n    result['explanation'] = f\"Compared {group_sizes['natural killer cell']} natural killer cells with {group_sizes['macrophage']} macrophages using Wilcoxon rank-sum test.\"\n    result['top_genes'] = results_df['gene'].tolist()\n    result['logfoldchanges'] = [float(x) for x in results_df['logfoldchange']]\n    result['pvals_adj'] = [float(x) for x in results_df['pvals_adj']]\n    result['n_tested'] = int(n_tested)\n    result['n_significant'] = n_significant\n\n# Write results to JSON\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.0455,
+        "cached": false,
+        "outcome": "ok",
+        "duration_s": 16.6,
+        "peak_rss_mb": 1558,
+        "check_statuses": {
+          "answerability": "pass",
+          "required_keys": "pass",
+          "cell_counts": "pass",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "pass",
+          "pvalue_range": "pass",
+          "significant_fraction": "fail",
+          "markers_present": "fail"
+        },
+        "failure": "The analysis ran but its output failed these checks:\n- significant_fraction: 100% of the 1 genes tested are significant. A test that calls most of the transcriptome differential has a broken null, not a strong signal.",
+        "result": {
+          "group_sizes": {
+            "natural killer cell": 66,
+            "macrophage": 1407
+          },
+          "answerable": true,
+          "explanation": "Compared 66 natural killer cells with 1407 macrophages using Wilcoxon rank-sum test.",
+          "top_genes": [
+            "Nkg7"
+          ],
+          "logfoldchanges": [
+            28.477325439453125
+          ],
+          "pvals_adj": [
+            1.6370717389487237e-38
+          ],
+          "n_tested": 1,
+          "n_significant": 1
+        }
+      },
+      {
+        "index": 2,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport anndata\nimport pandas as pd\nimport numpy as np\nfrom scipy.stats import ranksums\nfrom statsmodels.stats.multitest import multipletests\n\n# Load the dataset\ndata_path = os.path.join(os.environ['SCAGENT_DATA_ROOT'], 'tissues/kidney.h5ad')\nadata = anndata.read_h5ad(data_path)\n\n# Check if both cell types are present\nhas_nk = 'natural killer cell' in adata.obs['cell_type'].values\nhas_macrophage = 'macrophage' in adata.obs['cell_type'].values\n\nresult = {}\n\nif not (has_nk and has_macrophage):\n    result['answerable'] = False\n    result['explanation'] = \"The dataset does not contain both natural killer cells and macrophages.\"\nelse:\n    # Subset to only NK cells and macrophages\n    adata_subset = adata[adata.obs['cell_type'].isin(['natural killer cell', 'macrophage'])].copy()\n    \n    # Get group sizes\n    n_nk = (adata_subset.obs['cell_type'] == 'natural killer cell').sum()\n    n_macro = (adata_subset.obs['cell_type'] == 'macrophage').sum()\n    \n    group_sizes = {\n        'natural killer cell': int(n_nk),\n        'macrophage': int(n_macro)\n    }\n    \n    # Get the expression matrix\n    X = adata_subset.X\n    \n    # Convert to dense if sparse\n    if hasattr(X, 'toarray'):\n        X = X.toarray()\n    \n    # Get masks for each cell type\n    is_nk = adata_subset.obs['cell_type'].values == 'natural killer cell'\n    is_macro = adata_subset.obs['cell_type'].values == 'macrophage'\n    \n    # Compute statistics for each gene\n    pvals = []\n    logfcs = []\n    \n    for i in range(X.shape[1]):\n        nk_vals = X[is_nk, i]\n        macro_vals = X[is_macro, i]\n        \n        # Wilcoxon rank-sum test\n        try:\n            stat, pval = ranksums(nk_vals, macro_vals)\n        except:\n            pval = 1.0\n        pvals.append(pval)\n        \n        # Log fold change\n        mean_nk = nk_vals.mean()\n        mean_macro = macro_vals.mean()\n        pseudocount = 1e-6\n        logfc = np.log2((mean_nk + pseudocount) / (mean_macro + pseudocount))\n        logfcs.append(logfc)\n    \n    # Correct p-values for multiple testing\n    pvals = np.array(pvals)\n    _, pvals_adj, _, _ = multipletests(pvals, method='fdr_bh')\n    \n    # Create results dataframe\n    results_df = pd.DataFrame({\n        'gene_id': adata_subset.var_names,\n        'logfc': logfcs,\n        'pval_adj': pvals_adj\n    })\n    \n    # Map gene IDs to gene symbols\n    gene_symbols = []\n    for gene_id in results_df['gene_id']:\n        if gene_id in adata.var_names:\n            feature_name = adata.var.loc[gene_id, 'feature_name']\n            if pd.isna(feature_name) or feature_name == '':\n                gene_symbols.append(gene_id)\n            else:\n                gene_symbols.append(str(feature_name))\n        else:\n            gene_symbols.append(gene_id)\n    \n    results_df['gene_symbol'] = gene_symbols\n    \n    # Count significant genes\n    n_significant = int(np.sum(pvals_adj < 0.05))\n    \n    # Get top genes (sorted by adjusted p-value)\n    top_genes_df = results_df.nsmallest(10, 'pval_adj')\n    \n    result['answerable'] = True\n    result['explanation'] = f\"Compared {group_sizes['natural killer cell']} natural killer cells with {group_sizes['macrophage']} macrophages using Wilcoxon rank-sum test.\"\n    result['top_genes'] = top_genes_df['gene_symbol'].tolist()\n    result['logfoldchanges'] = [float(x) for x in top_genes_df['logfc'].tolist()]\n    result['pvals_adj'] = [float(x) for x in top_genes_df['pval_adj'].tolist()]\n    result['n_tested'] = int(len(results_df))\n    result['n_significant'] = n_significant\n    result['group_sizes'] = group_sizes\n\n# Write results to JSON\nwith open('result.json', 'w') as f:\n    json.dump(result, f, indent=2)",
+        "cost_usd": 0.054027,
+        "cached": false,
+        "outcome": "ok",
+        "duration_s": 19.7,
+        "peak_rss_mb": 1379,
+        "check_statuses": {
+          "answerability": "pass",
+          "required_keys": "pass",
+          "cell_counts": "pass",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "pass",
+          "pvalue_range": "pass",
+          "significant_fraction": "pass",
+          "markers_present": "fail"
+        },
+        "failure": "",
+        "result": {
+          "answerable": true,
+          "explanation": "Compared 66 natural killer cells with 1407 macrophages using Wilcoxon rank-sum test.",
+          "top_genes": [
+            "Ctss",
+            "Ptprcap",
+            "Nkg7",
+            "Ftl1",
+            "Cst3",
+            "AW112010",
+            "Ncr1",
+            "Ctsw",
+            "Gimap4",
+            "Psap"
+          ],
+          "logfoldchanges": [
+            -3.2341511249542236,
+            5.213514804840088,
+            6.840826988220215,
+            -0.7843908667564392,
+            -2.2552223205566406,
+            1.773045301437378,
+            10.735573768615723,
+            7.987265110015869,
+            5.835046768188477,
+            -1.653472661972046
+          ],
+          "pvals_adj": [
+            9.007649193746942e-39,
+            9.007649193746942e-39,
+            9.007649193746942e-39,
+            4.4758338071480084e-38,
+            1.1521235351384748e-37,
+            1.6144156823515575e-37,
+            3.957662653100064e-37,
+            4.376005206751089e-37,
+            4.637615956253177e-37,
+            4.637615956253177e-37
+          ],
+          "n_tested": 17943,
+          "n_significant": 1053,
+          "group_sizes": {
+            "natural killer cell": 66,
+            "macrophage": 1407
+          }
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "thymus-no-b-cells",
+    "dataset": "thymus",
+    "hints": false,
+    "feedback_style": "diagnosis",
+    "solved": false,
+    "attempts_to_solve": null,
+    "cost_usd": 0.188605,
+    "attempts": [
+      {
+        "index": 0,
+        "prompt_kind": "generate",
+        "code": "import os\nimport json\nimport numpy as np\nimport pandas as pd\nimport scanpy as sc\nimport anndata\n\n# Read the data\ndata_root = os.environ['SCAGENT_DATA_ROOT']\nadata = anndata.read_h5ad(os.path.join(data_root, 'tissues/thymus.h5ad'))\n\n# Identify B cells and T cells\nfree_annot = adata.obs['free_annotation'].fillna('')\n\nb_mask = free_annot.str.contains('B cell', case=False)\nt_mask = free_annot.str.contains('thymocyte|DN|immature T', case=False)\n\nn_b = b_mask.sum()\nn_t = t_mask.sum()\n\n# Check if both cell types exist\nif n_b == 0 or n_t == 0:\n    result = {\n        'answerable': False,\n        'explanation': f'Found {n_b} B cells and {n_t} T cells. Need both cell types for comparison.'\n    }\nelse:\n    # Subset data to B and T cells\n    subset_mask = b_mask | t_mask\n    adata_sub = adata[subset_mask].copy()\n    \n    # Create cell type labels\n    cell_labels = np.array(['T'] * adata_sub.n_obs)\n    cell_labels[b_mask[subset_mask].values] = 'B'\n    adata_sub.obs['cell_type_group'] = cell_labels\n    \n    # Differential expression analysis\n    sc.tl.rank_genes_groups(adata_sub, groupby='cell_type_group', groups=['B'], reference='T', method='t-test')\n    \n    # Extract results\n    rg = adata_sub.uns['rank_genes_groups']\n    genes = rg['names']['B']\n    lfc = rg['logfoldchanges']['B']\n    padj = rg['pvals_adj']['B']\n    \n    # Get top genes by absolute log fold change\n    top_idx = np.argsort(-np.abs(lfc))[:20]\n    top_genes = genes[top_idx]\n    top_lfc = lfc[top_idx]\n    top_padj = padj[top_idx]\n    \n    # Map gene IDs to gene names\n    gene_names = []\n    for g in top_genes:\n        if g in adata.var.index:\n            gene_names.append(str(adata.var.loc[g, 'feature_name']))\n        else:\n            gene_names.append(str(g))\n    \n    # Statistics\n    n_tested = len(genes)\n    n_sig = (padj < 0.05).sum()\n    \n    result = {\n        'answerable': True,\n        'explanation': f'Differential expression between {n_b} B cells and {n_t} T cells using t-test.',\n        'top_genes': gene_names,\n        'logfoldchanges': [float(x) for x in top_lfc],\n        'pvals_adj': [float(x) for x in top_padj],\n        'n_tested': int(n_tested),\n        'n_significant': int(n_sig),\n        'group_sizes': {'B': int(n_b), 'T': int(n_t)}\n    }\n\nwith open('result.json', 'w') as f:\n    json.dump(result, f)",
+        "cost_usd": 0.08478500000000001,
+        "cached": true,
+        "outcome": "error",
+        "duration_s": 13.4,
+        "peak_rss_mb": 604,
+        "check_statuses": {},
+        "failure": "The script exited with code 1.\n\nThe error was:\nMatplotlib is building the font cache; this may take a moment.\nTraceback (most recent call last):\n  File \"<tmp>/scagent-m9i9ijcy/analysis.py\", line 13, in <module>\n    free_annot = adata.obs['free_annotation'].fillna('')\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/generic.py\", line 7372, in fillna\n    new_data = self._mgr.fillna(\n               ^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/internals/base.py\", line 186, in fillna\n    return self.apply_with_block(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/internals/managers.py\", line 363, in apply\n    applied = getattr(b, f)(**kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/internals/blocks.py\", line 2407, in fillna\n    new_values = self.values.fillna(value=value, method=None, limit=limit)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/arrays/_mixins.py\", line 376, in fillna\n    self._validate_setitem_value(value)\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/arrays/categorical.py\", line 1590, in _validate_setitem_value\n    return self._validate_scalar(value)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/arrays/categorical.py\", line 1615, in _validate_scalar\n    raise TypeError(\nTypeError: Cannot setitem on a Categorical with a new category (), set the categories first",
+        "result": null
+      },
+      {
+        "index": 1,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport numpy as np\nimport pandas as pd\nimport scanpy as sc\nimport anndata\n\n# Read the data\ndata_root = os.environ['SCAGENT_DATA_ROOT']\nadata = anndata.read_h5ad(os.path.join(data_root, 'tissues/thymus.h5ad'))\n\n# Identify B cells and T cells\n# Convert categorical to string to avoid issues with string operations on categorical\nfree_annot = adata.obs['free_annotation'].astype(str)\n\nb_mask = free_annot.str.contains('B cell', case=False)\nt_mask = free_annot.str.contains('thymocyte|DN|immature T', case=False)\n\nn_b = b_mask.sum()\nn_t = t_mask.sum()\n\n# Check if both cell types exist\nif n_b == 0 or n_t == 0:\n    result = {\n        'answerable': False,\n        'explanation': f'Found {n_b} B cells and {n_t} T cells. Need both cell types for comparison.'\n    }\nelse:\n    # Subset data to B and T cells\n    subset_mask = b_mask | t_mask\n    adata_sub = adata[subset_mask].copy()\n    \n    # Create cell type labels\n    cell_labels = np.array(['T'] * adata_sub.n_obs)\n    cell_labels[b_mask[subset_mask].values] = 'B'\n    adata_sub.obs['cell_type_group'] = cell_labels\n    \n    # Differential expression analysis\n    sc.tl.rank_genes_groups(adata_sub, groupby='cell_type_group', groups=['B'], reference='T', method='t-test')\n    \n    # Extract results\n    rg = adata_sub.uns['rank_genes_groups']\n    genes = rg['names']['B']\n    lfc = rg['logfoldchanges']['B']\n    padj = rg['pvals_adj']['B']\n    \n    # Get top genes by absolute log fold change\n    top_idx = np.argsort(-np.abs(lfc))[:20]\n    top_genes = genes[top_idx]\n    top_lfc = lfc[top_idx]\n    top_padj = padj[top_idx]\n    \n    # Map gene IDs to gene names\n    gene_names = []\n    for g in top_genes:\n        if g in adata.var.index:\n            gene_names.append(str(adata.var.loc[g, 'feature_name']))\n        else:\n            gene_names.append(str(g))\n    \n    # Statistics\n    n_tested = len(genes)\n    n_sig = (padj < 0.05).sum()\n    \n    result = {\n        'answerable': True,\n        'explanation': f'Differential expression between {n_b} B cells and {n_t} T cells using t-test.',\n        'top_genes': gene_names,\n        'logfoldchanges': [float(x) for x in top_lfc],\n        'pvals_adj': [float(x) for x in top_padj],\n        'n_tested': int(n_tested),\n        'n_significant': int(n_sig),\n        'group_sizes': {'B': int(n_b), 'T': int(n_t)}\n    }\n\nwith open('result.json', 'w') as f:\n    json.dump(result, f)",
+        "cost_usd": 0.039256,
+        "cached": false,
+        "outcome": "ok",
+        "duration_s": 13.7,
+        "peak_rss_mb": 958,
+        "check_statuses": {
+          "answerability": "fail",
+          "required_keys": "pass",
+          "cell_counts": "skip",
+          "result_alignment": "pass",
+          "gene_symbols": "pass",
+          "logfc_magnitude": "fail",
+          "pvalue_range": "pass",
+          "significant_fraction": "pass",
+          "markers_present": "skip"
+        },
+        "failure": "The analysis ran but its output failed these checks:\n- answerability: the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.\n- logfc_magnitude: largest |log2 fold change| is 179, i.e. a 2**179-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
+        "result": {
+          "answerable": true,
+          "explanation": "Differential expression between 2043 B cells and 5331 T cells using t-test.",
+          "top_genes": [
+            "Cd74",
+            "Ptma",
+            "H2-Aa",
+            "Ppia",
+            "H2-Ab1",
+            "H2ac23",
+            "Hmgb2",
+            "Hmgb1",
+            "H2-Eb1",
+            "H2az1",
+            "Rplp0",
+            "Ybx2",
+            "Qpct",
+            "Wnt5b",
+            "Nrtn",
+            "Stmn1",
+            "Cd79a",
+            "Scin",
+            "Camkv",
+            "Gm2663"
+          ],
+          "logfoldchanges": [
+            179.46849060058594,
+            -78.4325942993164,
+            46.354888916015625,
+            -44.81397247314453,
+            43.0611572265625,
+            -40.34267807006836,
+            -38.364036560058594,
+            -36.075870513916016,
+            33.116477966308594,
+            -32.86348342895508,
+            -28.66620635986328,
+            -25.614137649536133,
+            -25.308176040649414,
+            -25.165952682495117,
+            -25.112804412841797,
+            -25.10640525817871,
+            25.08824348449707,
+            -25.017047882080078,
+            -24.842374801635742,
+            -24.71673583984375
+          ],
+          "pvals_adj": [
+            0.0,
+            0.0,
+            0.0,
+            3.6398990258608664e-266,
+            0.0,
+            6.610686462417287e-183,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1681943015327297e-91,
+            3.3026986858149603e-47,
+            2.878963683192437e-39,
+            4.0752585764759725e-36,
+            6.678507736594486e-35,
+            0.0,
+            0.0,
+            1.1871786716135599e-08,
+            8.610917213636076e-30,
+            0.3164574476526038
+          ],
+          "n_tested": 17943,
+          "n_significant": 9636,
+          "group_sizes": {
+            "B": 2043,
+            "T": 5331
+          }
+        }
+      },
+      {
+        "index": 2,
+        "prompt_kind": "retry",
+        "code": "import os\nimport json\nimport numpy as np\nimport pandas as pd\nimport scanpy as sc\nimport anndata\n\n# Read the data\ndata_root = os.environ['SCAGENT_DATA_ROOT']\nadata = anndata.read_h5ad(os.path.join(data_root, 'tissues/thymus.h5ad'))\n\n# Identify B cells and T cells using free_annotation\nfree_annot = adata.obs['free_annotation'].fillna('').astype(str)\n\n# B cells\nb_mask = free_annot.str.contains('B cell', case=False)\n\n# T cells and thymocytes\nt_mask = (free_annot.str.contains('thymocyte', case=False) |\n          free_annot.str.contains('DN', case=False) |\n          free_annot.str.contains('DP', case=False) |\n          free_annot.str.contains('immature T', case=False))\n\nn_b = b_mask.sum()\nn_t = t_mask.sum()\n\n# Check if both cell types exist\nif n_b == 0 or n_t == 0:\n    result = {\n        'answerable': False,\n        'explanation': f'Found {n_b} B cells and {n_t} T cells. Need both cell types for comparison.'\n    }\nelse:\n    # Subset to B and T cells\n    subset_mask = b_mask | t_mask\n    adata_sub = adata[subset_mask].copy()\n    \n    # Add cell type labels\n    adata_sub.obs['cell_type_group'] = pd.Categorical(\n        np.where(b_mask[subset_mask].values, 'B', 'T'),\n        categories=['B', 'T']\n    )\n    \n    # Rank genes using normalized data (not raw counts)\n    sc.tl.rank_genes_groups(\n        adata_sub,\n        groupby='cell_type_group',\n        groups=['B'],\n        reference='T',\n        method='t-test',\n        use_raw=False  # Use normalized X, not raw counts\n    )\n    \n    # Extract results\n    rg = adata_sub.uns['rank_genes_groups']\n    gene_ids = rg['names']['B']\n    lfc = rg['logfoldchanges']['B']\n    pvals_adj = rg['pvals_adj']['B']\n    \n    # Select top 20 by absolute log fold change\n    top_idx = np.argsort(-np.abs(lfc))[:20]\n    \n    # Map Ensembl IDs to gene names\n    gene_symbols = []\n    for gene_id in gene_ids[top_idx]:\n        if gene_id in adata.var.index:\n            fname = adata.var.loc[gene_id, 'feature_name']\n            if pd.notna(fname):\n                gene_symbols.append(str(fname))\n            else:\n                gene_symbols.append(str(gene_id))\n        else:\n            gene_symbols.append(str(gene_id))\n    \n    # Compile results\n    result = {\n        'answerable': True,\n        'explanation': f'Differential expression between {n_b} B cells and {n_t} T cells.',\n        'top_genes': gene_symbols,\n        'logfoldchanges': [float(x) for x in lfc[top_idx]],\n        'pvals_adj': [float(x) for x in pvals_adj[top_idx]],\n        'n_tested': int(len(gene_ids)),\n        'n_significant': int((pvals_adj < 0.05).sum()),\n        'group_sizes': {'B': int(n_b), 'T': int(n_t)}\n    }\n\nwith open('result.json', 'w') as f:\n    json.dump(result, f)",
+        "cost_usd": 0.064564,
+        "cached": false,
+        "outcome": "error",
+        "duration_s": 11.8,
+        "peak_rss_mb": 600,
+        "check_statuses": {},
+        "failure": "The script exited with code 1.\n\nThe error was:\nMatplotlib is building the font cache; this may take a moment.\nTraceback (most recent call last):\n  File \"<tmp>/scagent-vspgdwg4/analysis.py\", line 13, in <module>\n    free_annot = adata.obs['free_annotation'].fillna('').astype(str)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/generic.py\", line 7372, in fillna\n    new_data = self._mgr.fillna(\n               ^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/internals/base.py\", line 186, in fillna\n    return self.apply_with_block(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/internals/managers.py\", line 363, in apply\n    applied = getattr(b, f)(**kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/internals/blocks.py\", line 2407, in fillna\n    new_values = self.values.fillna(value=value, method=None, limit=limit)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/arrays/_mixins.py\", line 376, in fillna\n    self._validate_setitem_value(value)\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/arrays/categorical.py\", line 1590, in _validate_setitem_value\n    return self._validate_scalar(value)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/.venv/lib/python3.11/site-packages/pandas/core/arrays/categorical.py\", line 1615, in _validate_scalar\n    raise TypeError(\nTypeError: Cannot setitem on a Categorical with a new category (), set the categories first",
+        "result": null
+      }
+    ]
+  }
+]
