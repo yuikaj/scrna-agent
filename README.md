@@ -51,6 +51,11 @@ statistical mistake is isolated from the cosmetic one.
 | significant_fraction | high | pass | pass | pass |
 | markers_present | low | **fail** | pass | pass |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="reports/figures/checks-power-dark.png">
+  <img src="reports/figures/checks-power-light.png" alt="Status matrix of nine checks against three variants of the same analysis. Only logfc_magnitude fails the middle variant, raw counts with symbols mapped.">
+</picture>
+
 One check out of nine catches the isolated mistake. The marker-presence check,
 the one everybody reaches for first, passes it: the raw-counts run recovers every
 canonical marker, because the ranking survives. It is kept in the suite and
@@ -125,8 +130,13 @@ the arms start from the same mistakes.
 
 | difference, mechanism minus diagnosis | estimate | 95% CI |
 |---|---|---|
-| corrected the call | +30% | **+6% to +48%** |
-| run passed | +15% | 0% to +32% |
+| corrected the call | +30pp | **+6pp to +48pp** |
+| run passed | +15pp | 0pp to +32pp |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="reports/figures/feedback-wording-dark.png">
+  <img src="reports/figures/feedback-wording-light.png" alt="Left: correction rate 70 percent for diagnosis versus 100 percent for mechanism, and pass rate 80 versus 95 percent. Right: the difference in percentage points with bootstrap intervals, one excluding zero and one touching it.">
+</picture>
 
 The two lines say different things and both are worth stating.
 
