@@ -114,20 +114,44 @@ spelled out with the parameter named. Same prompts, tasks, budget and model; the
 first attempt of each task is literally the same cached call in both arms, so any
 difference is attributable to the wording.
 
-| | tasks that hit the check | corrected the call afterwards | ended up passing |
+Five replicates per arm, 25 chains each. The check fired on 20 of 25 in both
+arms, which it should: the first attempt is the same cached call either way, so
+the arms start from the same mistakes.
+
+| | chains that hit the check | corrected the call afterwards | run ended up passing |
 |---|---|---|---|
-| diagnosis | 3 of 5 | 2 | 1 |
-| mechanism | 4 of 5 | 3 | 3 |
+| diagnosis | 20 of 25 | 14 (70%) | 16 (80%) |
+| mechanism | 20 of 25 | **20 (100%)** | 19 (95%) |
 
-The direction favours naming the mechanism, and the liver task, the one that
-motivated the experiment, flipped from unsolved-twice to solved on the second
-attempt with the fix applied. **This is one replicate over five tasks, and that is
-not enough to claim the effect.** A one-task difference is inside the run-to-run
-noise of a stochastic model. What the numbers support is that the wording is
-worth testing properly, not that it works. `llm.Client` carries a replicate axis
-for that reason; the replicated version of this table is the obvious next run.
+| difference, mechanism minus diagnosis | estimate | 95% CI |
+|---|---|---|
+| corrected the call | +30% | **+6% to +48%** |
+| run passed | +15% | 0% to +32% |
 
-`reports/feedback-ablation.json` holds the per-task record.
+The two lines say different things and both are worth stating.
+
+**Naming the mechanism made the model apply the fix every time**, and that
+interval excludes zero. Told only the diagnosis, it corrected the call in 70% of
+chains; told which parameter was reading which matrix, in 100%.
+
+**Whether the whole run then passed is not established by this design.** That
+interval touches zero. It should: a chain can learn the fix and still fail on an
+unrelated pandas error, and those crashes are noise with respect to the wording.
+Reporting the second number as a win would be reading past what the design
+supports.
+
+Intervals are bootstrapped over tasks, not over chains. The five tasks are the
+sample being generalised from and their replicates are repeated measures of the
+same task; resampling chains would treat five tasks as twenty-five and shrink the
+interval to a width the design cannot support.
+
+The single-replicate version of this experiment gave 2 of 3 against 3 of 4 and
+looked like the same story. It was noise: the diagnosis arm's real correction
+rate is 70%, not 67%, and its real pass rate is 80%, not 33%. Five tasks in one
+pass cannot tell a 30-point effect from a coin flip, which is why the replicate
+axis exists.
+
+`reports/feedback-ablation.json` holds the per-chain record. Cost: $5.96.
 
 ## Two bugs the harness had, and what they cost
 

@@ -22,15 +22,27 @@ whether the next script the model wrote actually stopped the call from reading
 ``.raw``. A wording can teach the fix and still leave the run failing for some
 other reason, and that is worth seeing separately.
 
-Usage: python scripts/03_feedback_ablation.py [--max-attempts 3]
+**Replicates are the point of this version.** The first pass ran each arm once
+over five tasks and produced a one-task difference, which is inside the
+run-to-run noise of a stochastic model and supports nothing. Each arm now runs
+several independent replicates, and the difference is reported with a bootstrap
+interval resampled over *tasks*, not over chains: the five tasks are the sample
+being generalised from, and their replicates are repeated measures of the same
+task rather than independent evidence. Resampling chains would treat five tasks
+as twenty-five and shrink the interval to a width the design cannot support.
+
+Usage:
+    python scripts/03_feedback_ablation.py [--replicates 5] [--workers 2]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -47,89 +59,167 @@ _FIX_PATTERNS = [
     re.compile(r"del\s+\w+\.raw"),
 ]
 
+#: Fixed so the interval is reproducible. Resampling is over tasks; see module
+#: docstring for why not over chains.
+BOOTSTRAP_SEED = 20260808
+BOOTSTRAP_ROUNDS = 10000
+
 
 def applied_fix(code: str) -> bool:
     return any(p.search(code) for p in _FIX_PATTERNS)
 
 
-def triggered_logfc(run) -> bool:
-    """Whether this run ever hit the check whose wording is under test.
-
-    Tasks that never trigger it carry no information about the wording, and
-    averaging them in would dilute the effect toward zero.
-    """
-    return any(
-        a.check_statuses.get("logfc_magnitude") == checks.FAIL for a in run.attempts
-    )
+def summarise_chain(run) -> dict:
+    """Reduce one retry chain to the three facts the comparison needs."""
+    fired = [
+        i for i, a in enumerate(run.attempts)
+        if a.check_statuses.get("logfc_magnitude") == checks.FAIL
+    ]
+    triggered = bool(fired)
+    corrected = False
+    if triggered:
+        # Only attempts written *after* the message can have responded to it.
+        corrected = any(applied_fix(a.code) for a in run.attempts[fired[0] + 1:])
+    return {
+        "task_id": run.task_id,
+        "replicate": run.replicate,
+        "triggered": triggered,
+        "corrected": corrected,
+        "solved": run.solved,
+        "attempts": run.n_attempts,
+        "cost_usd": run.cost_usd,
+    }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--replicates", type=int, default=5)
     ap.add_argument("--max-attempts", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=2,
+                    help="concurrent chains; each sandbox run peaks near 1.7 GB")
     args = ap.parse_args()
 
     client = llm.Client()
-    arms = {}
-    for style in (checks.DIAGNOSIS, checks.MECHANISM):
-        print(f"\n{'=' * 66}\nfeedback style: {style}\n{'=' * 66}")
-        runs = []
-        for task in tasks.TASKS:
-            run = agent.solve(
-                task, client, max_attempts=args.max_attempts,
-                feedback_style=style, verbose=False,
-            )
-            runs.append(run)
-            state = (
-                f"solved on {run.attempts_to_solve}" if run.solved
-                else f"unsolved after {run.n_attempts}"
-            )
-            fixed = any(applied_fix(a.code) for a in run.attempts)
-            print(f"  {task.id:30s} {state:20s} "
-                  f"fix in code: {'yes' if fixed else 'no ':3s}  ${run.cost_usd:.3f}")
-        arms[style] = runs
-        agent.save_runs(runs, REPORTS / f"runs-feedback-{style}.json")
+    jobs = [
+        (style, task, rep)
+        for style in (checks.DIAGNOSIS, checks.MECHANISM)
+        for rep in range(args.replicates)
+        for task in tasks.TASKS
+    ]
+    print(f"{len(jobs)} chains: 2 arms x {args.replicates} replicates x "
+          f"{len(tasks.TASKS)} tasks, {args.workers} at a time\n", flush=True)
 
-    summary = _compare(arms)
+    def run_one(job):
+        style, task, rep = job
+        run = agent.solve(
+            task, client, max_attempts=args.max_attempts,
+            feedback_style=style, replicate=rep,
+        )
+        row = summarise_chain(run)
+        row["style"] = style
+        print(f"  {style:10s} r{rep} {task.id:30s} "
+              f"{'solved' if run.solved else 'unsolved':9s} "
+              f"trig={'y' if row['triggered'] else 'n'} "
+              f"fix={'y' if row['corrected'] else 'n'} "
+              f"${run.cost_usd:.3f}", flush=True)
+        return run, row
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        results = list(pool.map(run_one, jobs))
+
+    rows = [row for _, row in results]
+    for style in (checks.DIAGNOSIS, checks.MECHANISM):
+        agent.save_runs(
+            [run for run, row in results if row["style"] == style],
+            REPORTS / f"runs-feedback-{style}.json",
+        )
+
+    summary = _compare(rows)
     print("\n" + summary["text"])
     out = REPORTS / "feedback-ablation.json"
-    out.write_text(json.dumps(summary["data"], indent=2) + "\n")
+    out.write_text(json.dumps({"rows": rows, **summary["data"]}, indent=2) + "\n")
     print(f"\nwrote {out.relative_to(datasets.ROOT)}")
     return 0
 
 
-def _compare(arms: dict) -> dict:
-    lines = ["Only the tasks that actually hit the check carry information:"]
-    data = {}
-    for style, runs in arms.items():
-        relevant = [r for r in runs if triggered_logfc(r)]
-        # Did the retry that followed the message change the call? Look only at
-        # attempts written after the check first fired.
-        fixed_after_feedback = 0
-        for r in relevant:
-            first_fire = next(
-                i for i, a in enumerate(r.attempts)
-                if a.check_statuses.get("logfc_magnitude") == checks.FAIL
-            )
-            later = r.attempts[first_fire + 1:]
-            if any(applied_fix(a.code) for a in later):
-                fixed_after_feedback += 1
-        solved = [r for r in relevant if r.solved]
-        data[style] = {
-            "n_triggered": len(relevant),
-            "n_fixed_after_feedback": fixed_after_feedback,
-            "n_solved": len(solved),
-            "cost_usd": round(sum(r.cost_usd for r in runs), 4),
-            "tasks_triggered": [r.task_id for r in relevant],
+def _rate(rows: list[dict], key: str) -> tuple[int, int]:
+    """Numerator and denominator of ``key`` among the chains that triggered."""
+    fired = [r for r in rows if r["triggered"]]
+    return sum(1 for r in fired if r[key]), len(fired)
+
+
+def _bootstrap_difference(rows: list[dict], key: str) -> tuple[float, float, float]:
+    """Point estimate and 95% interval for mechanism minus diagnosis.
+
+    Resamples tasks, carrying all of a task's replicates with it, because the
+    replicates are repeated measures of one task and not independent evidence
+    about the next task.
+    """
+    task_ids = sorted({r["task_id"] for r in rows})
+    by_task: dict[str, list[dict]] = {t: [] for t in task_ids}
+    for r in rows:
+        by_task[r["task_id"]].append(r)
+
+    def diff(sample_tasks: list[str]) -> float | None:
+        sampled = [r for t in sample_tasks for r in by_task[t]]
+        rates = {}
+        for style in (checks.DIAGNOSIS, checks.MECHANISM):
+            num, den = _rate([r for r in sampled if r["style"] == style], key)
+            if den == 0:
+                return None
+            rates[style] = num / den
+        return rates[checks.MECHANISM] - rates[checks.DIAGNOSIS]
+
+    point = diff(task_ids)
+    rng = random.Random(BOOTSTRAP_SEED)
+    draws = []
+    for _ in range(BOOTSTRAP_ROUNDS):
+        resampled = [rng.choice(task_ids) for _ in task_ids]
+        d = diff(resampled)
+        if d is not None:
+            draws.append(d)
+    draws.sort()
+    lo = draws[int(0.025 * len(draws))]
+    hi = draws[int(0.975 * len(draws)) - 1]
+    return point, lo, hi
+
+
+def _compare(rows: list[dict]) -> dict:
+    lines = ["Chains that hit the check are the only ones carrying information."]
+    data: dict = {"arms": {}, "differences": {}}
+    for style in (checks.DIAGNOSIS, checks.MECHANISM):
+        arm = [r for r in rows if r["style"] == style]
+        c_num, den = _rate(arm, "corrected")
+        s_num, _ = _rate(arm, "solved")
+        data["arms"][style] = {
+            "n_chains": len(arm),
+            "n_triggered": den,
+            "corrected": c_num,
+            "solved": s_num,
+            "corrected_rate": round(c_num / den, 4) if den else None,
+            "solved_rate": round(s_num / den, 4) if den else None,
+            "cost_usd": round(sum(r["cost_usd"] for r in arm), 4),
         }
+        rate = f"{c_num}/{den}" if den else "0/0"
         lines.append(
-            f"  {style:10s} triggered on {len(relevant)}/{len(runs)} tasks; "
-            f"of those, {fixed_after_feedback} produced a corrected call afterwards "
-            f"and {len(solved)} ended up passing"
+            f"  {style:10s} triggered on {den} of {len(arm)} chains; "
+            f"corrected the call {rate}, ended up passing {s_num}/{den}"
         )
-    lines.append(
-        "\n'corrected call' means the next script used use_raw=False, set .raw to "
-        "None, or deleted it. The model is never told which."
-    )
+
+    for key, label in [("corrected", "corrected the call"), ("solved", "passed")]:
+        point, lo, hi = _bootstrap_difference(rows, key)
+        data["differences"][key] = {
+            "mechanism_minus_diagnosis": round(point, 4),
+            "ci95": [round(lo, 4), round(hi, 4)],
+        }
+        crosses = lo <= 0 <= hi
+        lines.append(
+            f"\n{label}: mechanism minus diagnosis = {point:+.0%} "
+            f"(95% CI {lo:+.0%} to {hi:+.0%}, bootstrap over tasks)"
+            + ("\n  The interval contains zero, so this design does not "
+               "establish an effect." if crosses else
+               "\n  The interval excludes zero.")
+        )
     return {"text": "\n".join(lines), "data": data}
 
 

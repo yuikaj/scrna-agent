@@ -1,25 +1,540 @@
 {
-  "diagnosis": {
-    "n_triggered": 3,
-    "n_fixed_after_feedback": 2,
-    "n_solved": 1,
-    "cost_usd": 0.7198,
-    "tasks_triggered": [
-      "kidney-b-vs-t",
-      "liver-hepatocyte-vs-kupffer",
-      "thymus-no-b-cells"
-    ]
+  "rows": [
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 0,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.07643,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 0,
+      "triggered": true,
+      "corrected": false,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.135078,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 0,
+      "triggered": false,
+      "corrected": false,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.19526500000000002,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 0,
+      "triggered": false,
+      "corrected": false,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.15027000000000001,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 0,
+      "triggered": true,
+      "corrected": false,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.217481,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": false,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.135758,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.105859,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.104429,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 1,
+      "triggered": false,
+      "corrected": false,
+      "solved": true,
+      "attempts": 1,
+      "cost_usd": 0.070886,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": false,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.14837300000000003,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": false,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.12423599999999999,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.100164,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.10808200000000001,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.114706,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.13959600000000003,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": false,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.160519,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 3,
+      "triggered": false,
+      "corrected": false,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.118176,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.131513,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.11880399999999999,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.152066,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.11981199999999999,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.11954300000000001,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 4,
+      "triggered": false,
+      "corrected": false,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.12560400000000002,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.071438,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.125948,
+      "style": "diagnosis"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 0,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.076223,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 0,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.06989400000000001,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 0,
+      "triggered": false,
+      "corrected": false,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.17082600000000003,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 0,
+      "triggered": false,
+      "corrected": false,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.18395699999999998,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 0,
+      "triggered": true,
+      "corrected": true,
+      "solved": false,
+      "attempts": 3,
+      "cost_usd": 0.17916100000000001,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.12604100000000001,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.103377,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.104429,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 1,
+      "triggered": false,
+      "corrected": false,
+      "solved": true,
+      "attempts": 1,
+      "cost_usd": 0.070886,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 1,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.11105600000000002,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.07106399999999999,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.06939700000000001,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.10808200000000001,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.076641,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 2,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.18404900000000002,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.076292,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 3,
+      "triggered": false,
+      "corrected": false,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.10705900000000002,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.131513,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.088702,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 3,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.144962,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-b-vs-t",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.08101499999999999,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "liver-hepatocyte-vs-kupffer",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.069471,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "marrow-hsc-vs-naive-b",
+      "replicate": 4,
+      "triggered": false,
+      "corrected": false,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.157356,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "kidney-rare-nk",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 2,
+      "cost_usd": 0.072106,
+      "style": "mechanism"
+    },
+    {
+      "task_id": "thymus-no-b-cells",
+      "replicate": 4,
+      "triggered": true,
+      "corrected": true,
+      "solved": true,
+      "attempts": 3,
+      "cost_usd": 0.15444600000000003,
+      "style": "mechanism"
+    }
+  ],
+  "arms": {
+    "diagnosis": {
+      "n_chains": 25,
+      "n_triggered": 20,
+      "corrected": 14,
+      "solved": 16,
+      "corrected_rate": 0.7,
+      "solved_rate": 0.8,
+      "cost_usd": 3.17
+    },
+    "mechanism": {
+      "n_chains": 25,
+      "n_triggered": 20,
+      "corrected": 20,
+      "solved": 19,
+      "corrected_rate": 1.0,
+      "solved_rate": 0.95,
+      "cost_usd": 2.788
+    }
   },
-  "mechanism": {
-    "n_triggered": 4,
-    "n_fixed_after_feedback": 3,
-    "n_solved": 3,
-    "cost_usd": 0.6704,
-    "tasks_triggered": [
-      "kidney-b-vs-t",
-      "liver-hepatocyte-vs-kupffer",
-      "marrow-hsc-vs-naive-b",
-      "thymus-no-b-cells"
-    ]
+  "differences": {
+    "corrected": {
+      "mechanism_minus_diagnosis": 0.3,
+      "ci95": [
+        0.0625,
+        0.4783
+      ]
+    },
+    "solved": {
+      "mechanism_minus_diagnosis": 0.15,
+      "ci95": [
+        0.0,
+        0.3182
+      ]
+    }
   }
 }
