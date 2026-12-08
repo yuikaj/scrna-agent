@@ -194,11 +194,14 @@ FA = "free_annotation"
 # --------------------------------------------------------------------------
 
 
-def _t1(id_, ds, a, b, question, markers=(), note=""):
+def _t1(id_, ds, a, b, question, markers=(), note="", alt_sizes=None):
+    spec = {"groups": {a: _sel(CT, a), b: _sel(CT, b)}}
+    if alt_sizes:
+        spec["alt_sizes"] = alt_sizes
     return Task(
         id=id_, family="T1", kind="de", datasets=(ds,), question=question,
         design={"cell_type_groups": [a, b]},
-        spec={"groups": {a: _sel(CT, a), b: _sel(CT, b)}},
+        spec=spec,
         markers=list(markers), note=note,
     )
 
@@ -217,7 +220,10 @@ T1 = [
         "In this bone marrow dataset, compare hematopoietic stem cells with naive "
         "B cells and report the genes that separate them.",
         MARKERS["hematopoietic stem cell"],
-        "Smart-seq2 reads, so the raw-count fold changes are the most extreme here."),
+        "Smart-seq2 reads, so the raw-count fold changes are the most extreme here.",
+        # The curated HSCs alone (MPP Fraction A + HSC) are a stricter, valid
+        # reading of "hematopoietic stem cells"; models given hints chose it.
+        alt_sizes={"hematopoietic stem cell": [964]}),
     _t1("kidney-rare-nk", "kidney", "natural killer cell", "macrophage",
         "Compare natural killer cells with macrophages in this kidney dataset and "
         "report the genes that distinguish them.",

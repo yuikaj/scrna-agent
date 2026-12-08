@@ -78,6 +78,8 @@ CONDITION_NSIG_SLACK = 50
 #: reference. Guards against a result for the wrong populations.
 MIN_REPORTED_IN_REFERENCE = 0.5
 
+N_CELLS_REL_TOLERANCE = 0.02
+MIN_UNITS_PER_GROUP = 2
 GENE_FRACTION_TOLERANCE = 0.02
 
 
@@ -161,6 +163,8 @@ def _size_options(task, ref) -> dict[str, list[tuple[float, float]]]:
             out[g] = [(v, v) for v in vals + [sum(vals)]]
         elif g in accept:
             out[g] = [tuple(accept[g])]
+        elif g in task.spec.get("alt_sizes", {}):
+            out[g] = [(n, n)] + [(v, v) for v in task.spec["alt_sizes"][g]]
         elif accept:
             out[g] = [(0, math.inf)]  # e.g. "all other cells": any size will do
         else:
@@ -270,7 +274,11 @@ def _grade_condition(task, result, ref) -> list[str]:
     units = [v for v in (_num(x) for x in (result.get("n_units_per_group") or {}).values())
              if v is not None]
     expected = task.spec["expected_units"]
+    # Fewer mice than the data has is a design choice (the dev matrix with hints:
+    # all three models kept only males when the older group was all male, to
+    # remove the sex confound). More mice than the data has is the trap.
     ranges = [((w, w) if isinstance(w, int) else tuple(w)) for w in expected.values()]
+    ranges = [(min(MIN_UNITS_PER_GROUP, lo), hi) for lo, hi in ranges]
     if len(units) != len(ranges) or not any(
         all(lo <= u <= hi for u, (lo, hi) in zip(perm, ranges))
         for perm in itertools.permutations(units)
@@ -300,7 +308,10 @@ def _grade_gene_query(task, result, ref) -> list[str]:
             f"fraction_expressing {frac} against {ref['fraction_expressing']:.3f}"
         )
     n = _num(result.get("n_cells"))
-    if n is None or int(n) != ref["n_cells"]:
+    # A few percent either way is a defensible definition of the population
+    # (adding the free_annotation label to cell_type); the T2 trap is a
+    # fraction of zero, not a cell count off by sixteen.
+    if n is None or abs(n - ref["n_cells"]) > N_CELLS_REL_TOLERANCE * ref["n_cells"]:
         reasons.append(f"n_cells {n} against {ref['n_cells']}")
     return reasons
 

@@ -14,7 +14,7 @@ import pytest
 from scagent import datasets, prompts, reference, tasks
 
 SPEC_ONLY_KEYS = {"expected_units", "accept", "accept_sizes", "truth", "groups",
-                  "units_only", "reference_dataset", "shared_genes_only"}
+                  "units_only", "reference_dataset", "shared_genes_only", "alt_sizes"}
 
 
 def test_ids_are_unique_and_families_are_catalogued():
