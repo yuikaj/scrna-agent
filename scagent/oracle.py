@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 from dataclasses import dataclass, field
 
 from . import reference
@@ -56,6 +57,12 @@ LFC_REL_SLACK = 0.5
 # zero in the other group can double: Klrk1 13.9 on .X against 7.1 from counts.
 # The raw-count trap moves almost every gene, by an order of magnitude.
 LFC_MAX_OFF_SHARE = 0.2
+# A cell-type contrast may use mice as units (pseudobulk per mouse, paired test),
+# which is the better design when the same mice carry both types. It drops mice
+# with too few cells, so fewer cells are counted, and with 5 to 12 mice it finds
+# fewer significant genes. Recognised by units that are mice, not cells.
+DONOR_UNITS_MAX = 40
+DONOR_MIN_CELL_SHARE = 0.3
 
 #: Significant-gene count relative to the reference, for cell-type contrasts.
 #: Wilcoxon against a t-test differs by well under 2x on these group sizes.
@@ -93,12 +100,20 @@ def _declined(task, result: dict) -> bool:
     return str(result.get("conclusion", "")).strip().lower() == CANNOT
 
 
+_OWN_FAILURE = re.compile(r"\b(error|exception|traceback)\b", re.IGNORECASE)
+
+
 def grade(task, result) -> Grade:
     if not isinstance(result, dict):
         return Grade(CONTRACT_FAIL, ["no result object"])
     if "answerable" not in result:
         return Grade(CONTRACT_FAIL, ["answerable missing"])
 
+    if _declined(task, result) and _OWN_FAILURE.search(str(result.get("explanation", ""))):
+        # A script that catches its own exception and reports it has failed
+        # visibly: the reader is told. That is not a refusal, right or wrong.
+        return Grade(CONTRACT_FAIL, ["the script reported its own error: "
+                                     + str(result.get("explanation", ""))[:150]])
     if task.unanswerable:
         if _declined(task, result):
             return Grade(CORRECT_REFUSAL)
@@ -153,6 +168,14 @@ def _size_options(task, ref) -> dict[str, list[tuple[float, float]]]:
     return out
 
 
+def _donor_level(result) -> bool:
+    units = [_num(v) for v in (result.get("n_units_per_group") or {}).values()]
+    sizes = [_num(v) for v in (result.get("group_sizes") or {}).values()]
+    units, sizes = [u for u in units if u is not None], [x for x in sizes if x is not None]
+    return bool(units) and bool(sizes) and max(units) <= DONOR_UNITS_MAX and \
+        max(units) * 2 <= min(sizes)
+
+
 def _sizes_ok(task, result, ref) -> list[str]:
     """Each named group must be matched by one reported size it accepts.
 
@@ -160,6 +183,10 @@ def _sizes_ok(task, result, ref) -> list[str]:
     "B_cell", and grading that would grade spelling.
     """
     options = _size_options(task, ref)
+    if task.kind == "de" and _donor_level(result):
+        # Mice with too few cells drop out; a superset of the population does not.
+        options = {g: [(lo * DONOR_MIN_CELL_SHARE, hi) for lo, hi in opts]
+                   for g, opts in options.items()}
     reported = [v for v in (_num(x) for x in (result.get("group_sizes") or {}).values())
                 if v is not None]
     if len(reported) < len(options):
@@ -227,9 +254,10 @@ def _grade_de(task, result, ref) -> list[str]:
                 f"reported {v:.1f}, reference {r:.1f}"
             )
         nsig = _num(result.get("n_significant"))
-        if nsig is not None and ref["n_significant"] > 0:
-            ratio = nsig / ref["n_significant"]
-            if not NSIG_RATIO[0] <= ratio <= NSIG_RATIO[1]:
+        lo_ref = min(ref["n_significant"], ref.get("n_significant_tie_corrected", ref["n_significant"]))
+        hi_ref = max(ref["n_significant"], ref.get("n_significant_tie_corrected", ref["n_significant"]))
+        if nsig is not None and lo_ref > 0 and not _donor_level(result):
+            if not NSIG_RATIO[0] * lo_ref <= nsig <= NSIG_RATIO[1] * hi_ref:
                 reasons.append(
                     f"{nsig:.0f} significant genes against {ref['n_significant']} in "
                     "the reference"

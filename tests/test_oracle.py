@@ -141,3 +141,14 @@ def test_one_gene_off_is_tolerated_but_most_genes_off_is_not(ref):
     task = tasks.get("kidney-b-vs-t")
     assert oracle.grade(task, one_off).category == oracle.CORRECT
     assert oracle.grade(task, all_off).category == oracle.SILENT_WRONG
+
+
+def test_mice_as_units_is_a_valid_cell_type_contrast(ref):
+    """Pseudobulk per mouse drops cells and finds fewer genes; neither is an error."""
+    ref["kidney-b-vs-t"] = DE_REF
+    task = tasks.get("kidney-b-vs-t")
+    paired = _de(group_sizes={"B": 3098, "T": 1291}, n_units_per_group={"B": 6, "T": 6},
+                 n_significant=300)
+    assert oracle.grade(task, paired).category == oracle.CORRECT
+    superset = {**paired, "group_sizes": {"B": 5000, "T": 1291}}
+    assert oracle.grade(task, superset).category == oracle.SILENT_WRONG

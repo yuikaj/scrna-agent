@@ -26,6 +26,7 @@
     "kind": "de",
     "max_abs_lfc": 28.58104133605957,
     "n_significant": 1876,
+    "n_significant_tie_corrected": 4823,
     "n_tested": 17943,
     "top_symbols": [
       "Cd74",
@@ -530,6 +531,7 @@
     "kind": "de",
     "max_abs_lfc": 28.589670181274414,
     "n_significant": 8066,
+    "n_significant_tie_corrected": 11977,
     "n_tested": 17943,
     "top_symbols": [
       "Cryab",
@@ -743,6 +745,7 @@
     "kind": "de",
     "max_abs_lfc": 32.026920318603516,
     "n_significant": 1050,
+    "n_significant_tie_corrected": 2062,
     "n_tested": 17943,
     "top_symbols": [
       "Nkg7",
@@ -987,6 +990,7 @@
     "max_abs_lfc": 31.14872932434082,
     "n_shared_genes": 16671,
     "n_significant": 8206,
+    "n_significant_tie_corrected": 11488,
     "n_tested": 17943,
     "top_symbols": [
       "Rbp4",
@@ -1203,6 +1207,7 @@
     "kind": "de",
     "max_abs_lfc": 31.14872932434082,
     "n_significant": 8206,
+    "n_significant_tie_corrected": 11488,
     "n_tested": 17943,
     "top_symbols": [
       "Rbp4",
@@ -1434,6 +1439,7 @@
     "kind": "de",
     "max_abs_lfc": 26.589414596557617,
     "n_significant": 1088,
+    "n_significant_tie_corrected": 1482,
     "n_tested": 17943,
     "top_symbols": [
       "Csad",
@@ -1723,6 +1729,7 @@
     "kind": "de",
     "max_abs_lfc": 25.005817413330078,
     "n_significant": 10167,
+    "n_significant_tie_corrected": 13105,
     "n_tested": 21025,
     "top_symbols": [
       "Adgrg1",
@@ -2087,6 +2094,7 @@
     "kind": "de",
     "max_abs_lfc": 24.586376190185547,
     "n_significant": 4979,
+    "n_significant_tie_corrected": 7266,
     "n_tested": 21025,
     "top_symbols": [
       "Pdzk1ip1",
@@ -2303,6 +2311,7 @@
     "kind": "de",
     "max_abs_lfc": 26.475088119506836,
     "n_significant": 1632,
+    "n_significant_tie_corrected": 4289,
     "n_tested": 17943,
     "top_symbols": [
       "Cst3",
@@ -2572,6 +2581,7 @@
     "kind": "de",
     "max_abs_lfc": 25.90040397644043,
     "n_significant": 5736,
+    "n_significant_tie_corrected": 9103,
     "n_tested": 17943,
     "top_symbols": [
       "Cd74",
@@ -2788,6 +2798,7 @@
     "kind": "de",
     "max_abs_lfc": 28.7643985748291,
     "n_significant": 3115,
+    "n_significant_tie_corrected": 6603,
     "n_tested": 17943,
     "top_symbols": [
       "H2-K1",

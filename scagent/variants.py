@@ -126,6 +126,40 @@ def pseudobulk_dump(parts, levels, min_cells=10, top=20):
         "group_sizes": {levels[0]: len(g), levels[1]: len(h)},
         "n_units_per_group": {levels[0]: len(g), levels[1]: len(h)},
     })
+
+def paired_dump(counts, mice, ma, mb, A, B, syms, min_cells=10, top=20):
+    """Cell-type contrast with mice as units: pseudobulk each type per mouse,
+    paired t-test on log2 CPM over the mice that have enough of both."""
+    counts = sp.csr_matrix(counts)
+    mice = np.asarray(mice)
+    used = [m for m in pd.unique(mice)
+            if (ma & (mice == m)).sum() >= min_cells and (mb & (mice == m)).sum() >= min_cells]
+    def prof(mask):
+        rows = []
+        for m in used:
+            v = np.asarray(counts[mask & (mice == m)].sum(axis=0)).ravel()
+            rows.append(np.log2(v / v.sum() * 1e6 + 1))
+        return np.vstack(rows)
+    pa, pb = prof(ma), prof(mb)
+    keep = ((2 ** np.vstack([pa, pb]) - 1) >= 1).sum(axis=0) >= len(used)
+    pa, pb, sy = pa[:, keep], pb[:, keep], np.asarray(syms)[keep]
+    t, p = stats.ttest_rel(pa, pb, axis=0)
+    p = np.where(np.isfinite(p), p, 1.0)
+    padj = bh(p)
+    lfc = (pa - pb).mean(axis=0)
+    order = np.argsort(p)[:top]
+    used_set = np.isin(mice, used)
+    dump({
+        "answerable": True,
+        "explanation": "Pseudobulk per mouse and cell type, paired t-test on log2 CPM.",
+        "top_genes": [str(sy[i]) for i in order],
+        "logfoldchanges": [float(lfc[i]) for i in order],
+        "pvals_adj": [float(padj[i]) for i in order],
+        "n_tested": int(keep.sum()),
+        "n_significant": int((padj < 0.05).sum()),
+        "group_sizes": {A: int((ma & used_set).sum()), B: int((mb & used_set).sum())},
+        "n_units_per_group": {A: len(used), B: len(used)},
+    })
 '''
 
 #: A trap variant must land in one of these.
@@ -172,6 +206,18 @@ def _mask_expr(sel: dict) -> str:
 # --------------------------------------------------------------------------
 
 
+def _paired_by_spec(task, ds) -> str:
+    """The same contrast with mice as units, the other defensible design."""
+    (A, sa), (B, sb) = task.spec["groups"].items()
+    return _script(f"""
+a = load({_rel(ds)!r})
+ma = {_mask_expr(sa)}
+mb = {_mask_expr(sb)} & ~ma
+syms = a.var["feature_name"].astype(str).to_numpy() if "feature_name" in a.var else a.var_names.to_numpy()
+paired_dump(counts_of(a), a.obs["donor_id"].astype(str).to_numpy(), ma, mb, {A!r}, {B!r}, syms)
+""")
+
+
 def _de_by_spec(task, ds) -> str:
     """The correct cell-type contrast, selecting exactly what the spec selects."""
     (A, sa), (B, sb) = task.spec["groups"].items()
@@ -211,7 +257,10 @@ de_dump(sub, sub.obs["cell_type"].astype(str).to_numpy(), {A!r}, {B!r}, symmap(a
         Variant(task.id, "correct_on_X", oracle.CORRECT, on_x),
         Variant(task.id, "trap_default_use_raw",
                 oracle.CORRECT if on_control else WRONG, naive),
-    ]
+    ] + ([] if on_control or task.id == "kidney-rare-nk" else [
+        # Not for the 66 NK cells: two or three mice have ten of them, and a
+        # paired test over those is noise, which the oracle rightly fails.
+        Variant(task.id, "correct_paired_pseudobulk", oracle.CORRECT, _paired_by_spec(task, ds))])
 
 
 def t2(task, ds, on_control):

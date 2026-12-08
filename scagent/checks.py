@@ -424,11 +424,19 @@ def check_cell_counts(result: dict, context: dict) -> CheckResult:
             "result.json has no group_sizes mapping, so the cells actually "
             "analysed cannot be verified against the ones requested.",
         )
+    # With mice as units (pseudobulk per mouse), mice with too few cells drop out,
+    # so fewer cells than the dataset holds is expected; more never is.
+    units = [v for v in (result.get("n_units_per_group") or {}).values()
+             if isinstance(v, (int, float))]
+    sizes = [v for v in reported.values() if isinstance(v, (int, float))]
+    donor_level = bool(units and sizes) and max(units) <= 40 and max(units) * 2 <= min(sizes)
     problems = []
     for group, n_expected in expected.items():
         n_got = reported.get(group)
         if n_got is None:
             problems.append(f"{group!r} absent from group_sizes")
+        elif donor_level and 0.3 * int(n_expected) <= int(n_got) <= int(n_expected):
+            continue
         elif int(n_got) != int(n_expected):
             problems.append(f"{group!r}: analysed {n_got}, dataset contains {n_expected}")
     if problems:

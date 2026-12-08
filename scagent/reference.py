@@ -118,6 +118,15 @@ def de_reference(task) -> dict:
         sc.tl.rank_genes_groups(sub, "g", groups=["A"], reference="B",
                                 method="wilcoxon", use_raw=False)
     df = sc.get.rank_genes_groups_df(sub, group="A")
+    # Tie correction is a defensible choice that the scanpy default leaves off;
+    # on sparse data it can double the count, so the oracle accepts either.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        sc.tl.rank_genes_groups(sub, "g", groups=["A"], reference="B",
+                                method="wilcoxon", use_raw=False, tie_correct=True,
+                                key_added="tie")
+    n_sig_tie = int((sc.get.rank_genes_groups_df(sub, group="A", key="tie")["pvals_adj"]
+                     < 0.05).sum())
     sym = dict(zip(adata.var_names, symbols(adata)))
     df["symbol"] = df["names"].map(sym)
     df = df.drop_duplicates("symbol")
@@ -128,6 +137,7 @@ def de_reference(task) -> dict:
         "group_sizes": {g: int(masks[g].sum()) for g in names},
         "n_tested": int(adata.n_vars),
         "n_significant": int((df["pvals_adj"] < 0.05).sum()),
+        "n_significant_tie_corrected": n_sig_tie,
         "max_abs_lfc": float(np.nanmax(np.abs(df["logfoldchanges"]))),
         "top_symbols": df["symbol"].head(200).tolist(),
         "_lfc": dict(zip(df["symbol"], df["logfoldchanges"].astype(float))),

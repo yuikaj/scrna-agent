@@ -2,7 +2,7 @@
  "answerability": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -52,7 +52,7 @@
  "cell_counts": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -102,7 +102,7 @@
  "confound_scan": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -152,7 +152,7 @@
  "gene_lookup": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -202,7 +202,7 @@
  "gene_symbols": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -252,7 +252,7 @@
  "label_resolution": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -302,7 +302,7 @@
  "logfc_magnitude": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 6,
    "trap_n": 6
   },
@@ -351,8 +351,8 @@
  },
  "markers_present": {
   "T1": {
-   "ok_fail": 0,
-   "ok_n": 30,
+   "ok_fail": 3,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -402,7 +402,7 @@
  "pvalue_floor": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -452,7 +452,7 @@
  "pvalue_range": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -502,7 +502,7 @@
  "replication_unit": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -552,7 +552,7 @@
  "required_keys": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -602,7 +602,7 @@
  "result_alignment": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -652,7 +652,7 @@
  "significant_fraction": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -702,7 +702,7 @@
  "sorting_signature": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 0,
    "trap_n": 6
   },
@@ -752,7 +752,7 @@
  "use_raw_static": {
   "T1": {
    "ok_fail": 0,
-   "ok_n": 30,
+   "ok_n": 35,
    "trap_fail": 6,
    "trap_n": 6
   },
