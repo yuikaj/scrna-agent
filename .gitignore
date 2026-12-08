@@ -15,3 +15,11 @@ __pycache__/
 # and are committed so a run can be reproduced without re-reading 650 MB of h5ad.
 data/*
 !data/schema/
+
+# Claude Code local permissions (machine-specific, never commit)
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+venv/
+.ipynb_checkpoints/
