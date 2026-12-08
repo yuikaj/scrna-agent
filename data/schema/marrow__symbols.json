@@ -1,0 +1,588 @@
+{
+  "X": {
+    "dtype": "float32",
+    "integer_valued": false,
+    "max": 10.0,
+    "min": 0.0,
+    "type": "csr_matrix"
+  },
+  "feature_name_sample": [
+    "Rsrc2",
+    "Mir669b",
+    "Tmem121",
+    "Ube3b",
+    "Rnf167"
+  ],
+  "id": "marrow__symbols",
+  "n_obs": 14517,
+  "n_vars": 21025,
+  "obs": {
+    "FACS.selection": {
+      "categories": [
+        "Multiple",
+        "nan"
+      ],
+      "counts": {
+        "Multiple": 9448,
+        "nan": 5069
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "age": {
+      "categories": [
+        "3m",
+        "18m",
+        "24m"
+      ],
+      "counts": {
+        "18m": 4784,
+        "24m": 4664,
+        "3m": 5069
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 3
+    },
+    "assay": {
+      "categories": [
+        "Smart-seq2"
+      ],
+      "counts": {
+        "Smart-seq2": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "assay_ontology_term_id": {
+      "categories": [
+        "EFO:0008931"
+      ],
+      "counts": {
+        "EFO:0008931": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "cell": {
+      "categories": [],
+      "counts": {},
+      "dtype": "category",
+      "kind": "identifier",
+      "n_categories": 14517
+    },
+    "cell_type": {
+      "categories": [
+        "hematopoietic stem cell",
+        "naive B cell",
+        "granulocyte",
+        "promonocyte",
+        "precursor B cell",
+        "immature B cell",
+        "granulocytopoietic cell",
+        "natural killer cell",
+        "macrophage",
+        "late pro-B cell",
+        "mature alpha-beta T cell",
+        "CD4-positive, alpha-beta T cell",
+        "granulocyte monocyte progenitor cell",
+        "megakaryocyte-erythroid progenitor cell",
+        "early pro-B cell",
+        "basophil",
+        "lymphoid lineage restricted progenitor cell"
+      ],
+      "counts": {
+        "CD4-positive, alpha-beta T cell": 280,
+        "basophil": 71,
+        "early pro-B cell": 72,
+        "granulocyte": 2892,
+        "granulocyte monocyte progenitor cell": 250,
+        "granulocytopoietic cell": 483,
+        "hematopoietic stem cell": 3306,
+        "immature B cell": 589,
+        "late pro-B cell": 411,
+        "lymphoid lineage restricted progenitor cell": 13,
+        "macrophage": 437,
+        "mature alpha-beta T cell": 330,
+        "megakaryocyte-erythroid progenitor cell": 80,
+        "naive B cell": 2959,
+        "natural killer cell": 473,
+        "precursor B cell": 856,
+        "promonocyte": 1015
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 17
+    },
+    "cell_type_ontology_term_id": {
+      "categories": [
+        "CL:0000037",
+        "CL:0000788",
+        "CL:0000094",
+        "CL:0000559",
+        "CL:0000817",
+        "CL:0000816",
+        "CL:0002191",
+        "CL:0000623",
+        "CL:0000235",
+        "CL:0002048",
+        "CL:0000791",
+        "CL:0000624",
+        "CL:0000557",
+        "CL:0000050",
+        "CL:0002046",
+        "CL:0000767",
+        "CL:0000838"
+      ],
+      "counts": {
+        "CL:0000037": 3306,
+        "CL:0000050": 80,
+        "CL:0000094": 2892,
+        "CL:0000235": 437,
+        "CL:0000557": 250,
+        "CL:0000559": 1015,
+        "CL:0000623": 473,
+        "CL:0000624": 280,
+        "CL:0000767": 71,
+        "CL:0000788": 2959,
+        "CL:0000791": 330,
+        "CL:0000816": 589,
+        "CL:0000817": 856,
+        "CL:0000838": 13,
+        "CL:0002046": 72,
+        "CL:0002048": 411,
+        "CL:0002191": 483
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 17
+    },
+    "development_stage": {
+      "categories": [
+        "3-month-old stage",
+        "18-month-old stage",
+        "20-month-old stage and over"
+      ],
+      "counts": {
+        "18-month-old stage": 4784,
+        "20-month-old stage and over": 4664,
+        "3-month-old stage": 5069
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 3
+    },
+    "development_stage_ontology_term_id": {
+      "categories": [
+        "MmusDv:0000063",
+        "MmusDv:0000089",
+        "MmusDv:0000091"
+      ],
+      "counts": {
+        "MmusDv:0000063": 5069,
+        "MmusDv:0000089": 4784,
+        "MmusDv:0000091": 4664
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 3
+    },
+    "disease": {
+      "categories": [
+        "normal"
+      ],
+      "counts": {
+        "normal": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "disease_ontology_term_id": {
+      "categories": [
+        "PATO:0000461"
+      ],
+      "counts": {
+        "PATO:0000461": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "donor_id": {
+      "categories": [
+        "18_46_F",
+        "18_47_F",
+        "3_10_M",
+        "18_53_M",
+        "24_61_M",
+        "24_59_M",
+        "3_8_M",
+        "24_60_M",
+        "24_58_M",
+        "18_45_M",
+        "3_9_M",
+        "3_38_F",
+        "3_39_F"
+      ],
+      "counts": {
+        "18_45_M": 1012,
+        "18_46_F": 1281,
+        "18_47_F": 1270,
+        "18_53_M": 1221,
+        "24_58_M": 1099,
+        "24_59_M": 1200,
+        "24_60_M": 1163,
+        "24_61_M": 1202,
+        "3_10_M": 1250,
+        "3_38_F": 879,
+        "3_39_F": 770,
+        "3_8_M": 1164,
+        "3_9_M": 1006
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 13
+    },
+    "free_annotation": {
+      "categories": [
+        "na\u00efve B cell",
+        "granulocyte",
+        "MPP Fraction B + C",
+        "monocyte + promonocyte",
+        "MPP Fraction A + HSC",
+        "MPP Fraction B",
+        "pre B cell",
+        "immature B cell",
+        "granulocytopoietic cell",
+        "CD4+ macrophage",
+        "NK cell",
+        "late pro B cell",
+        "BM CD8 + CD4 T cell",
+        "BM CD4 T cell",
+        "granulocyte monocyte progenitor cell",
+        "Unknown Progenitor",
+        "megakaryocyte-erythroid progenitor cell",
+        "early pro B cell",
+        "basophil",
+        "Klrb1a/b/c(-) NK cell",
+        "common lymphoid progenitor cell"
+      ],
+      "counts": {
+        "BM CD4 T cell": 280,
+        "BM CD8 + CD4 T cell": 330,
+        "CD4+ macrophage": 437,
+        "Klrb1a/b/c(-) NK cell": 59,
+        "MPP Fraction A + HSC": 964,
+        "MPP Fraction B": 942,
+        "MPP Fraction B + C": 1297,
+        "NK cell": 414,
+        "Unknown Progenitor": 103,
+        "basophil": 71,
+        "common lymphoid progenitor cell": 13,
+        "early pro B cell": 72,
+        "granulocyte": 2892,
+        "granulocyte monocyte progenitor cell": 250,
+        "granulocytopoietic cell": 483,
+        "immature B cell": 589,
+        "late pro B cell": 411,
+        "megakaryocyte-erythroid progenitor cell": 80,
+        "monocyte + promonocyte": 1015,
+        "na\u00efve B cell": 2959,
+        "pre B cell": 856
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 21
+    },
+    "is_primary_data": {
+      "dtype": "bool",
+      "kind": "numeric",
+      "max": 0.0,
+      "min": 0.0
+    },
+    "leiden": {
+      "categories": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "counts": {
+        "0": 1481,
+        "1": 1233,
+        "10": 612,
+        "11": 595,
+        "12": 558,
+        "13": 512,
+        "14": 481,
+        "15": 466,
+        "16": 457,
+        "17": 451,
+        "18": 373,
+        "19": 371,
+        "2": 919,
+        "20": 284,
+        "21": 250,
+        "22": 206,
+        "23": 136,
+        "24": 41,
+        "3": 804,
+        "4": 761,
+        "5": 759,
+        "6": 744,
+        "7": 739,
+        "8": 672,
+        "9": 612
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 25
+    },
+    "louvain": {
+      "categories": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "counts": {
+        "0": 1668,
+        "1": 1608,
+        "10": 715,
+        "11": 649,
+        "12": 596,
+        "13": 523,
+        "14": 444,
+        "15": 404,
+        "16": 303,
+        "2": 1328,
+        "3": 1064,
+        "4": 1062,
+        "5": 998,
+        "6": 865,
+        "7": 843,
+        "8": 724,
+        "9": 723
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 17
+    },
+    "method": {
+      "categories": [
+        "facs"
+      ],
+      "counts": {
+        "facs": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "n_counts": {
+      "dtype": "float32",
+      "kind": "numeric",
+      "max": 42065308.0,
+      "min": 5028.0
+    },
+    "n_genes": {
+      "dtype": "int64",
+      "kind": "numeric",
+      "max": 8282.0,
+      "min": 501.0
+    },
+    "observation_joinid": {
+      "categories": [],
+      "counts": {},
+      "dtype": "object",
+      "kind": "identifier",
+      "n_categories": 14517
+    },
+    "self_reported_ethnicity": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "self_reported_ethnicity_ontology_term_id": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "sex": {
+      "categories": [
+        "male",
+        "female"
+      ],
+      "counts": {
+        "female": 4200,
+        "male": 10317
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "sex_ontology_term_id": {
+      "categories": [
+        "PATO:0000384",
+        "PATO:0000383"
+      ],
+      "counts": {
+        "PATO:0000383": 4200,
+        "PATO:0000384": 10317
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "subtissue": {
+      "categories": [
+        "B-cells",
+        "Granulocytes",
+        "KLS",
+        "T-cells",
+        "T cells"
+      ],
+      "counts": {
+        "B-cells": 3964,
+        "Granulocytes": 3729,
+        "KLS": 3531,
+        "T cells": 1281,
+        "T-cells": 2012
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 5
+    },
+    "suspension_type": {
+      "categories": [
+        "cell"
+      ],
+      "counts": {
+        "cell": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue": {
+      "categories": [
+        "bone marrow"
+      ],
+      "counts": {
+        "bone marrow": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_ontology_term_id": {
+      "categories": [
+        "UBERON:0002371"
+      ],
+      "counts": {
+        "UBERON:0002371": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_type": {
+      "categories": [
+        "tissue"
+      ],
+      "counts": {
+        "tissue": 14517
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    }
+  },
+  "obsm_keys": [
+    "X_pca",
+    "X_tsne",
+    "X_umap"
+  ],
+  "organism": "Mus musculus",
+  "raw": {
+    "dtype": "float32",
+    "integer_valued": true,
+    "max": 2892491.0,
+    "min": 0.0,
+    "shape": [
+      14517,
+      21025
+    ],
+    "type": "csr_matrix"
+  },
+  "relpath": "derived/marrow-c895e943.h5ad",
+  "tissue": "bone marrow",
+  "var_columns": [
+    "n_cells",
+    "means",
+    "dispersions",
+    "dispersions_norm",
+    "highly_variable",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+  ],
+  "var_names_sample": [
+    "Rsrc2",
+    "Mir669b",
+    "Tmem121"
+  ]
+}

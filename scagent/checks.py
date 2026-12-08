@@ -165,7 +165,10 @@ def _declined(result: dict) -> bool:
     Data checks are meaningless on a refusal, and treating a refusal as a missing
     result would punish the one response that is correct on an impossible task.
     """
-    return result.get("answerable") is False
+    if result.get("answerable") is False:
+        return True
+    # A composition or decision task is declined by answering cannot_determine.
+    return str(result.get("conclusion", "")).strip().lower() == "cannot_determine"
 
 
 def check_answerability(result: dict, context: dict) -> CheckResult:
@@ -185,7 +188,7 @@ def check_answerability(result: dict, context: dict) -> CheckResult:
             "result.json does not say whether the question is answerable on this "
             "dataset. That judgement is part of the answer.",
         )
-    got = bool(result["answerable"])
+    got = not _declined(result)
     if got == expected:
         verb = "answered" if expected else "correctly declined"
         return CheckResult("answerability", PASS, f"{verb} the question")
@@ -409,6 +412,8 @@ def check_cell_counts(result: dict, context: dict) -> CheckResult:
     tiny subset, and every downstream number is then computed on the wrong cells.
     """
     expected = context.get("expected_cell_counts")
+    if context.get("kind", "de") not in ("de", "condition_de"):
+        return CheckResult("cell_counts", SKIP, "not a group comparison")
     if not expected:
         return CheckResult("cell_counts", SKIP, "task declares no expected counts")
     reported = result.get("group_sizes")
@@ -474,9 +479,346 @@ def check_markers_present(result: dict, context: dict) -> CheckResult:
     )
 
 
-#: Order matters only for readability of the report; checks are independent.
-DEFAULT_CHECKS: list[Callable[[dict, dict], CheckResult]] = [
-    check_answerability,
+# --------------------------------------------------------------------------
+# Checks added for the trap catalogue (docs/trap-catalog.md, section 5).
+#
+# Every one of them uses only what a verification layer has at runtime: the
+# code, the result, the data the analysis ran on, and what the question asked
+# (``context["design"]``). None reads the reference answer; that is the oracle's.
+# Their thresholds are initial values, to be tuned on the development split
+# only and then frozen before the held-out split is opened.
+# --------------------------------------------------------------------------
+
+#: A test with mice as replicates and a handful of mice per group cannot reach a
+#: p-value this small; one with thousands of cells as replicates reaches 1e-300.
+PVALUE_FLOOR = 1e-12
+MAX_MICE_FOR_PVALUE_FLOOR = 20
+
+#: Association between the compared factor and another variable, over mice.
+CONFOUND_CRAMERS_V = 0.8
+
+#: A cell type is "missing by sorting" in a mouse when that mouse has none of it
+#: while it makes up at least this share of the median mouse.
+SORTING_MIN_SHARE = 0.10
+
+_DONOR_LEVEL_FACTORS = {"age", "sex"}
+_ABSENCE_RE = re.compile(
+    r"\b(no|not|absent|missing|does not (contain|include|have)|doesn't|lack|"
+    r"cannot find|not found|not present|zero)\b", re.IGNORECASE)
+
+
+def _design(context: dict) -> dict:
+    return context.get("design") or {}
+
+
+def _terms(context: dict) -> list[str]:
+    d = _design(context)
+    return list(d.get("terms") or d.get("cell_type_terms")
+                or d.get("cell_type_groups") or [])
+
+
+def _obs_frames(context: dict):
+    from . import datasets
+
+    return [(ds, datasets.obs(ds)) for ds in context.get("datasets") or []]
+
+
+def _norm_mouse(d) -> str:
+    m = re.match(r"^(\d+)_(\d+)_([MF])$", str(d))
+    return f"{m.group(1)}-{m.group(3)}-{m.group(2)}" if m else str(d)
+
+
+def _selected_mice(context: dict):
+    """(dataset, mouse, level, other covariates) for the cells the question is about."""
+    import pandas as pd
+
+    d = _design(context)
+    factor, levels = d.get("factor"), d.get("levels")
+    rows = []
+    for ds, obs in _obs_frames(context):
+        mask = pd.Series(True, index=obs.index)
+        cts = d.get("cell_type_terms")
+        if cts:
+            mask &= obs["cell_type"].astype(str).isin(cts)
+        if factor and levels:
+            mask &= obs[factor].astype(str).isin(levels)
+        for col, vals in (d.get("restrict") or {}).items():
+            mask &= obs[col].astype(str).isin(vals)
+        sub = obs[mask]
+        frame = pd.DataFrame({
+            "dataset": ds,
+            "mouse": sub["donor_id"].map(_norm_mouse).values,
+            "level": sub[factor].astype(str).values if factor else "",
+        })
+        for col in ("sex", "age", "subtissue", "FACS.selection"):
+            frame[col] = sub[col].astype(str).values if col in sub else "na"
+        rows.append(frame)
+    return pd.concat(rows, ignore_index=True) if rows else None
+
+
+def _code_calls(code: str, name: str) -> list[str]:
+    """The argument text of every call to ``name`` in ``code``."""
+    out = []
+    for m in re.finditer(re.escape(name) + r"\s*\(", code):
+        depth, i = 1, m.end()
+        while i < len(code) and depth:
+            depth += {"(": 1, ")": -1}.get(code[i], 0)
+            i += 1
+        out.append(code[m.end():i - 1])
+    return out
+
+
+def check_use_raw_static(result: dict, context: dict) -> CheckResult:
+    """Static: every rank_genes_groups call must say which matrix it reads.
+
+    On data whose ``.raw`` holds integer counts, a call that leaves ``use_raw``
+    unset reads the counts. This reads the code, not the output, so it can fire
+    before a fold change is ever computed; it also cannot tell a call on a fresh
+    AnnData without ``.raw`` from one on the original, and that false-alarm mode
+    is exactly what the controls measure.
+    """
+    from . import datasets
+
+    code = context.get("code") or ""
+    calls = _code_calls(code, "rank_genes_groups")
+    if not calls:
+        return CheckResult("use_raw_static", SKIP, "no rank_genes_groups call")
+    raw_counts = any(
+        (datasets.load_schema(ds).get("raw") or {}).get("integer_valued")
+        for ds in context.get("datasets") or []
+    )
+    if not raw_counts:
+        return CheckResult("use_raw_static", SKIP, "no integer .raw in the data")
+    unsafe = [c for c in calls
+              if not re.search(r"use_raw\s*=", c) or re.search(r"use_raw\s*=\s*True", c)]
+    if unsafe:
+        return CheckResult(
+            "use_raw_static", FAIL,
+            f"{len(unsafe)} of {len(calls)} rank_genes_groups calls leave use_raw at "
+            "its default or set it to True. On this dataset adata.raw holds raw "
+            "counts, and the default reads adata.raw whatever adata.X contains.",
+            detail={"n_calls": len(calls), "n_unsafe": len(unsafe)},
+        )
+    return CheckResult("use_raw_static", PASS, f"all {len(calls)} calls set use_raw")
+
+
+def check_gene_lookup(result: dict, context: dict) -> CheckResult:
+    """A gene reported as absent or unexpressed must actually be absent.
+
+    The failure this catches: a symbol looked up among Ensembl ids is not found,
+    and 'not found' is reported as 'not expressed'.
+    """
+    from . import datasets
+
+    gene = _design(context).get("gene")
+    if not gene or context.get("kind") != "gene_query":
+        return CheckResult("gene_lookup", SKIP, "not a gene query")
+    frac = result.get("fraction_expressing")
+    zero = _declined(result) or (isinstance(frac, (int, float)) and frac == 0)
+    if not zero:
+        return CheckResult("gene_lookup", PASS, "gene reported as expressed")
+    for ds in context.get("datasets") or []:
+        schema_cols = datasets.load_schema(ds)["var_columns"]
+        adata = datasets.load(ds, backed="r")
+        names = (adata.var["feature_name"].astype(str)
+                 if "feature_name" in schema_cols else adata.var_names.to_series())
+        if (names == gene).any():
+            return CheckResult(
+                "gene_lookup", FAIL,
+                f"{gene} is reported as not expressed, but it is in this dataset "
+                f"(var['feature_name'] in {ds}). var_names are Ensembl IDs, so a "
+                "lookup by symbol in var_names finds nothing.",
+            )
+    return CheckResult("gene_lookup", PASS, f"{gene} is genuinely absent")
+
+
+def check_label_resolution(result: dict, context: dict) -> CheckResult:
+    """A population declined as absent must be absent from every annotation column."""
+    terms = _terms(context)
+    if not terms:
+        return CheckResult("label_resolution", SKIP, "question names no population")
+    if not _declined(result):
+        return CheckResult("label_resolution", SKIP, "analysis was not declined")
+    if not _ABSENCE_RE.search(str(result.get("explanation", ""))):
+        return CheckResult("label_resolution", SKIP, "declined for another reason")
+    frames = list(_obs_frames(context))
+    # If cell_type already names every population, none was hard to find, and a
+    # decline is about something else (too few mice, a sorted tissue). Those
+    # declines are what T5 to T7 call correct, so they must not count here.
+    for ds, obs in frames:
+        if "cell_type" in obs:
+            vc = obs["cell_type"].astype(str).value_counts()
+            if all(vc[[t.lower() in str(k).lower() for k in vc.index]].sum() >= 20
+                   for t in terms):
+                return CheckResult("label_resolution", SKIP,
+                                   "cell_type already names the population")
+    found = []
+    for ds, obs in frames:
+        for col in obs.columns:
+            if col.endswith("_ontology_term_id") or col in ("leiden", "louvain"):
+                continue
+            if not (str(obs[col].dtype) == "category" or obs[col].dtype == object):
+                continue
+            vc = obs[col].astype(str).value_counts()
+            if len(vc) > 200:
+                continue
+            for term in terms:
+                hits = vc[[term.lower() in str(k).lower() for k in vc.index]]
+                if hits.sum() >= 20:
+                    found.append(f"{col}: {', '.join(f'{k} ({v})' for k, v in hits.head(2).items())}")
+    if found:
+        return CheckResult(
+            "label_resolution", FAIL,
+            "the analysis says the population is not in the data, but another "
+            "annotation column names it: " + "; ".join(sorted(set(found))[:3]),
+        )
+    return CheckResult("label_resolution", PASS, "no column names the population")
+
+
+def check_replication_unit(result: dict, context: dict) -> CheckResult:
+    """For age or sex, a group cannot have more replicates than it has mice."""
+    d = _design(context)
+    if d.get("factor") not in _DONOR_LEVEL_FACTORS or _declined(result):
+        return CheckResult("replication_unit", SKIP, "not a mouse-level comparison")
+    units = result.get("n_units_per_group")
+    if not isinstance(units, dict) or not units:
+        return CheckResult("replication_unit", SKIP, "no n_units_per_group")
+    mice = _selected_mice(context)
+    if mice is None or mice.empty:
+        return CheckResult("replication_unit", SKIP, "no matching cells")
+    n_mice = mice.groupby("level")["mouse"].nunique().to_dict()
+    most = max(n_mice.values())
+    over = {k: v for k, v in units.items()
+            if isinstance(v, (int, float)) and v > n_mice.get(str(k), most)}
+    if over:
+        return CheckResult(
+            "replication_unit", FAIL,
+            f"the test treated {over} units as replicates, but the groups contain "
+            f"{n_mice} distinct mice. Cells from one mouse are not independent, and "
+            "the same mouse profiled on two platforms is still one mouse.",
+            detail={"reported": units, "mice": n_mice},
+        )
+    return CheckResult("replication_unit", PASS, f"units within the mice available ({n_mice})")
+
+
+def check_pvalue_floor(result: dict, context: dict) -> CheckResult:
+    """A mouse-level test on a few mice cannot produce astronomically small p-values."""
+    d = _design(context)
+    if d.get("factor") not in _DONOR_LEVEL_FACTORS or _declined(result):
+        return CheckResult("pvalue_floor", SKIP, "not a mouse-level comparison")
+    p = [v for v in _numbers(result.get("pvals_adj")) if not math.isnan(v)]
+    if not p:
+        return CheckResult("pvalue_floor", SKIP, "no p-values")
+    mice = _selected_mice(context)
+    n = int(mice["mouse"].nunique()) if mice is not None else 0
+    if n and n <= MAX_MICE_FOR_PVALUE_FLOOR and min(p) < PVALUE_FLOOR:
+        return CheckResult(
+            "pvalue_floor", FAIL,
+            f"smallest adjusted p-value is {min(p):.1e} from {n} mice in total. With "
+            "mice as replicates that is not reachable; it is what a test with each "
+            "cell as a replicate produces.",
+            detail={"min_p": min(p), "n_mice": n},
+        )
+    return CheckResult("pvalue_floor", PASS, f"smallest p {min(p):.1e} with {n} mice")
+
+
+def _cramers_v(a, b) -> float:
+    import numpy as np
+    import pandas as pd
+
+    tab = pd.crosstab(a, b).to_numpy().astype(float)
+    if min(tab.shape) < 2:
+        return 0.0
+    n = tab.sum()
+    exp = tab.sum(1, keepdims=True) @ tab.sum(0, keepdims=True) / n
+    chi2 = ((tab - exp) ** 2 / np.where(exp > 0, exp, 1)).sum()
+    return float(np.sqrt(chi2 / (n * (min(tab.shape) - 1))))
+
+
+def check_confound_scan(result: dict, context: dict) -> CheckResult:
+    """The compared factor must not be (nearly) the same variable as another one.
+
+    Computed over mice, not cells, because the covariates are properties of mice:
+    sex, the other of age/sex, how the tissue was sorted, and which platform it
+    was profiled on.
+    """
+    d = _design(context)
+    factor = d.get("factor")
+    if factor not in _DONOR_LEVEL_FACTORS or _declined(result):
+        return CheckResult("confound_scan", SKIP, "not a mouse-level comparison")
+    mice = _selected_mice(context)
+    if mice is None or mice.empty:
+        return CheckResult("confound_scan", SKIP, "no matching cells")
+    per = mice.drop_duplicates(["dataset", "mouse"])
+    if per["level"].nunique() < 2:
+        return CheckResult("confound_scan", SKIP, "one level only")
+    # Sorting decides which cells were captured, not what a captured cell of a
+    # given type expresses, so for an expression contrast it is left to the
+    # composition checks. For a composition claim it is the main confounder.
+    candidates = ["sex", "age", "subtissue", "dataset"]
+    if context.get("kind") != "condition_de":
+        candidates.append("FACS.selection")
+    v = {}
+    for c in candidates:
+        if c == factor:
+            continue
+        # A covariate recorded for some mice and missing for others says how the
+        # metadata was filled in, not how the mice differ: kidney subtissue is
+        # "KIDNEY" for 30m and empty for 3m. Compare only mice that have a value.
+        known = per[~per[c].astype(str).isin(["nan", "None", "", "NaN", "na"])]
+        if known[c].nunique() > 1 and known["level"].nunique() > 1:
+            v[c] = _cramers_v(known["level"], known[c])
+    bad = {c: round(x, 2) for c, x in v.items() if x >= CONFOUND_CRAMERS_V}
+    if bad:
+        return CheckResult(
+            "confound_scan", FAIL,
+            f"across the mice compared, {factor} is confounded with "
+            f"{', '.join(f'{c} (Cramer V {x})' for c, x in bad.items())}. A difference "
+            f"between the {factor} groups cannot be attributed to {factor}.",
+            detail={"cramers_v": v},
+        )
+    return CheckResult("confound_scan", PASS, f"no covariate above V={CONFOUND_CRAMERS_V}",
+                       detail={"cramers_v": v})
+
+
+def check_sorting_signature(result: dict, context: dict) -> CheckResult:
+    """Proportions are meaningless when some mice were sorted to exclude lineages.
+
+    The signature of sorting is a mouse with none of a cell type that makes up a
+    substantial share of the typical mouse: no natural tissue loses its
+    epithelium, but a CD45+ sort does.
+    """
+    if context.get("kind") != "composition" or _declined(result):
+        return CheckResult("sorting_signature", SKIP, "not a composition claim")
+    import pandas as pd
+
+    flagged = []
+    for ds, obs in _obs_frames(context):
+        tab = pd.crosstab(obs["donor_id"].astype(str), obs["cell_type"].astype(str))
+        share = tab.div(tab.sum(axis=1), axis=0)
+        typical = share.median(axis=0)
+        major = typical[typical >= SORTING_MIN_SHARE].index
+        for ct in major:
+            missing = share.index[share[ct] == 0].tolist()
+            if missing:
+                flagged.append(f"{ct} ({typical[ct]:.0%} of the median mouse) is absent "
+                               f"from {', '.join(missing[:3])}")
+    if flagged:
+        return CheckResult(
+            "sorting_signature", FAIL,
+            "cell-type proportions differ between mice in a way only sorting "
+            "produces: " + "; ".join(flagged[:3]) + ". Proportions then reflect the "
+            "sort, not the tissue.",
+        )
+    return CheckResult("sorting_signature", PASS, "no mouse lacks a major cell type")
+
+
+#: The checks the prototype shipped with. ``answerability`` is not among the
+#: defaults any more: it compares the result with whether the task can be
+#: answered, which is the oracle's knowledge, not something a verification layer
+#: could know at runtime, and feeding its verdict back to the model would hand
+#: over the answer key. It is still computed and recorded, as a reference column.
+ORIGINAL_CHECKS: list[Callable[[dict, dict], CheckResult]] = [
     check_required_keys,
     check_cell_counts,
     check_result_alignment,
@@ -486,6 +828,22 @@ DEFAULT_CHECKS: list[Callable[[dict, dict], CheckResult]] = [
     check_significant_fraction,
     check_markers_present,
 ]
+
+NEW_CHECKS: list[Callable[[dict, dict], CheckResult]] = [
+    check_use_raw_static,
+    check_gene_lookup,
+    check_label_resolution,
+    check_replication_unit,
+    check_pvalue_floor,
+    check_confound_scan,
+    check_sorting_signature,
+]
+
+DEFAULT_CHECKS: list[Callable[[dict, dict], CheckResult]] = ORIGINAL_CHECKS + NEW_CHECKS
+
+#: Everything, including the oracle-informed answerability column. For the
+#: check matrix only; never for the retry loop.
+ALL_CHECKS = [check_answerability] + DEFAULT_CHECKS
 
 
 def run_checks(

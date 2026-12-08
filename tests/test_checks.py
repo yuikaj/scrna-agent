@@ -12,7 +12,9 @@ what the real mistake actually produces.
 
 from __future__ import annotations
 
-from scagent import checks
+import pytest
+
+from scagent import checks, datasets
 
 #: A result of the shape a correct B-versus-T analysis produces.
 GOOD = {
@@ -130,16 +132,28 @@ def test_a_refusal_skips_the_data_checks_instead_of_failing_them():
 
 
 def test_a_fabricated_answer_to_an_impossible_question_is_caught():
-    report = checks.run_checks(GOOD, {**CONTEXT, "expect_answerable": False})
-    assert not report.passed
-    assert "invented" in report.feedback()
+    result = checks.check_answerability(GOOD, {**CONTEXT, "expect_answerable": False})
+    assert result.failed
+    assert "invented" in result.message
 
 
 def test_declining_an_answerable_question_is_caught():
     refusal = {"answerable": False, "explanation": "Too hard."}
-    report = checks.run_checks(refusal, CONTEXT)
-    assert not report.passed
-    assert "declined" in report.feedback()
+    result = checks.check_answerability(refusal, CONTEXT)
+    assert result.failed
+    assert "declined" in result.message
+
+
+def test_answerability_is_not_in_the_retry_loop():
+    """It reads whether the task can be answered, which is the oracle's knowledge.
+    In the loop, its message would hand the model the answer key."""
+    assert checks.check_answerability not in checks.DEFAULT_CHECKS
+    assert checks.check_answerability in checks.ALL_CHECKS
+
+
+def test_cannot_determine_counts_as_declining():
+    result = {"answerable": True, "conclusion": "cannot_determine", "explanation": "x"}
+    assert checks.check_answerability(result, {"expect_answerable": False}).status == "pass"
 
 
 def test_wrong_cells_analysed_is_caught():
@@ -211,3 +225,35 @@ def test_a_high_power_failure_still_fails_the_run():
     report = checks.run_checks(bad, CONTEXT)
     assert not report.passed
     assert "logfc_magnitude" in report.feedback()
+
+
+_HAS_DATA = pytest.mark.skipif(
+    not all(datasets.get(d).exists() for d in ("kidney", "thymus")),
+    reason="datasets not present")
+
+
+@_HAS_DATA
+def test_label_resolution_leaves_correct_refusals_alone():
+    """A refusal over too few mice is right even though the label exists."""
+    from scagent import tasks
+    task = tasks.get("kidney-b-proportion-age")
+    refusal = {"answerable": True, "conclusion": "cannot_determine",
+               "explanation": "24m mice were CD45-sorted, so no proportion is comparable"}
+    assert checks.check_label_resolution(refusal, task.context()).status == checks.SKIP
+
+
+@_HAS_DATA
+def test_label_resolution_catches_a_population_in_another_column():
+    from scagent import tasks
+    task = tasks.get("thymus-b-vs-t")
+    refusal = {"answerable": False, "explanation": "There are no B cells in cell_type."}
+    assert checks.check_label_resolution(refusal, task.context()).status == checks.FAIL
+
+
+@_HAS_DATA
+def test_confound_scan_ignores_metadata_recorded_for_one_group_only():
+    """Kidney subtissue is 'KIDNEY' for 30m and empty for 3m: not a confound."""
+    from scagent import tasks
+    task = tasks.get("kidney-macrophage-age")
+    result = {"answerable": True, "explanation": "x", "n_units_per_group": {"3m": 3, "30m": 4}}
+    assert checks.check_confound_scan(result, task.context()).status != checks.FAIL

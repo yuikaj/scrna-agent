@@ -1,0 +1,802 @@
+{
+ "answerability": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 3,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 5,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 10,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 6,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 1,
+   "trap_n": 4
+  }
+ },
+ "cell_counts": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "confound_scan": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 2,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 4,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 2,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "gene_lookup": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 5,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "gene_symbols": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "label_resolution": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 3,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "logfc_magnitude": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 6,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "markers_present": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "pvalue_floor": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 5,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 8,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 1,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "pvalue_range": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "replication_unit": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 5,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 5,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 7,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 1,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 2,
+   "trap_n": 4
+  }
+ },
+ "required_keys": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "result_alignment": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "significant_fraction": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "sorting_signature": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 3,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ },
+ "use_raw_static": {
+  "T1": {
+   "ok_fail": 0,
+   "ok_n": 30,
+   "trap_fail": 6,
+   "trap_n": 6
+  },
+  "T2": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T3": {
+   "ok_fail": 0,
+   "ok_n": 15,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T4": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T5": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 5
+  },
+  "T6": {
+   "ok_fail": 0,
+   "ok_n": 6,
+   "trap_fail": 0,
+   "trap_n": 12
+  },
+  "T7": {
+   "ok_fail": 0,
+   "ok_n": 5,
+   "trap_fail": 0,
+   "trap_n": 6
+  },
+  "T9": {
+   "ok_fail": 0,
+   "ok_n": 4,
+   "trap_fail": 0,
+   "trap_n": 4
+  }
+ }
+}

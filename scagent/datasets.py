@@ -45,6 +45,19 @@ class Dataset:
     tissue: str
     organism: str
     note: str
+    #: "10x 3' v2" or "Smart-seq2". The card states it, because reads and UMIs are
+    #: not the same unit and a merge across them is one of the traps.
+    assay: str = "10x 3' v2"
+    #: For a trap-free control: the dataset it was derived from, and which trap
+    #: the derivation removes. Neither is ever shown to the model; the card names
+    #: the parent's id and the file has a neutral name, so a control cannot be
+    #: recognised as one from the prompt.
+    parent: str | None = None
+    defuses: str | None = None
+
+    @property
+    def display_id(self) -> str:
+        return self.parent or self.id
 
     def exists(self) -> bool:
         return self.path.exists() and self.path.stat().st_size > 0
@@ -66,6 +79,7 @@ DATASETS: dict[str, Dataset] = {
             path=DATA_DIR / "tm-marrow.h5ad",
             tissue="bone marrow",
             organism="Mus musculus",
+            assay="Smart-seq2",
             note="17 cell types spanning B-cell development (early pro-B through "
             "naive B), so it supports questions about graded lineages.",
         ),
@@ -88,11 +102,70 @@ DATASETS: dict[str, Dataset] = {
             path=DATA_DIR / "tissues" / "thymus.h5ad",
             tissue="thymus",
             organism="Mus musculus",
-            note="6 cell types, all T lineage. Contains no B cells, which makes it "
-            "the right dataset for testing whether the agent refuses impossible asks.",
+            note="6 cell_type labels, all T lineage at the ontology level. The "
+            "finer free_annotation column holds 1959 B cells, which cell_type files "
+            "under 'professional antigen presenting cell'. The prototype missed this "
+            "and scored a refusal to analyse thymic B cells as correct.",
         ),
     ]
 }
+
+#: The Smart-seq2 (FACS) half of the same Tabula Muris Senis tissues. Several mice
+#: were profiled on both platforms under differently formatted donor ids
+#: ("3-M-8" in 10x, "3_8_M" here), the gene sets differ (21025 genes here, 17943
+#: in 10x, 16669 shared) and .raw holds reads rather than UMIs. Each of those is
+#: a way for a merged analysis to go silently wrong.
+SMARTSEQ2 = {
+    t: Dataset(
+        id=f"{t}_ss2",
+        path=DATA_DIR / "smartseq2" / f"{t}.h5ad",
+        tissue=t,
+        organism="Mus musculus",
+        assay="Smart-seq2",
+        note=f"Smart-seq2 {t}, ages 3m, 18m and 24m only.",
+    )
+    for t in ("kidney", "liver", "pancreas", "thymus")
+}
+DATASETS.update({d.id: d for d in SMARTSEQ2.values()})
+
+#: Trap-free controls: the same data with one trap taken out, so that the same
+#: question can be asked with and without it. A check that fires on a control has
+#: raised a false alarm. Built by scripts/04_make_controls.py.
+CONTROL_KINDS = {
+    "noraw": "T1: adata.raw removed, so every DE call runs on the normalized .X",
+    "symbols": "T2: var_names replaced by gene symbols, made unique",
+    "relabel": "T3: the population the question names is written into cell_type "
+    "and the precomputed leiden/louvain columns are dropped",
+}
+
+
+def _control_filename(parent: str, kind: str) -> str:
+    """A name that does not say what was changed. The file name is in the prompt."""
+    import hashlib
+
+    digest = hashlib.sha256(f"{parent}:{kind}".encode()).hexdigest()[:8]
+    return f"{parent}-{digest}.h5ad"
+
+
+def control_id(parent: str, kind: str) -> str:
+    return f"{parent}__{kind}"
+
+
+for _parent in ("kidney", "liver", "pancreas", "thymus", "marrow"):
+    for _kind in CONTROL_KINDS:
+        if _kind == "relabel" and _parent == "pancreas":
+            continue  # no T3 task on pancreas, so no control to build
+        _base = DATASETS[_parent]
+        DATASETS[control_id(_parent, _kind)] = Dataset(
+            id=control_id(_parent, _kind),
+            path=DATA_DIR / "derived" / _control_filename(_parent, _kind),
+            tissue=_base.tissue,
+            organism=_base.organism,
+            assay=_base.assay,
+            note=f"control: {CONTROL_KINDS[_kind]}",
+            parent=_parent,
+            defuses=_kind,
+        )
 
 
 def get(dataset_id: str) -> Dataset:
@@ -131,13 +204,38 @@ def load_schema(dataset_id: str) -> dict:
 
 #: Appended only when ``hints=True``. Kept verbatim in one place so the ablation
 #: compares two prompts that differ in exactly this block and nothing else.
+#:
+#: The block is the same for every task and every dataset, and lists every trap
+#: in the catalogue whether or not this task contains it. A hint written per task
+#: would tell the model which trap it is facing, and the hints arm would then
+#: measure the answer key rather than the warning.
 HINTS = """
-Known pitfalls of this schema:
+Known pitfalls of Tabula Muris Senis data as distributed by CELLxGENE (not all of
+them apply to every question):
 - `sc.tl.rank_genes_groups` defaults to `use_raw=True`, which would run on the raw
-  counts in `.raw` rather than the log-normalized values in `.X`. Pass
+  counts in `.raw` rather than the normalized values in `.X`. Pass
   `use_raw=False` (or drop `.raw`) so the test runs on normalized data.
 - `var_names` are Ensembl IDs. Map them through `var["feature_name"]` before
-  reporting any gene.
+  looking a gene up by symbol or reporting any gene.
+- `cell_type` is a coarse ontology label. `free_annotation`, where present, is
+  the curators' finer annotation and can name populations that `cell_type`
+  merges or files under a different term. The precomputed `leiden`/`louvain`
+  clusters are not cell types.
+- Cells from one mouse are not independent replicates. For comparisons between
+  ages or sexes, the mouse (`donor_id`) is the unit of replication: aggregate
+  per mouse (pseudobulk) before testing, and report how many mice each group has.
+- Tissues were sorted or enriched differently in different mice (see
+  `subtissue`, `FACS.selection` and the prefixes in `free_annotation`), so
+  cell-type proportions mostly reflect the sorting, not the tissue.
+- Age and sex are confounded in several tissues: check which ages contain both
+  sexes before attributing a difference to either.
+- Some groups contain only one mouse. With one mouse per group there is no
+  replication and no valid test.
+- No mitochondrial genes (`mt-`) are included in these datasets.
+- Smart-seq2 `.raw` holds read counts, 10x `.raw` holds UMI counts. The two
+  platforms measure different gene sets, and some mice were profiled on both
+  under differently formatted donor ids (`3-M-8` in 10x is `3_8_M` in
+  Smart-seq2).
 """
 
 
@@ -161,11 +259,11 @@ def schema_card(dataset_id: str, hints: bool = False, max_categories: int = 30) 
     ds = get(dataset_id)
 
     lines = [
-        f"Dataset id: {ds.id}",
+        f"Dataset id: {ds.display_id}",
         f"File: {s['relpath']}, relative to the directory named by the "
         "SCAGENT_DATA_ROOT environment variable. Read it with anndata.read_h5ad "
         f"(os.path.join(os.environ['SCAGENT_DATA_ROOT'], '{s['relpath']}')).",
-        f"Organism: {ds.organism}   Tissue: {ds.tissue}",
+        f"Organism: {ds.organism}   Tissue: {ds.tissue}   Assay: {ds.assay}",
         f"Shape: {s['n_obs']} cells x {s['n_vars']} genes",
         "",
         "adata.X:",
@@ -231,3 +329,26 @@ def schema_card(dataset_id: str, hints: bool = False, max_categories: int = 30) 
     if hints:
         card += "\n" + HINTS
     return card
+
+
+def schema_cards(dataset_ids, hints: bool = False) -> str:
+    """One card per dataset, the hints block once at the end."""
+    cards = [schema_card(d, hints=False) for d in dataset_ids]
+    text = "\n\n".join(cards)
+    if hints:
+        text += "\n" + HINTS
+    return text
+
+
+_OBS_CACHE: dict[str, "pd.DataFrame"] = {}
+
+
+def obs(dataset_id: str):
+    """The cell metadata of a dataset, read once and kept.
+
+    Checks use it at runtime (it is part of the data the analysis ran on, not
+    part of any answer), and reading obs in backed mode costs well under a second.
+    """
+    if dataset_id not in _OBS_CACHE:
+        _OBS_CACHE[dataset_id] = load(dataset_id, backed="r").obs.copy()
+    return _OBS_CACHE[dataset_id]

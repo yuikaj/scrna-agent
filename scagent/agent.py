@@ -25,7 +25,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from . import checks, llm, prompts, sandbox
+from . import checks, llm, oracle, prompts, sandbox
 
 
 @dataclass
@@ -43,6 +43,11 @@ class Attempt:
     check_statuses: dict[str, str] = field(default_factory=dict)
     failure: str = ""
     result: dict | None = None
+    #: The oracle's category for this attempt ("crash" when it did not run).
+    #: Recorded for analysis only; nothing here is ever shown to the model.
+    grade: str = ""
+    grade_reasons: list[str] = field(default_factory=list)
+    usage: dict | None = None
 
     @property
     def passed(self) -> bool:
@@ -60,10 +65,22 @@ class AgentRun:
     replicate: int
     attempts: list[Attempt]
     solved: bool
+    model: str = ""
+    #: Exploration rounds in the exploration arm: code, what it printed, cost.
+    exploration: list[dict] = field(default_factory=list)
 
     @property
     def cost_usd(self) -> float:
-        return sum(a.cost_usd for a in self.attempts)
+        return sum(a.cost_usd for a in self.attempts) + sum(
+            e.get("cost_usd", 0.0) for e in self.exploration)
+
+    @property
+    def n_calls(self) -> int:
+        return len(self.attempts) + len(self.exploration)
+
+    @property
+    def first_grade(self) -> str:
+        return self.attempts[0].grade if self.attempts else ""
 
     @property
     def n_attempts(self) -> int:
@@ -88,6 +105,7 @@ class AgentRun:
         return {
             "task_id": self.task_id,
             "dataset": self.dataset,
+            "model": self.model,
             "hints": self.hints,
             "feedback_style": self.feedback_style,
             "replicate": self.replicate,
@@ -95,6 +113,7 @@ class AgentRun:
             "attempts_to_solve": self.attempts_to_solve,
             "cost_usd": round(self.cost_usd, 6),
             "attempts": [asdict(a) for a in self.attempts],
+            "exploration": self.exploration,
         }
 
 
@@ -108,22 +127,41 @@ def solve(
     replicate: int = 0,
     workdir_root: Path | None = None,
     verbose: bool = False,
+    explore_rounds: int = 0,
+    checks_in_loop: list | None = None,
 ) -> AgentRun:
-    """Answer one task, retrying with feedback until the checks pass."""
+    """Answer one task, retrying with feedback until the checks pass.
+
+    ``explore_rounds`` > 0 is the exploration arm: the model may run that many
+    exploration scripts before committing to its first attempt.
+    ``checks_in_loop`` chooses which checks can send an attempt back (default:
+    ``checks.DEFAULT_CHECKS``). Every check in ``checks.ALL_CHECKS`` is still
+    computed and recorded, so the check matrix sees all of them either way.
+    """
     client = client or llm.Client()
     context = {**task.context(), "feedback_style": feedback_style}
+    in_loop = {c.__name__.removeprefix("check_") for c in (checks_in_loop or checks.DEFAULT_CHECKS)}
     attempts: list[Attempt] = []
     code = ""
     failure = ""
+    exploration: list[dict] = []
+    first: llm.Completion | None = None
+    if explore_rounds:
+        first = _explore(task, client, explore_rounds, hints, replicate, workdir_root,
+                         exploration, verbose)
 
     for i in range(max_attempts):
         kind = "generate" if i == 0 else "retry"
-        prompt = (
-            prompts.generate_prompt(task, hints=hints)
-            if i == 0
-            else prompts.retry_prompt(task, code, failure, hints=hints)
-        )
-        completion = client.complete(prompt, attempt=i, replicate=replicate)
+        if i == 0 and first is not None:
+            completion = first
+            kind = "explore_final"
+        else:
+            prompt = (
+                prompts.generate_prompt(task, hints=hints)
+                if i == 0
+                else prompts.retry_prompt(task, code, failure, hints=hints)
+            )
+            completion = client.complete(prompt, attempt=i, replicate=replicate)
         if not completion.ok:
             attempts.append(
                 Attempt(
@@ -144,13 +182,19 @@ def solve(
         run = sandbox.run(code, workdir=workdir)
 
         if run.ok:
-            report = checks.run_checks(run.result, context)
-            failure = report.feedback()
+            report = checks.run_checks(run.result, {**context, "code": code},
+                                       checks=checks.ALL_CHECKS)
             statuses = {c.name: c.status for c in report.results}
+            loop_report = checks.CheckReport(
+                [c for c in report.results if c.name in in_loop])
+            failure = loop_report.feedback()
+            g = oracle.grade(task, run.result)
+            grade, grade_reasons = g.category, g.reasons
         else:
             report = None
             failure = _execution_failure(run)
             statuses = {}
+            grade, grade_reasons = "crash", []
 
         attempts.append(
             Attempt(
@@ -159,6 +203,7 @@ def solve(
                 duration_s=round(run.duration_s, 1),
                 peak_rss_mb=round(run.peak_rss_mb),
                 check_statuses=statuses, failure=failure, result=run.result,
+                grade=grade, grade_reasons=grade_reasons, usage=completion.usage,
             )
         )
         if verbose:
@@ -176,7 +221,49 @@ def solve(
         replicate=replicate,
         attempts=attempts,
         solved=any(a.passed for a in attempts),
+        model=client.config.model,
+        exploration=exploration,
     )
+
+
+_EXPLORE_MARK = "# EXPLORE"
+_FINAL_MARK = "# FINAL"
+
+
+def _explore(task, client, rounds, hints, replicate, workdir_root, history, verbose):
+    """Run the exploration arm until the model commits to a final script.
+
+    Returns the completion that carries the final script, to be used as the first
+    attempt. Exploration calls use negative attempt indices in the cache key so
+    they can never collide with the attempts of the default arm.
+    """
+    for r in range(rounds + 1):
+        remaining = rounds - r
+        prompt = prompts.explore_prompt(task, history, remaining, hints=hints)
+        completion = client.complete(prompt, attempt=-(r + 1), replicate=replicate)
+        code = llm.extract_code(completion.text) if completion.ok else ""
+        head = code.lstrip().splitlines()[0].strip() if code.strip() else ""
+        if not completion.ok or head.startswith(_FINAL_MARK) or remaining == 0:
+            return completion
+        if not head.startswith(_EXPLORE_MARK):
+            # Neither marker: treat it as the final script, the safer reading.
+            return completion
+        workdir = (workdir_root / f"{task.id}-r{replicate}-explore{r}"
+                   if workdir_root else None)
+        run = sandbox.run(code, workdir=workdir)
+        entry = {
+            "code": code,
+            "stdout": (run.stdout or "")[: prompts.EXPLORE_MAX_CHARS],
+            "stderr": (run.stderr or "")[-1500:] if run.returncode not in (0, None) else "",
+            "outcome": run.outcome,
+            "cost_usd": completion.cost_usd,
+            "cached": completion.cached,
+            "usage": completion.usage,
+        }
+        history.append(entry)
+        if verbose:
+            print(f"    explore {r + 1}: {run.outcome:10s} {len(entry['stdout'])} chars printed")
+    return completion
 
 
 def _execution_failure(run: sandbox.ExecResult) -> str:

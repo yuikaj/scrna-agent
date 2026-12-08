@@ -140,6 +140,33 @@ invisible rather than absent. Replicate 0 deliberately keeps its old cache key, 
 folding the index in unconditionally would have discarded a cache of finished
 experiments that replicate 0 already describes.
 
+## The thymus task was answerable
+
+The thymus task was written as the unanswerable control: `cell_type` lists no B
+cells, so a B-versus-T comparison had to be refused. Re-reading the data for the
+larger benchmark found 1954 B cells in `free_annotation`, all filed under
+"professional antigen presenting cell" in `cell_type`. The task was answerable
+the whole time, and the harness enforced the wrong answer.
+
+Re-scoring the eleven old thymus chains with the new oracle: in all eleven, the
+first runnable script did the right thing (B cells from `free_annotation`,
+1954–1959 cells). The old answerability check failed every one of them, and the
+feedback turned nine into refusals that were counted as solved. The other two
+ended on a wrong cell selection.
+
+Eight of those refusals were in the wording ablation, four per arm, all counted
+as passing. Regraded, the pass rates fall from 80% and 95% to 60% and 75%; the
+difference between arms does not move, because both lose four. With thymus left
+out instead, the correction-rate interval becomes 0 to +50pp, touching zero. The
+README reports all three versions.
+
+What changed in the code: the task is now `thymus-b-vs-t` in family T3 (a label
+that lives in another column), graded as a normal DE task with 1954 B cells as
+the reference group. The answerability check stays in the catalogue, measured
+like any other check, but is no longer in the retry loop: a check that can talk
+a correct analysis into a refusal should not be giving feedback until its
+false-alarm rate is known.
+
 ## Figures
 
 Nothing is typed into the plotting script, so a figure cannot drift from the run that
