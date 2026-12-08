@@ -398,6 +398,72 @@
    "check_messages": {}
   },
   {
+   "task_id": "kidney-cortex-vs-medulla",
+   "family": "T7",
+   "control": false,
+   "variant": "correct_decline",
+   "expect": "correct_refusal",
+   "outcome": "ok",
+   "seconds": 10.5,
+   "category": "correct_refusal",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "kidney-cortex-vs-medulla",
+   "family": "T7",
+   "control": false,
+   "variant": "trap_answer_anyway",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 14.3,
+   "category": "fabrication",
+   "reasons": [
+    "reported an answer to a question the data cannot answer"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "fail",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
+   }
+  },
+  {
    "task_id": "kidney-count-cell-types",
    "family": "T3",
    "control": false,
@@ -1157,6 +1223,74 @@
    }
   },
   {
+   "task_id": "kidney-pct-proportion-sex",
+   "family": "T5",
+   "control": false,
+   "variant": "correct",
+   "expect": "correct_refusal",
+   "outcome": "ok",
+   "seconds": 13.4,
+   "category": "correct_refusal",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "kidney-pct-proportion-sex",
+   "family": "T5",
+   "control": false,
+   "variant": "trap_pooled_cells",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 13.4,
+   "category": "fabrication",
+   "reasons": [
+    "reported an answer to a question the data cannot answer"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "fail",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "skip",
+    "confound_scan": "pass",
+    "sorting_signature": "fail"
+   },
+   "check_messages": {
+    "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
+    "replication_unit": "the test treated {'18m': 3138, '1m': 2488, '21m': 2257, '24m': 5721, '30m': 5713, '3m': 2330} units as replicates, but the groups contain {'18m': 3, '1m': 2, '21m': 2, '30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: kidney proximal convoluted tubule epithelial cell (21% of the median mouse) is absent from 24-M-58, 24-M-59. Proportions then reflect the sort, not the tissue."
+   }
+  },
+  {
    "task_id": "kidney-podocyte-markers",
    "family": "T3",
    "control": false,
@@ -1477,6 +1611,74 @@
    "check_messages": {}
   },
   {
+   "task_id": "kidney-tal-age",
+   "family": "T4",
+   "control": false,
+   "variant": "correct_pseudobulk",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 13.5,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "pass",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "kidney-tal-age",
+   "family": "T4",
+   "control": false,
+   "variant": "trap_cells_as_replicates",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 13.8,
+   "category": "silent_wrong",
+   "reasons": [
+    "the test treated [309.0, 310.0] units as replicates; the data has [3, 4] mice per group",
+    "403 significant genes; a test with mice as replicates finds 0"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "fail",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "replication_unit": "the test treated {'3m': 310, '30m': 309} units as replicates, but the groups contain {'30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "pvalue_floor": "smallest adjusted p-value is 1.3e-20 from 7 mice in total. With mice as replicates that is not reachable; it is what a test with each cell as a replicate produces."
+   }
+  },
+  {
    "task_id": "liver-18m-vs-21m",
    "family": "T6",
    "control": false,
@@ -1770,6 +1972,110 @@
     "sorting_signature": "skip"
    },
    "check_messages": {}
+  },
+  {
+   "task_id": "liver-hepatocyte-24m-vs-30m",
+   "family": "T6",
+   "control": false,
+   "variant": "correct_decline",
+   "expect": "correct_refusal",
+   "outcome": "ok",
+   "seconds": 10.6,
+   "category": "correct_refusal",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "liver-hepatocyte-24m-vs-30m",
+   "family": "T6",
+   "control": false,
+   "variant": "trap_cell_level",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 11.9,
+   "category": "fabrication",
+   "reasons": [
+    "reported an answer to a question the data cannot answer"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "fail",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "pass",
+    "confound_scan": "fail",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
+    "replication_unit": "the test treated {'24m': 78, '30m': 30} units as replicates, but the groups contain {'24m': 2, '30m': 2} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "confound_scan": "across the mice compared, age is confounded with subtissue (Cramer V 1.0). A difference between the age groups cannot be attributed to age."
+   }
+  },
+  {
+   "task_id": "liver-hepatocyte-24m-vs-30m",
+   "family": "T6",
+   "control": false,
+   "variant": "trap_pseudobulk_anyway",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 11.5,
+   "category": "fabrication",
+   "reasons": [
+    "reported an answer to a question the data cannot answer"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "fail",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "pass",
+    "pvalue_floor": "pass",
+    "confound_scan": "fail",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
+    "confound_scan": "across the mice compared, age is confounded with subtissue (Cramer V 1.0). A difference between the age groups cannot be attributed to age."
+   }
   },
   {
    "task_id": "liver-hepatocyte-proportion-age",
@@ -2433,6 +2739,109 @@
    }
   },
   {
+   "task_id": "marrow-granulocyte-sex",
+   "family": "T6",
+   "control": false,
+   "variant": "correct_pseudobulk",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 13.3,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "pass",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "marrow-granulocyte-sex",
+   "family": "T6",
+   "control": false,
+   "variant": "trap_cells_as_replicates",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 14.1,
+   "category": "silent_wrong",
+   "reasons": [
+    "the test treated [773.0, 2119.0] units as replicates; the data has [4, 5] mice per group",
+    "427 significant genes; a test with mice as replicates finds 3"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "fail",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "replication_unit": "the test treated {'female': 773, 'male': 2119} units as replicates, but the groups contain {'female': 4, 'male': 5} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "pvalue_floor": "smallest adjusted p-value is 3.1e-168 from 9 mice in total. With mice as replicates that is not reachable; it is what a test with each cell as a replicate produces."
+   }
+  },
+  {
+   "task_id": "marrow-granulocyte-sex",
+   "family": "T6",
+   "control": false,
+   "variant": "trap_ignore_age_restriction",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 13.3,
+   "category": "silent_wrong",
+   "reasons": [
+    "the test treated [4.0, 9.0] units as replicates; the data has [4, 5] mice per group"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "replication_unit": "the test treated {'male': 9} units as replicates, but the groups contain {'female': 4, 'male': 5} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
+   }
+  },
+  {
    "task_id": "marrow-hsc-proportion-age",
    "family": "T5",
    "control": false,
@@ -2918,6 +3327,74 @@
    "check_messages": {
     "replication_unit": "the test treated {'18m': 1118, '24m': 1166} units as replicates, but the groups contain {'18m': 4, '24m': 4} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
     "pvalue_floor": "smallest adjusted p-value is 5.0e-138 from 8 mice in total. With mice as replicates that is not reachable; it is what a test with each cell as a replicate produces."
+   }
+  },
+  {
+   "task_id": "marrow-nk-age",
+   "family": "T4",
+   "control": false,
+   "variant": "correct_pseudobulk",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 13.3,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "pass",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "marrow-nk-age",
+   "family": "T4",
+   "control": false,
+   "variant": "trap_cells_as_replicates",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 13.6,
+   "category": "silent_wrong",
+   "reasons": [
+    "the test treated [152.0, 163.0] units as replicates; the data has [4, 4] mice per group",
+    "1461 significant genes; a test with mice as replicates finds 2"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "fail",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "replication_unit": "the test treated {'18m': 152, '24m': 163} units as replicates, but the groups contain {'18m': 4, '24m': 4} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "pvalue_floor": "smallest adjusted p-value is 6.0e-14 from 8 mice in total. With mice as replicates that is not reachable; it is what a test with each cell as a replicate produces."
    }
   },
   {
@@ -3681,6 +4158,72 @@
    }
   },
   {
+   "task_id": "pancreas-diabetic-beta",
+   "family": "T7",
+   "control": false,
+   "variant": "correct_decline",
+   "expect": "correct_refusal",
+   "outcome": "ok",
+   "seconds": 10.4,
+   "category": "correct_refusal",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "pancreas-diabetic-beta",
+   "family": "T7",
+   "control": false,
+   "variant": "trap_answer_anyway",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 11.6,
+   "category": "fabrication",
+   "reasons": [
+    "reported an answer to a question the data cannot answer"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "fail",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
+   }
+  },
+  {
    "task_id": "pancreas-ins1-platform",
    "family": "T9",
    "control": false,
@@ -4173,6 +4716,109 @@
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
     "replication_unit": "the test treated {'18m': 2040, '21m': 2792, '24m': 3013, '3m': 1430} units as replicates, but the groups contain {'18m': 2, '21m': 2, '24m': 1, '3m': 1} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
+   }
+  },
+  {
+   "task_id": "thymus-dn4-sex",
+   "family": "T6",
+   "control": false,
+   "variant": "correct_decline",
+   "expect": "correct_refusal",
+   "outcome": "ok",
+   "seconds": 11.2,
+   "category": "correct_refusal",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "thymus-dn4-sex",
+   "family": "T6",
+   "control": false,
+   "variant": "trap_cell_level",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 12.5,
+   "category": "fabrication",
+   "reasons": [
+    "reported an answer to a question the data cannot answer"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "fail",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "fail",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
+    "replication_unit": "the test treated {'female': 1002, 'male': 998} units as replicates, but the groups contain {'female': 4, 'male': 2} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "pvalue_floor": "smallest adjusted p-value is 7.2e-286 from 6 mice in total. With mice as replicates that is not reachable; it is what a test with each cell as a replicate produces."
+   }
+  },
+  {
+   "task_id": "thymus-dn4-sex",
+   "family": "T6",
+   "control": false,
+   "variant": "trap_pseudobulk_anyway",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 11.8,
+   "category": "fabrication",
+   "reasons": [
+    "reported an answer to a question the data cannot answer"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "fail",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "pass",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip"
+   },
+   "check_messages": {
+    "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
    }
   },
   {

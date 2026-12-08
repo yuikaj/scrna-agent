@@ -2,14 +2,17 @@
   "seed": 20261208,
   "dev_fraction": 0.4,
   "dev": [
+    "kidney-cortex-vs-medulla",
     "kidney-count-cell-types",
     "kidney-hepatocytes",
     "kidney-macrophage-age",
     "kidney-macrophage-sex",
     "kidney-macrophage-shared-mice",
     "kidney-mito-qc",
+    "kidney-tal-age",
     "liver-alb-fraction",
     "liver-hep-vs-kupffer-two-platforms",
+    "liver-hepatocyte-24m-vs-30m",
     "liver-kupffer-age",
     "marrow-granulocyte-age",
     "marrow-hsc-proportion-age",
@@ -26,6 +29,7 @@
     "kidney-lrp2-fraction",
     "kidney-macrophage-age-two-platforms",
     "kidney-pct-age",
+    "kidney-pct-proportion-sex",
     "kidney-podocyte-markers",
     "kidney-rare-nk",
     "liver-18m-vs-21m",
@@ -33,8 +37,10 @@
     "liver-hepatocyte-vs-kupffer",
     "liver-mito-qc",
     "liver-zonation",
+    "marrow-granulocyte-sex",
     "marrow-kit-fraction",
     "marrow-naive-b-age",
+    "marrow-nk-age",
     "marrow-promonocyte-age",
     "marrow-true-hsc",
     "marrow-umi-per-cell",
@@ -42,8 +48,27 @@
     "pancreas-beta-acinar-age",
     "pancreas-beta-age",
     "pancreas-beta-sex",
+    "pancreas-diabetic-beta",
     "pancreas-ins1-platform",
     "thymus-3m-vs-24m",
+    "thymus-dn4-sex",
     "thymus-rag1-fraction"
+  ],
+  "additions": [
+    {
+      "seed": 20261209,
+      "dev": [
+        "kidney-tal-age",
+        "liver-hepatocyte-24m-vs-30m",
+        "kidney-cortex-vs-medulla"
+      ],
+      "heldout": [
+        "marrow-nk-age",
+        "kidney-pct-proportion-sex",
+        "marrow-granulocyte-sex",
+        "thymus-dn4-sex",
+        "pancreas-diabetic-beta"
+      ]
+    }
   ]
 }

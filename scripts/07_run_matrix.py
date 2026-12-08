@@ -14,6 +14,12 @@ Usage:
     python scripts/07_run_matrix.py --model opus --split dev --replicates 1
     python scripts/07_run_matrix.py --model sonnet --hints --replicates 5
     python scripts/07_run_matrix.py --model opus --explore 3 --family T3
+
+Replicates follow a schedule by default. The pilot found no silent errors on the
+mechanical traps (T1 to T3, and their controls, which defuse T1 to T3) in any
+model, so those families are capped at REPLICATE_CAP replicates and the budget
+goes to the design traps (T4 to T7, T9), which run the full --replicates.
+--uniform runs every task the full number.
 """
 
 from __future__ import annotations
@@ -43,6 +49,16 @@ MODELS = {
     "sonnet": "claude-sonnet-5-5",
     "opus": "claude-opus-5-5",
 }
+
+
+#: Replicate caps by family, decided from the dev pilot (docs/trap-catalog.md §11).
+REPLICATE_CAP = {"T1": 2, "T2": 2, "T3": 2}
+
+
+def replicates_for(task, args) -> int:
+    if args.uniform:
+        return args.replicates
+    return min(args.replicates, REPLICATE_CAP.get(task.family, args.replicates))
 
 
 def select_tasks(args) -> list:
@@ -75,6 +91,8 @@ def main() -> int:
                     default=checks.DIAGNOSIS)
     ap.add_argument("--max-attempts", type=int, default=3)
     ap.add_argument("--replicates", type=int, default=1)
+    ap.add_argument("--uniform", action="store_true",
+                    help="ignore REPLICATE_CAP and run every task --replicates times")
     ap.add_argument("--split", choices=["dev", "heldout", "all"], default="all")
     ap.add_argument("--family", action="append", dest="families")
     ap.add_argument("--task", action="append", dest="task_ids")
@@ -92,7 +110,8 @@ def main() -> int:
         for line in out.read_text().splitlines():
             r = json.loads(line)
             done.add((r["task_id"], r["replicate"]))
-    jobs = [(t, r) for r in range(args.replicates) for t in chosen if (t.id, r) not in done]
+    jobs = [(t, r) for r in range(args.replicates) for t in chosen
+            if r < replicates_for(t, args) and (t.id, r) not in done]
 
     per_run = args.max_attempts + args.explore
     print(f"model {MODELS[args.model]}  arm {arm}  tasks {len(chosen)}  "

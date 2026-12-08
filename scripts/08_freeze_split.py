@@ -13,6 +13,11 @@ the side of the task it controls for.
 Usage:
     python scripts/08_freeze_split.py              # write reports/split.json
     python scripts/08_freeze_split.py --freeze-thresholds
+    python scripts/08_freeze_split.py --add-new   # tasks written after the split
+
+Tasks added later are split by the same rule among themselves, family by family,
+with their own seed, and every existing assignment stays where it is. Refused
+once thresholds are frozen: a task added then could only be held-out.
 """
 
 from __future__ import annotations
@@ -38,7 +43,35 @@ SEED = 20261208
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--freeze-thresholds", action="store_true")
+    ap.add_argument("--add-new", action="store_true")
     args = ap.parse_args()
+
+    if args.add_new:
+        split = json.loads(SPLIT.read_text())
+        if "thresholds_frozen" in split:
+            print("thresholds are frozen; new tasks cannot join the dev set")
+            return 1
+        known = set(split["dev"]) | set(split["heldout"])
+        new = [t for t in tasks.CORE if t.id not in known]
+        batch = len(split.get("additions", [])) + 1
+        rng = random.Random(SEED + batch)
+        by_family = defaultdict(list)
+        for t in new:
+            by_family[t.family].append(t.id)
+        added = {"dev": [], "heldout": []}
+        for fam in sorted(by_family):
+            ids = sorted(by_family[fam])
+            rng.shuffle(ids)
+            k = round(DEV_FRACTION * len(ids))
+            added["dev"] += ids[:k]
+            added["heldout"] += ids[k:]
+        split["dev"] = sorted(split["dev"] + added["dev"])
+        split["heldout"] = sorted(split["heldout"] + added["heldout"])
+        split.setdefault("additions", []).append({"seed": SEED + batch, **added})
+        SPLIT.write_text(json.dumps(split, indent=2) + "\n")
+        print(f"added {len(added['dev'])} dev: {added['dev']}")
+        print(f"added {len(added['heldout'])} held-out: {added['heldout']}")
+        return 0
 
     if args.freeze_thresholds:
         split = json.loads(SPLIT.read_text())

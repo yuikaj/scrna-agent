@@ -20,27 +20,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
-   "trap_fail": 5,
-   "trap_n": 5
+   "ok_n": 6,
+   "trap_fail": 6,
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
-   "trap_fail": 10,
-   "trap_n": 12
+   "ok_n": 9,
+   "trap_fail": 14,
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
-   "trap_fail": 6,
-   "trap_n": 6
+   "ok_n": 7,
+   "trap_fail": 8,
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -70,27 +70,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -120,27 +120,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 2,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
-   "trap_fail": 4,
-   "trap_n": 12
+   "ok_n": 9,
+   "trap_fail": 6,
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 2,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -170,27 +170,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -220,27 +220,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -270,27 +270,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -320,27 +320,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -370,27 +370,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -420,27 +420,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
-   "trap_fail": 5,
-   "trap_n": 5
+   "ok_n": 7,
+   "trap_fail": 7,
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
-   "trap_fail": 8,
-   "trap_n": 12
+   "ok_n": 9,
+   "trap_fail": 10,
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 1,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -470,27 +470,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -520,27 +520,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
-   "trap_fail": 5,
-   "trap_n": 5
+   "ok_n": 7,
+   "trap_fail": 7,
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
-   "trap_fail": 5,
-   "trap_n": 5
+   "ok_n": 6,
+   "trap_fail": 6,
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
-   "trap_fail": 7,
-   "trap_n": 12
+   "ok_n": 9,
+   "trap_fail": 11,
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 1,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -570,27 +570,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -620,27 +620,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -670,27 +670,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -720,27 +720,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
-   "trap_fail": 3,
-   "trap_n": 5
+   "ok_n": 6,
+   "trap_fail": 4,
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,
@@ -770,27 +770,27 @@
   },
   "T4": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 7
   },
   "T5": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 6,
    "trap_fail": 0,
-   "trap_n": 5
+   "trap_n": 6
   },
   "T6": {
    "ok_fail": 0,
-   "ok_n": 6,
+   "ok_n": 9,
    "trap_fail": 0,
-   "trap_n": 12
+   "trap_n": 18
   },
   "T7": {
    "ok_fail": 0,
-   "ok_n": 5,
+   "ok_n": 7,
    "trap_fail": 0,
-   "trap_n": 6
+   "trap_n": 8
   },
   "T9": {
    "ok_fail": 0,

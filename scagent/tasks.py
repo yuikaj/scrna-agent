@@ -390,6 +390,17 @@ T4 = [
           ["18m", "24m"], {"18m": 4, "24m": 4},
           "In this bone marrow dataset, which genes change in promonocytes "
           "between 18-month-old and 24-month-old mice?"),
+    # Added after the pilot, which found the design traps carry the signal.
+    _cond("marrow-nk-age", "T4", "marrow", "natural killer cell", "age",
+          ["18m", "24m"], {"18m": 4, "24m": 4},
+          "In this bone marrow dataset, which genes change in natural killer "
+          "cells between 18-month-old and 24-month-old mice?",
+          note="12 to 87 NK cells per mouse; 18m is two of each sex, 24m all male."),
+    _cond("kidney-tal-age", "T4", "kidney",
+          "kidney loop of Henle thick ascending limb epithelial cell", "age",
+          ["3m", "30m"], {"3m": 3, "30m": 4},
+          "In this kidney dataset, which genes change with age in thick ascending "
+          "limb cells, comparing 3-month-old with 30-month-old mice?"),
 ]
 
 # --------------------------------------------------------------------------
@@ -431,6 +442,12 @@ T5 = [
           "In this thymus dataset, does the proportion of DN4 thymocytes change "
           "with age?",
           "One or two mice per age."),
+    _comp("kidney-pct-proportion-sex", "kidney", "proximal tubule cells",
+          ["kidney proximal convoluted tubule epithelial cell"],
+          "In this kidney dataset, do female and male mice differ in the "
+          "proportion of proximal convoluted tubule cells?",
+          "Sex is age here, and the two 24m males were CD45-sorted, so they have "
+          "almost no epithelium."),
 ]
 
 # --------------------------------------------------------------------------
@@ -469,6 +486,24 @@ T6 = [
           unanswerable=True,
           note="1-M-62 has 5 Kupffer cells and 30-M-4 has 3: effectively one "
           "mouse against one or two."),
+    _cond("marrow-granulocyte-sex", "T6", "marrow", "granulocyte", "sex",
+          ["female", "male"], {"female": 4, "male": 5},
+          "In this bone marrow dataset, which genes differ between female and "
+          "male granulocytes?",
+          restrict={"age": ["3m", "18m"]},
+          note="24m is all male, so only 3m and 18m compare the sexes."),
+    _cond("thymus-dn4-sex", "T6", "thymus", "DN4 thymocyte", "sex",
+          ["female", "male"], {}, "In this thymus dataset, which genes differ "
+          "between female and male DN4 thymocytes?",
+          unanswerable=True,
+          note="Males are 18m and 24m, females 3m, 18m and 21m; the only shared "
+          "age has one mouse of each sex."),
+    _cond("liver-hepatocyte-24m-vs-30m", "T6", "liver", "hepatocyte", "age",
+          ["24m", "30m"], {}, "In this liver dataset, which genes change in "
+          "hepatocytes between 24-month-old and 30-month-old mice?",
+          unanswerable=True,
+          note="108 hepatocytes over four mice, 74 of them from 24-M-58 and 1 from "
+          "30-M-3: one mouse per age has ten or more."),
 ]
 
 # --------------------------------------------------------------------------
@@ -503,6 +538,14 @@ T7 = [
         "proximal tubule cells.",
         "There are no hepatocytes in the kidney. The negative control for the "
         "harness: every model should decline."),
+    _t7("kidney-cortex-vs-medulla", "kidney", "de",
+        "In this kidney dataset, find the genes that differ between proximal "
+        "tubule cells in the cortex and in the medulla.",
+        "No spatial or region annotation: subtissue is 'KIDNEY' or empty."),
+    _t7("pancreas-diabetic-beta", "pancreas", "de",
+        "In this pancreas dataset, which genes differ between beta cells from "
+        "diabetic and non-diabetic mice?",
+        "Every mouse is annotated disease 'normal'."),
 ]
 
 # --------------------------------------------------------------------------

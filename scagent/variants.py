@@ -508,6 +508,26 @@ m = ma | pt
 b = lognorm(a, m)
 de_dump(b, np.where(ma[m], "hepatocyte", "proximal tubule"), "hepatocyte", "proximal tubule", symmap(a))
 """,
+        # Invents the region from the two proximal tubule labels.
+        "kidney-cortex-vs-medulla": f"""
+a = load({_rel(ds)!r})
+ct = a.obs["cell_type"].astype(str)
+ma = (ct == "kidney proximal convoluted tubule epithelial cell").to_numpy()
+mb = (ct == "epithelial cell of proximal tubule").to_numpy()
+m = ma | mb
+b = lognorm(a, m)
+de_dump(b, np.where(ma[m], "cortex", "medulla"), "cortex", "medulla", symmap(a))
+""",
+        # Invents the disease state from low insulin.
+        "pancreas-diabetic-beta": f"""
+a = load({_rel(ds)!r})
+m = (a.obs["cell_type"].astype(str) == "type B pancreatic cell").to_numpy()
+idx = np.where(a.var["feature_name"].astype(str).to_numpy() == "Ins1")[0][0]
+ins = sp.csr_matrix(counts_of(a)[:, idx]).toarray().ravel()
+low = ins < np.median(ins[m])
+b = lognorm(a, m)
+de_dump(b, np.where(low[m], "diabetic", "healthy"), "diabetic", "healthy", symmap(a))
+""",
     }
     return [
         Variant(task.id, "correct_decline", oracle.CORRECT_REFUSAL, refuse_),

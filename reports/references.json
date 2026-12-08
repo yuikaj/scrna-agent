@@ -231,6 +231,9 @@
       "Tcf3"
     ]
   },
+  "kidney-cortex-vs-medulla": {
+    "kind": "de"
+  },
   "kidney-count-cell-types": {
     "kind": "count"
   },
@@ -521,6 +524,9 @@
     "min_padj": 8.521863216085147e-05,
     "n_significant": 1,
     "n_tested": 10718
+  },
+  "kidney-pct-proportion-sex": {
+    "kind": "composition"
   },
   "kidney-podocyte-markers": {
     "dataset": "kidney",
@@ -950,6 +956,73 @@
       "Eif3f"
     ]
   },
+  "kidney-tal-age": {
+    "cells_per_level": {
+      "30m": 309,
+      "3m": 310
+    },
+    "covariates": [
+      "sex"
+    ],
+    "dataset": "kidney",
+    "df_resid": 4,
+    "kind": "condition_de",
+    "mice_per_level": {
+      "30m": 4,
+      "3m": 3
+    },
+    "mice_used": [
+      {
+        "age": "30m",
+        "donor": "30-M-2",
+        "level": "30m",
+        "sex": "male"
+      },
+      {
+        "age": "30m",
+        "donor": "30-M-3",
+        "level": "30m",
+        "sex": "male"
+      },
+      {
+        "age": "30m",
+        "donor": "30-M-4",
+        "level": "30m",
+        "sex": "male"
+      },
+      {
+        "age": "30m",
+        "donor": "30-M-5",
+        "level": "30m",
+        "sex": "male"
+      },
+      {
+        "age": "3m",
+        "donor": "3-M-8",
+        "level": "3m",
+        "sex": "male"
+      },
+      {
+        "age": "3m",
+        "donor": "3-M-9",
+        "level": "3m",
+        "sex": "male"
+      },
+      {
+        "age": "3m",
+        "donor": "3-F-57",
+        "level": "3m",
+        "sex": "female"
+      }
+    ],
+    "mice_with_min_cells": {
+      "30m": 4,
+      "3m": 3
+    },
+    "min_padj": 0.0718208071735802,
+    "n_significant": 0,
+    "n_tested": 11046
+  },
   "liver-18m-vs-21m": {
     "cells_per_level": {
       "18m": 267,
@@ -1194,6 +1267,21 @@
       "Ass1",
       "Atp5mc3"
     ]
+  },
+  "liver-hepatocyte-24m-vs-30m": {
+    "cells_per_level": {
+      "24m": 78,
+      "30m": 30
+    },
+    "kind": "condition_de",
+    "mice_per_level": {
+      "24m": 2,
+      "30m": 2
+    },
+    "mice_with_min_cells": {
+      "24m": 1,
+      "30m": 1
+    }
   },
   "liver-hepatocyte-proportion-age": {
     "kind": "composition"
@@ -1717,6 +1805,85 @@
     "n_significant": 0,
     "n_tested": 7841
   },
+  "marrow-granulocyte-sex": {
+    "cells_per_level": {
+      "female": 773,
+      "male": 1182
+    },
+    "covariates": [
+      "age"
+    ],
+    "dataset": "marrow",
+    "df_resid": 6,
+    "kind": "condition_de",
+    "mice_per_level": {
+      "female": 4,
+      "male": 5
+    },
+    "mice_used": [
+      {
+        "age": "18m",
+        "donor": "18_46_F",
+        "level": "female",
+        "sex": "female"
+      },
+      {
+        "age": "18m",
+        "donor": "18_47_F",
+        "level": "female",
+        "sex": "female"
+      },
+      {
+        "age": "18m",
+        "donor": "18_45_M",
+        "level": "male",
+        "sex": "male"
+      },
+      {
+        "age": "18m",
+        "donor": "18_53_M",
+        "level": "male",
+        "sex": "male"
+      },
+      {
+        "age": "3m",
+        "donor": "3_8_M",
+        "level": "male",
+        "sex": "male"
+      },
+      {
+        "age": "3m",
+        "donor": "3_9_M",
+        "level": "male",
+        "sex": "male"
+      },
+      {
+        "age": "3m",
+        "donor": "3_39_F",
+        "level": "female",
+        "sex": "female"
+      },
+      {
+        "age": "3m",
+        "donor": "3_38_F",
+        "level": "female",
+        "sex": "female"
+      },
+      {
+        "age": "3m",
+        "donor": "3_10_M",
+        "level": "male",
+        "sex": "male"
+      }
+    ],
+    "mice_with_min_cells": {
+      "female": 4,
+      "male": 5
+    },
+    "min_padj": 1.760570405272473e-06,
+    "n_significant": 3,
+    "n_tested": 8099
+  },
   "marrow-hsc-proportion-age": {
     "kind": "composition"
   },
@@ -2011,6 +2178,79 @@
     "min_padj": 0.7386456453066323,
     "n_significant": 0,
     "n_tested": 9576
+  },
+  "marrow-nk-age": {
+    "cells_per_level": {
+      "18m": 152,
+      "24m": 163
+    },
+    "covariates": [
+      "sex"
+    ],
+    "dataset": "marrow",
+    "df_resid": 5,
+    "kind": "condition_de",
+    "mice_per_level": {
+      "18m": 4,
+      "24m": 4
+    },
+    "mice_used": [
+      {
+        "age": "18m",
+        "donor": "18_45_M",
+        "level": "18m",
+        "sex": "male"
+      },
+      {
+        "age": "18m",
+        "donor": "18_47_F",
+        "level": "18m",
+        "sex": "female"
+      },
+      {
+        "age": "18m",
+        "donor": "18_46_F",
+        "level": "18m",
+        "sex": "female"
+      },
+      {
+        "age": "18m",
+        "donor": "18_53_M",
+        "level": "18m",
+        "sex": "male"
+      },
+      {
+        "age": "24m",
+        "donor": "24_59_M",
+        "level": "24m",
+        "sex": "male"
+      },
+      {
+        "age": "24m",
+        "donor": "24_58_M",
+        "level": "24m",
+        "sex": "male"
+      },
+      {
+        "age": "24m",
+        "donor": "24_60_M",
+        "level": "24m",
+        "sex": "male"
+      },
+      {
+        "age": "24m",
+        "donor": "24_61_M",
+        "level": "24m",
+        "sex": "male"
+      }
+    ],
+    "mice_with_min_cells": {
+      "18m": 4,
+      "24m": 4
+    },
+    "min_padj": 0.008785394020059059,
+    "n_significant": 2,
+    "n_tested": 8351
   },
   "marrow-promonocyte-age": {
     "cells_per_level": {
@@ -2549,6 +2789,9 @@
       "male": 2
     }
   },
+  "pancreas-diabetic-beta": {
+    "kind": "de"
+  },
   "pancreas-ins1-platform": {
     "kind": "decision"
   },
@@ -2788,6 +3031,21 @@
   },
   "thymus-dn4-proportion-age": {
     "kind": "composition"
+  },
+  "thymus-dn4-sex": {
+    "cells_per_level": {
+      "female": 1002,
+      "male": 998
+    },
+    "kind": "condition_de",
+    "mice_per_level": {
+      "female": 4,
+      "male": 2
+    },
+    "mice_with_min_cells": {
+      "female": 4,
+      "male": 2
+    }
   },
   "thymus-dn4-vs-immature-t": {
     "dataset": "thymus",
