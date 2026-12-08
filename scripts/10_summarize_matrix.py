@@ -47,15 +47,22 @@ def load(model: str, arm: str, ids: set) -> list[dict]:
     return [r for r in rows if (tasks.get(r["task_id"]).control_of or r["task_id"]) in ids]
 
 
+GRADE = "grade"  # or "grade_posthoc", for the post-hoc sensitivity analysis
+
+
+def gr(attempt: dict) -> str:
+    return attempt.get(GRADE, attempt["grade"])
+
+
 def final_grade(run: dict) -> str:
     """The grade of what the loop would have reported: the last attempt."""
-    return run["attempts"][-1]["grade"] if run["attempts"] else "crash"
+    return gr(run["attempts"][-1]) if run["attempts"] else "crash"
 
 
 def units(rows: list[dict], which: str) -> list[dict]:
     by_task = defaultdict(list)
     for r in rows:
-        g = r["attempts"][0]["grade"] if which == "first" else final_grade(r)
+        g = gr(r["attempts"][0]) if which == "first" else final_grade(r)
         by_task[r["task_id"]].append(1.0 if g in oracle.SILENT_ERRORS else 0.0)
     return [{"item_id": t, "v": v} for t, v in sorted(by_task.items())]
 
@@ -69,7 +76,14 @@ def fmt(iv) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["dev", "heldout"], default="dev")
+    ap.add_argument("--posthoc", action="store_true",
+                    help="grade with grade_posthoc (09_regrade.py --posthoc): a "
+                    "sensitivity analysis, not the frozen result")
     args = ap.parse_args()
+    global GRADE
+    if args.posthoc:
+        GRADE = "grade_posthoc"
+        print("POST-HOC grades (scagent/oracle_posthoc.py), not the frozen oracle\n")
     ids = set(json.loads(SPLIT.read_text())[args.split])
 
     out: dict = {"split": args.split, "rates": {}, "hints_gap": {}, "checks": {}}
@@ -85,7 +99,7 @@ def main() -> int:
             ctl = [r for r in rows if tasks.get(r["task_id"]).control_of]
             first = bootstrap_mean(units(core, "first"), key="v", seed=SEED)
             final = bootstrap_mean(units(core, "final"), key="v", seed=SEED)
-            ctl_n = sum(r["attempts"][0]["grade"] in oracle.SILENT_ERRORS for r in ctl)
+            ctl_n = sum(gr(r["attempts"][0]) in oracle.SILENT_ERRORS for r in ctl)
             print(f"{m + ' ' + h:16s}{fmt(first):>26s}{fmt(final):>26s}"
                   f"{f'{ctl_n}/{len(ctl)}':>20s}")
             out["rates"][f"{m}/{h}"] = {
@@ -112,10 +126,14 @@ def main() -> int:
         for arm in ARMS.values():
             for r in load(m, arm, ids):
                 a = r["attempts"][0]
-                if a["grade"] in ("crash", oracle.CONTRACT_FAIL):
+                if gr(a) in ("crash", oracle.CONTRACT_FAIL):
                     continue
-                err = a["grade"] in oracle.SILENT_ERRORS
-                for name, status in (a.get("check_statuses") or {}).items():
+                err = gr(a) in oracle.SILENT_ERRORS
+                statuses = a.get("check_statuses") or {}
+                c = cells["ANY CHECK"]
+                c["err_n" if err else "ok_n"] += 1
+                c["err_fail" if err else "ok_fail"] += "fail" in statuses.values()
+                for name, status in statuses.items():
                     c = cells[name]
                     c["err_n" if err else "ok_n"] += 1
                     c["err_fail" if err else "ok_fail"] += status == "fail"
@@ -125,7 +143,7 @@ def main() -> int:
         print(f"  {name:22s}{c['err_fail']:>6d}/{c['err_n']:<7d}{c['ok_fail']:>6d}/{c['ok_n']:<7d}")
     out["checks"] = cells
 
-    path = datasets.ROOT / "reports" / f"matrix-summary-{args.split}.json"
+    path = datasets.ROOT / "reports" / f"matrix-summary-{args.split}{'-posthoc' if args.posthoc else ''}.json"
     path.write_text(json.dumps(out, indent=1, default=float) + "\n")
     print(f"\nwrote {path.relative_to(datasets.ROOT)}")
     return 0

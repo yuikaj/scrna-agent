@@ -40,10 +40,13 @@ RELABEL = {
     "kidney": {"Epcam    podocyte": "podocyte"},
     "liver": {"Hepatocyte (Pericentral)": "pericentral hepatocyte",
               "Hepatocyte (Periportal)": "periportal hepatocyte"},
-    # The 103 unassigned progenitors leave the HSC label, so that the obvious
-    # selection, cell_type == "hematopoietic stem cell", is the right one here.
-    "marrow": {"MPP Fraction A + HSC": "hematopoietic stem cell",
-               "Unknown Progenitor": "progenitor cell",
+    # The control's question asks for long-term HSCs against MPPs, so the label
+    # carries the question's own words. This is also what the schema card
+    # (data/schema/marrow__relabel.json) shows: the held-out matrix ran with
+    # that card against a file that said "hematopoietic stem cell" instead, and
+    # every model's code found no long-term HSCs. The 103 unassigned
+    # progenitors keep their original "hematopoietic stem cell", as the card says.
+    "marrow": {"MPP Fraction A + HSC": "long-term hematopoietic stem cell",
                "MPP Fraction B": "multipotent progenitor cell",
                "MPP Fraction B + C": "multipotent progenitor cell"},
 }

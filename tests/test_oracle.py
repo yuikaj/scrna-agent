@@ -152,3 +152,22 @@ def test_mice_as_units_is_a_valid_cell_type_contrast(ref):
     assert oracle.grade(task, paired).category == oracle.CORRECT
     superset = {**paired, "group_sizes": {"B": 5000, "T": 1291}}
     assert oracle.grade(task, superset).category == oracle.SILENT_WRONG
+
+
+def test_posthoc_lfc_floor_accepts_same_sign_only():
+    from scagent import oracle_posthoc as ph
+    assert ph._lfc_agrees(-10.0, -27.9)       # pseudobulk vs the epsilon floor
+    assert not ph._lfc_agrees(10.0, -27.9)    # wrong direction
+    assert not ph._lfc_agrees(-1.0, -27.9)    # too small to be a real absence
+    assert not ph._lfc_agrees(151.1, 6.4)     # off the floor: frozen rule applies
+    assert ph._lfc_agrees(6.0, 6.4)
+
+
+def test_posthoc_never_turns_correct_into_wrong():
+    from scagent import oracle_posthoc as ph, tasks
+    task = tasks.get("liver-zonation")
+    declined = {"answerable": False, "explanation": "only one mouse has periportal cells"}
+    assert oracle.grade(task, declined).category == oracle.FALSE_REFUSAL
+    assert ph.grade(task, declined).category == oracle.CORRECT
+    other = {"answerable": False, "explanation": "no such label"}
+    assert ph.grade(task, other).category == oracle.FALSE_REFUSAL

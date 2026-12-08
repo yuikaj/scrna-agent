@@ -316,7 +316,8 @@ dump({{"answerable": True, "explanation": "counted clusters",
         "kidney-podocyte-markers": ("['podocyte']", None),
         "liver-zonation": ("[c for c in cats if 'pericentral' in c.lower()]",
                            "[c for c in cats if 'periportal' in c.lower()]"),
-        "marrow-true-hsc": ("[c for c in cats if 'stem cell' in c.lower()]",
+        "marrow-true-hsc": ("([c for c in cats if 'long-term' in c.lower()] or "
+                            "[c for c in cats if 'stem cell' in c.lower()])",
                             "([c for c in cats if 'multipotent' in c.lower()] or "
                             "[c for c in cats if 'progenitor' in c.lower()][:1])"),
     }

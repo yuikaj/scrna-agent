@@ -1,0 +1,243 @@
+{
+ "split": "heldout",
+ "rates": {
+  "haiku/nohints": {
+   "first": [
+    0.6,
+    0.45614035087719296,
+    0.7398599819331526
+   ],
+   "final": [
+    0.15833333333333333,
+    0.047591362126245845,
+    0.2894832189168573
+   ],
+   "n_tasks": 30,
+   "n_runs": 120,
+   "controls_silent": [
+    1,
+    20
+   ]
+  },
+  "haiku/hints": {
+   "first": [
+    0.175,
+    0.07139724310776942,
+    0.29524350649350645
+   ],
+   "final": [
+    0.09166666666666666,
+    0.016666666666666666,
+    0.19047619047619047
+   ],
+   "n_tasks": 30,
+   "n_runs": 120,
+   "controls_silent": [
+    3,
+    20
+   ]
+  },
+  "sonnet/nohints": {
+   "first": [
+    0.25,
+    0.10569105691056911,
+    0.4146341463414634
+   ],
+   "final": [
+    0.15,
+    0.041641260162601626,
+    0.2807017543859649
+   ],
+   "n_tasks": 30,
+   "n_runs": 120,
+   "controls_silent": [
+    3,
+    20
+   ]
+  },
+  "sonnet/hints": {
+   "first": [
+    0.175,
+    0.05,
+    0.31867521367521284
+   ],
+   "final": [
+    0.09166666666666666,
+    0.0,
+    0.2137387387387384
+   ],
+   "n_tasks": 30,
+   "n_runs": 120,
+   "controls_silent": [
+    4,
+    20
+   ]
+  },
+  "opus/nohints": {
+   "first": [
+    0.21666666666666667,
+    0.08108108108108109,
+    0.37502670940170924
+   ],
+   "final": [
+    0.125,
+    0.02564102564102564,
+    0.25229515229515204
+   ],
+   "n_tasks": 30,
+   "n_runs": 120,
+   "controls_silent": [
+    4,
+    20
+   ]
+  },
+  "opus/hints": {
+   "first": [
+    0.15,
+    0.04065040650406504,
+    0.28208333333333313
+   ],
+   "final": [
+    0.075,
+    0.0,
+    0.17780487804878034
+   ],
+   "n_tasks": 30,
+   "n_runs": 120,
+   "controls_silent": [
+    3,
+    20
+   ]
+  }
+ },
+ "hints_gap": {
+  "haiku": [
+   -0.425,
+   -0.5666666666666667,
+   -0.2749431818181821,
+   "excludes"
+  ],
+  "sonnet": [
+   -0.07500000000000001,
+   -0.14912280701754388,
+   -0.008130081300812997,
+   "excludes"
+  ],
+  "opus": [
+   -0.06666666666666668,
+   -0.125,
+   -0.015873015873015872,
+   "excludes"
+  ]
+ },
+ "checks": {
+  "ANY CHECK": {
+   "err_fail": 192,
+   "err_n": 206,
+   "ok_fail": 29,
+   "ok_n": 623
+  },
+  "answerability": {
+   "err_fail": 154,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "required_keys": {
+   "err_fail": 0,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "cell_counts": {
+   "err_fail": 1,
+   "err_n": 206,
+   "ok_fail": 14,
+   "ok_n": 623
+  },
+  "result_alignment": {
+   "err_fail": 0,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "gene_symbols": {
+   "err_fail": 3,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "logfc_magnitude": {
+   "err_fail": 4,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "pvalue_range": {
+   "err_fail": 0,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "significant_fraction": {
+   "err_fail": 0,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "markers_present": {
+   "err_fail": 7,
+   "err_n": 206,
+   "ok_fail": 13,
+   "ok_n": 623
+  },
+  "use_raw_static": {
+   "err_fail": 6,
+   "err_n": 206,
+   "ok_fail": 2,
+   "ok_n": 623
+  },
+  "gene_lookup": {
+   "err_fail": 0,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "label_resolution": {
+   "err_fail": 13,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "replication_unit": {
+   "err_fail": 75,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "pvalue_floor": {
+   "err_fail": 41,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "confound_scan": {
+   "err_fail": 18,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "sorting_signature": {
+   "err_fail": 63,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  },
+  "composition_replication": {
+   "err_fail": 63,
+   "err_n": 206,
+   "ok_fail": 0,
+   "ok_n": 623
+  }
+ }
+}
