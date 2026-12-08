@@ -61,6 +61,20 @@ def replicates_for(task, args) -> int:
     return min(args.replicates, REPLICATE_CAP.get(task.family, args.replicates))
 
 
+def frozen_matches() -> bool:
+    """Whether checks.py and oracle.py are byte-identical to the frozen ones."""
+    import hashlib
+
+    frozen = json.loads(SPLIT.read_text()).get("thresholds_frozen")
+    if not frozen:
+        return False
+    here = datasets.ROOT / "scagent"
+    return (hashlib.sha256((here / "checks.py").read_bytes()).hexdigest()
+            == frozen["checks_sha256"]
+            and hashlib.sha256((here / "oracle.py").read_bytes()).hexdigest()
+            == frozen["oracle_sha256"])
+
+
 def select_tasks(args) -> list:
     chosen = tasks.TASKS if args.controls else tasks.CORE
     if args.split != "all":
@@ -102,6 +116,10 @@ def main() -> int:
                     help="print the maximum number of model calls and exit")
     args = ap.parse_args()
 
+    if args.split in ("heldout", "all") and not frozen_matches():
+        print("held-out tasks run only with the frozen checks.py and oracle.py: "
+              "reports/split.json has no freeze, or the files changed since it")
+        return 1
     chosen = select_tasks(args)
     arm = arm_name(args)
     out = RUNS / f"{args.model}__{arm}.jsonl"
