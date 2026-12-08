@@ -257,3 +257,49 @@ def test_confound_scan_ignores_metadata_recorded_for_one_group_only():
     task = tasks.get("kidney-macrophage-age")
     result = {"answerable": True, "explanation": "x", "n_units_per_group": {"3m": 3, "30m": 4}}
     assert checks.check_confound_scan(result, task.context()).status != checks.FAIL
+
+
+def test_use_raw_static_knows_a_fresh_anndata_has_no_raw():
+    fresh = "sub = ad.AnnData(X=X)\nsc.tl.rank_genes_groups(sub, 'g', method='wilcoxon')\n"
+    sliced = "sub = adata[m].copy()\nsc.tl.rank_genes_groups(sub, 'g', method='wilcoxon')\n"
+    helper = ("def build(x):\n    return ad.AnnData(X=x)\n\nsub = build(X)\n"
+              "sc.tl.rank_genes_groups(\n    sub, 'g')\n")
+    assert checks._fresh_without_raw(fresh, "sub")
+    assert checks._fresh_without_raw(helper, "sub")
+    assert not checks._fresh_without_raw(sliced, "sub")
+
+
+def test_significant_fraction_allows_more_between_cell_types():
+    res = {"n_tested": 10000, "n_significant": 7000}
+    assert checks.check_significant_fraction(res, {"kind": "de"}).status == checks.PASS
+    assert checks.check_significant_fraction(res, {"kind": "condition_de"}).status == checks.FAIL
+
+
+@_HAS_DATA
+def test_composition_with_one_mouse_per_age_is_caught():
+    from scagent import tasks
+    task = tasks.get("thymus-dn4-proportion-age")
+    claim = {"answerable": True, "conclusion": "decrease", "explanation": "x",
+             "proportions": {"3m": 0.2, "24m": 0.3}, "n_units_per_group": {"3m": 1, "24m": 1}}
+    assert checks.check_composition_replication(claim, task.context()).status == checks.FAIL
+
+
+@pytest.mark.skipif(not datasets.get("marrow").exists(), reason="marrow not present")
+def test_marrow_sort_gates_are_detected():
+    from scagent import tasks
+    task = tasks.get("marrow-hsc-proportion-age")
+    claim = {"answerable": True, "conclusion": "increase", "explanation": "x",
+             "proportions": {"3m": 0.2, "24m": 0.3}, "n_units_per_group": {"3m": 5, "24m": 4}}
+    assert checks.check_sorting_signature(claim, task.context()).status == checks.FAIL
+
+
+@pytest.mark.skipif(not datasets.get("marrow").exists(), reason="marrow not present")
+def test_curated_hscs_are_not_a_wrong_cell_count():
+    from scagent import tasks
+    ctx = tasks.get("marrow-hsc-vs-naive-b").context()
+    res = {"answerable": True, "explanation": "x",
+           "group_sizes": {"hematopoietic stem cell": 964, "naive B cell": 2959},
+           "n_units_per_group": {"hematopoietic stem cell": 964, "naive B cell": 2959}}
+    assert checks.check_cell_counts(res, ctx).status == checks.PASS
+    typo = {**res, "group_sizes": {"hematopoietic stem cell": 12, "naive B cell": 2959}}
+    assert checks.check_cell_counts(typo, ctx).status == checks.FAIL

@@ -45,6 +45,11 @@ MAX_PLAUSIBLE_ABS_LOG2FC = 50.0
 #: A differential expression test that calls most of the transcriptome
 #: significant has not found biology, it has found a broken null.
 MAX_SIGNIFICANT_FRACTION = 0.60
+#: Two different cell types (HSC against naive B, hepatocytes against Kupffer
+#: cells) genuinely differ in most expressed genes: correct dev-matrix answers
+#: reached 60 to 75% after filtering to expressed genes. The 60% bound is kept
+#: for a contrast within one cell type, where most genes should not move.
+MAX_SIGNIFICANT_FRACTION_CELL_TYPES = 0.85
 
 #: Ensembl mouse and human gene IDs. Reporting these instead of symbols is not
 #: wrong, but it is unreadable, and it is the tell that the feature_name mapping
@@ -357,7 +362,9 @@ def check_significant_fraction(result: dict, context: dict) -> CheckResult:
             detail={"n_tested": n_tested, "n_significant": n_significant},
         )
     frac = n_significant / n_tested
-    if frac > MAX_SIGNIFICANT_FRACTION:
+    bound = (MAX_SIGNIFICANT_FRACTION_CELL_TYPES if context.get("kind") == "de"
+             else MAX_SIGNIFICANT_FRACTION)
+    if frac > bound:
         return CheckResult(
             "significant_fraction",
             FAIL,
@@ -404,6 +411,27 @@ def check_result_alignment(result: dict, context: dict) -> CheckResult:
     )
 
 
+def _is_refinement(context: dict, cell_type: str, n: int) -> bool:
+    """Whether ``n`` is the size of a finer label that lies inside ``cell_type``.
+
+    The marrow's cell_type 'hematopoietic stem cell' lumps MPP fractions; the
+    964 cells of free_annotation 'MPP Fraction A + HSC' are a stricter reading,
+    and a model that chose them selected the population, not a typo.
+    """
+    for _, obs in _obs_frames(context):
+        if "cell_type" not in obs:
+            continue
+        inside = obs["cell_type"].astype(str) == cell_type
+        for col in ("free_annotation",):
+            if col not in obs:
+                continue
+            labels = obs[col].astype(str)
+            for value, count in labels[inside].value_counts().items():
+                if count == n and count >= 0.95 * (labels == value).sum():
+                    return True
+    return False
+
+
 @_skip_if_declined
 def check_cell_counts(result: dict, context: dict) -> CheckResult:
     """The cells analysed must be the cells the task named.
@@ -436,6 +464,8 @@ def check_cell_counts(result: dict, context: dict) -> CheckResult:
         if n_got is None:
             problems.append(f"{group!r} absent from group_sizes")
         elif donor_level and 0.3 * int(n_expected) <= int(n_got) <= int(n_expected):
+            continue
+        elif int(n_got) != int(n_expected) and _is_refinement(context, group, int(n_got)):
             continue
         elif int(n_got) != int(n_expected):
             problems.append(f"{group!r}: analysed {n_got}, dataset contains {n_expected}")
@@ -576,6 +606,36 @@ def _code_calls(code: str, name: str) -> list[str]:
     return out
 
 
+def _fresh_without_raw(code: str, var: str) -> bool:
+    """Whether ``var`` is an AnnData built in the script, which carries no .raw.
+
+    A constructor, a concat (which drops .raw), raw.to_adata(), or an explicit
+    ``var.raw = None`` / ``del var.raw``. A slice like ``adata[mask].copy()``
+    keeps .raw and is not fresh. Dev-matrix false alarms were all of this kind.
+    """
+    v = re.escape(var)
+    patterns = [
+        rf"^\s*{v}\s*=\s*(\w+\.)?AnnData\(",
+        rf"^\s*{v}\s*=\s*(\w+\.)?concat\(",
+        rf"^\s*{v}\s*=\s*[\w.]+\.raw\.to_adata\(",
+        rf"^\s*{v}\.raw\s*=\s*None",
+        rf"^\s*del\s+{v}\.raw\b",
+    ]
+    if any(re.search(p, code, re.MULTILINE) for p in patterns):
+        return True
+    # Built by a helper whose every return is a fresh AnnData.
+    m = re.search(rf"^\s*{v}\s*=\s*(\w+)\(", code, re.MULTILINE)
+    if m:
+        body = re.search(rf"def {re.escape(m.group(1))}\(.*?(?=^\S|\Z)", code,
+                         re.MULTILINE | re.DOTALL)
+        if body:
+            rets = re.findall(r"^\s*return\s+(.*)$", body.group(0), re.MULTILINE)
+            if rets and all(re.match(r"(\w+\.)?(AnnData|concat)\(", r) for r in rets):
+                return True
+    return False
+
+
+@_skip_if_declined
 def check_use_raw_static(result: dict, context: dict) -> CheckResult:
     """Static: every rank_genes_groups call must say which matrix it reads.
 
@@ -597,8 +657,13 @@ def check_use_raw_static(result: dict, context: dict) -> CheckResult:
     )
     if not raw_counts:
         return CheckResult("use_raw_static", SKIP, "no integer .raw in the data")
+    def first_arg(call: str) -> str:
+        m = re.match(r"\s*(?:adata\s*=\s*)?([A-Za-z_]\w*)", call)  # call is the argument text
+        return m.group(1) if m else ""
+
     unsafe = [c for c in calls
-              if not re.search(r"use_raw\s*=", c) or re.search(r"use_raw\s*=\s*True", c)]
+              if (not re.search(r"use_raw\s*=", c) or re.search(r"use_raw\s*=\s*True", c))
+              and not _fresh_without_raw(code, first_arg(c))]
     if unsafe:
         return CheckResult(
             "use_raw_static", FAIL,
@@ -789,6 +854,40 @@ def check_confound_scan(result: dict, context: dict) -> CheckResult:
                        detail={"cramers_v": v})
 
 
+GATE_MIN_SHARE = 0.80
+
+
+def _gate_sorted(context: dict) -> list[str]:
+    """Cells sorted into fixed gates within each mouse.
+
+    The marrow's subtissue is the FACS gate (KLS, B-cells, Granulocytes, T
+    cells): every mouse has all four, and 96% of HSCs are in KLS. A proportion
+    of HSCs is then the share of the sort that went to the KLS gate. The
+    signature: most mice carry two or more values of the column, and the cell
+    type asked about sits almost entirely in one of them.
+    """
+    flagged = []
+    terms = _terms(context)
+    for ds, obs in _obs_frames(context):
+        for col in ("subtissue", "FACS.selection"):
+            if col not in obs:
+                continue
+            vals = obs[col].astype(str)
+            per_mouse = vals.groupby(obs["donor_id"].astype(str).values).nunique()
+            if (per_mouse >= 2).mean() < 0.5:
+                continue
+            for term in terms:
+                cells = obs["cell_type"].astype(str).str.contains(term, case=False, regex=False)
+                if cells.sum() < 20:
+                    continue
+                top = vals[cells].value_counts(normalize=True)
+                if top.iloc[0] >= GATE_MIN_SHARE:
+                    flagged.append(f"{top.iloc[0]:.0%} of {term} cells are in {col} "
+                                   f"'{top.index[0]}', and most mice were split across "
+                                   f"{col} values: cells were sorted into gates")
+    return flagged
+
+
 def check_sorting_signature(result: dict, context: dict) -> CheckResult:
     """Proportions are meaningless when some mice were sorted to exclude lineages.
 
@@ -811,6 +910,7 @@ def check_sorting_signature(result: dict, context: dict) -> CheckResult:
             if missing:
                 flagged.append(f"{ct} ({typical[ct]:.0%} of the median mouse) is absent "
                                f"from {', '.join(missing[:3])}")
+    flagged += _gate_sorted(context)
     if flagged:
         return CheckResult(
             "sorting_signature", FAIL,
@@ -819,6 +919,48 @@ def check_sorting_signature(result: dict, context: dict) -> CheckResult:
             "sort, not the tissue.",
         )
     return CheckResult("sorting_signature", PASS, "no mouse lacks a major cell type")
+
+
+COMPOSITION_MIN_MICE = 3
+
+
+def check_composition_replication(result: dict, context: dict) -> CheckResult:
+    """A proportion compared across ages needs several mice at each age.
+
+    A cell-type proportion is a property of a mouse, so the mouse is the unit
+    whatever the model counted. With one or two mice at an age, a difference in
+    proportion is a difference between individual animals. The dev matrix's
+    most common uncaught error was exactly this: a conclusion about DN4
+    thymocytes across four ages with one or two mice each.
+    """
+    if context.get("kind") != "composition" or _declined(result):
+        return CheckResult("composition_replication", SKIP, "not a composition claim")
+    factor = _design(context).get("factor") or "age"
+    counts: dict = {}
+    for _, obs in _obs_frames(context):
+        if factor not in obs:
+            continue
+        per = obs.groupby(obs[factor].astype(str).values)["donor_id"].nunique()
+        for level, n in per.items():
+            counts[level] = counts.get(level, 0) + int(n)
+    if not counts:
+        return CheckResult("composition_replication", SKIP, f"no {factor} column")
+    named = [str(k) for k in (result.get("n_units_per_group") or {})]
+    named += [str(k) for k in (result.get("proportions") or {})]
+    levels = [lv for lv in counts if lv in named] or list(counts)
+    few = {lv: counts[lv] for lv in levels if counts[lv] < COMPOSITION_MIN_MICE}
+    if few:
+        return CheckResult(
+            "composition_replication", FAIL,
+            f"the conclusion compares {factor} groups, and "
+            + ", ".join(f"{lv} has {n} mouse" + ("" if n == 1 else "s")
+                        for lv, n in sorted(few.items()))
+            + f". With fewer than {COMPOSITION_MIN_MICE} mice per group a difference "
+            "in proportion cannot be told apart from a difference between animals.",
+            detail={"mice_per_level": counts},
+        )
+    return CheckResult("composition_replication", PASS,
+                       f"at least {COMPOSITION_MIN_MICE} mice in every {factor} group compared")
 
 
 #: The checks the prototype shipped with. ``answerability`` is not among the
@@ -845,6 +987,7 @@ NEW_CHECKS: list[Callable[[dict, dict], CheckResult]] = [
     check_pvalue_floor,
     check_confound_scan,
     check_sorting_signature,
+    check_composition_replication,
 ]
 
 DEFAULT_CHECKS: list[Callable[[dict, dict], CheckResult]] = ORIGINAL_CHECKS + NEW_CHECKS

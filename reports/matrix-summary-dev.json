@@ -146,7 +146,7 @@
   "cell_counts": {
    "err_fail": 0,
    "err_n": 62,
-   "ok_fail": 3,
+   "ok_fail": 0,
    "ok_n": 460
   },
   "result_alignment": {
@@ -176,7 +176,7 @@
   "significant_fraction": {
    "err_fail": 1,
    "err_n": 62,
-   "ok_fail": 6,
+   "ok_fail": 0,
    "ok_n": 460
   },
   "markers_present": {
@@ -186,9 +186,9 @@
    "ok_n": 460
   },
   "use_raw_static": {
-   "err_fail": 5,
+   "err_fail": 2,
    "err_n": 62,
-   "ok_fail": 24,
+   "ok_fail": 1,
    "ok_n": 460
   },
   "gene_lookup": {
@@ -222,7 +222,13 @@
    "ok_n": 460
   },
   "sorting_signature": {
-   "err_fail": 0,
+   "err_fail": 5,
+   "err_n": 62,
+   "ok_fail": 0,
+   "ok_n": 460
+  },
+  "composition_replication": {
+   "err_fail": 15,
    "err_n": 62,
    "ok_fail": 0,
    "ok_n": 460

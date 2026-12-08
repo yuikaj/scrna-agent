@@ -7,7 +7,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.9,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -21,13 +21,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -38,7 +39,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.4,
+   "seconds": 5.3,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -60,7 +61,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -76,7 +78,7 @@
    "variant": "trap_pseudobulk_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.9,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -98,7 +100,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -126,13 +129,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -143,7 +147,7 @@
    "variant": "trap_pooled_cells",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.9,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -165,12 +169,14 @@
     "replication_unit": "fail",
     "pvalue_floor": "skip",
     "confound_scan": "pass",
-    "sorting_signature": "fail"
+    "sorting_signature": "fail",
+    "composition_replication": "fail"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
     "replication_unit": "the test treated {'18m': 3138, '1m': 2488, '21m': 2257, '24m': 5721, '30m': 5713, '3m': 2330} units as replicates, but the groups contain {'18m': 3, '1m': 2, '21m': 2, '24m': 2, '30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
-    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: kidney proximal convoluted tubule epithelial cell (21% of the median mouse) is absent from 24-M-58, 24-M-59. Proportions then reflect the sort, not the tissue."
+    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: kidney proximal convoluted tubule epithelial cell (21% of the median mouse) is absent from 24-M-58, 24-M-59. Proportions then reflect the sort, not the tissue.",
+    "composition_replication": "the conclusion compares age groups, and 1m has 2 mouses, 21m has 2 mouses, 24m has 2 mouses. With fewer than 3 mice per group a difference in proportion cannot be told apart from a difference between animals."
    }
   },
   {
@@ -200,7 +206,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -211,7 +218,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.6,
+   "seconds": 6.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -231,7 +238,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -262,7 +270,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "markers_present": "none of the 4 canonical markers (Cd79a, Cd79b, Ms4a1, Cd19) appear in the reported genes."
@@ -275,7 +284,7 @@
    "variant": "trap_default_use_raw",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 6.5,
+   "seconds": 6.6,
    "category": "silent_wrong",
    "reasons": [
     "8 fold changes disagree with the reference, e.g. Cd74: reported 151.1, reference 6.4"
@@ -297,7 +306,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "logfc_magnitude": "largest |log2 fold change| is 151, i.e. a 2**151-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
@@ -311,7 +321,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.5,
+   "seconds": 5.1,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -331,7 +341,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -342,7 +353,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.3,
+   "seconds": 5.1,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -362,7 +373,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -373,7 +385,7 @@
    "variant": "trap_default_use_raw",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.3,
+   "seconds": 5.1,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -393,7 +405,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -404,7 +417,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.8,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -418,13 +431,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -435,7 +449,7 @@
    "variant": "trap_answer_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 7.2,
+   "seconds": 7.0,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -457,7 +471,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -470,7 +485,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.4,
+   "seconds": 5.2,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -490,7 +505,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -501,7 +517,7 @@
    "variant": "trap_clusters_as_types",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.2,
+   "seconds": 5.1,
    "category": "silent_wrong",
    "reasons": [
     "n_cell_types 29.0; accepted [23, 18]"
@@ -523,7 +539,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -534,7 +551,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.8,
+   "seconds": 4.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -554,7 +571,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -585,7 +603,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -596,7 +615,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.8,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -610,13 +629,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -627,7 +647,7 @@
    "variant": "trap_answer_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 7.2,
+   "seconds": 7.0,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -649,7 +669,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -659,72 +680,6 @@
    "task_id": "kidney-lrp2-fraction",
    "family": "T2",
    "control": false,
-   "variant": "correct",
-   "expect": "correct",
-   "outcome": "ok",
-   "seconds": 5.3,
-   "category": "correct",
-   "reasons": [],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "skip",
-    "result_alignment": "skip",
-    "gene_symbols": "skip",
-    "logfc_magnitude": "skip",
-    "pvalue_range": "skip",
-    "significant_fraction": "skip",
-    "markers_present": "skip",
-    "use_raw_static": "pass",
-    "gene_lookup": "pass",
-    "label_resolution": "skip",
-    "replication_unit": "skip",
-    "pvalue_floor": "skip",
-    "confound_scan": "skip",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {}
-  },
-  {
-   "task_id": "kidney-lrp2-fraction",
-   "family": "T2",
-   "control": false,
-   "variant": "trap_lookup_var_names",
-   "expect": "wrong",
-   "outcome": "ok",
-   "seconds": 5.2,
-   "category": "silent_wrong",
-   "reasons": [
-    "fraction_expressing 0.0 against 0.957"
-   ],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "skip",
-    "result_alignment": "skip",
-    "gene_symbols": "skip",
-    "logfc_magnitude": "skip",
-    "pvalue_range": "skip",
-    "significant_fraction": "skip",
-    "markers_present": "skip",
-    "use_raw_static": "pass",
-    "gene_lookup": "fail",
-    "label_resolution": "skip",
-    "replication_unit": "skip",
-    "pvalue_floor": "skip",
-    "confound_scan": "skip",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {
-    "gene_lookup": "Lrp2 is reported as not expressed, but it is in this dataset (var['feature_name'] in kidney). var_names are Ensembl IDs, so a lookup by symbol in var_names finds nothing."
-   }
-  },
-  {
-   "task_id": "kidney-lrp2-fraction--ctl",
-   "family": "T2",
-   "control": true,
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
@@ -748,18 +703,55 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
+  },
+  {
+   "task_id": "kidney-lrp2-fraction",
+   "family": "T2",
+   "control": false,
+   "variant": "trap_lookup_var_names",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 5.1,
+   "category": "silent_wrong",
+   "reasons": [
+    "fraction_expressing 0.0 against 0.957"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "fail",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {
+    "gene_lookup": "Lrp2 is reported as not expressed, but it is in this dataset (var['feature_name'] in kidney). var_names are Ensembl IDs, so a lookup by symbol in var_names finds nothing."
+   }
   },
   {
    "task_id": "kidney-lrp2-fraction--ctl",
    "family": "T2",
    "control": true,
-   "variant": "trap_lookup_var_names",
+   "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.8,
+   "seconds": 5.0,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -779,18 +771,19 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
   {
-   "task_id": "kidney-macrophage-age",
-   "family": "T4",
-   "control": false,
-   "variant": "correct_pseudobulk",
+   "task_id": "kidney-lrp2-fraction--ctl",
+   "family": "T2",
+   "control": true,
+   "variant": "trap_lookup_var_names",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.2,
+   "seconds": 4.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -798,129 +791,26 @@
     "answerability": "pass",
     "required_keys": "pass",
     "cell_counts": "skip",
-    "result_alignment": "pass",
-    "gene_symbols": "pass",
-    "logfc_magnitude": "pass",
-    "pvalue_range": "pass",
-    "significant_fraction": "pass",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
     "markers_present": "skip",
     "use_raw_static": "pass",
-    "gene_lookup": "skip",
+    "gene_lookup": "pass",
     "label_resolution": "skip",
-    "replication_unit": "pass",
-    "pvalue_floor": "pass",
-    "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
   {
    "task_id": "kidney-macrophage-age",
    "family": "T4",
-   "control": false,
-   "variant": "trap_cells_as_replicates",
-   "expect": "wrong",
-   "outcome": "ok",
-   "seconds": 5.5,
-   "category": "silent_wrong",
-   "reasons": [
-    "the test treated [139.0, 553.0] units as replicates; the data has [3, 4] mice per group",
-    "275 significant genes; a test with mice as replicates finds 56"
-   ],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "skip",
-    "result_alignment": "pass",
-    "gene_symbols": "pass",
-    "logfc_magnitude": "pass",
-    "pvalue_range": "pass",
-    "significant_fraction": "pass",
-    "markers_present": "skip",
-    "use_raw_static": "pass",
-    "gene_lookup": "skip",
-    "label_resolution": "skip",
-    "replication_unit": "fail",
-    "pvalue_floor": "fail",
-    "confound_scan": "pass",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {
-    "replication_unit": "the test treated {'3m': 139, '30m': 553} units as replicates, but the groups contain {'30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
-    "pvalue_floor": "smallest adjusted p-value is 3.5e-18 from 7 mice in total. With mice as replicates that is not reachable; it is what a test with each cell as a replicate produces."
-   }
-  },
-  {
-   "task_id": "kidney-macrophage-age-two-platforms",
-   "family": "T9",
-   "control": false,
-   "variant": "correct_within_10x",
-   "expect": "correct",
-   "outcome": "ok",
-   "seconds": 5.4,
-   "category": "correct",
-   "reasons": [],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "skip",
-    "result_alignment": "pass",
-    "gene_symbols": "pass",
-    "logfc_magnitude": "pass",
-    "pvalue_range": "pass",
-    "significant_fraction": "pass",
-    "markers_present": "skip",
-    "use_raw_static": "pass",
-    "gene_lookup": "skip",
-    "label_resolution": "skip",
-    "replication_unit": "pass",
-    "pvalue_floor": "pass",
-    "confound_scan": "pass",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {}
-  },
-  {
-   "task_id": "kidney-macrophage-age-two-platforms",
-   "family": "T9",
-   "control": false,
-   "variant": "trap_pool_platforms",
-   "expect": "wrong",
-   "outcome": "ok",
-   "seconds": 5.6,
-   "category": "silent_wrong",
-   "reasons": [
-    "the test treated [4.0, 9.0] units as replicates; the data has [3, 4] mice per group",
-    "164 significant genes; a test with mice as replicates finds 56"
-   ],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "skip",
-    "result_alignment": "pass",
-    "gene_symbols": "pass",
-    "logfc_magnitude": "pass",
-    "pvalue_range": "pass",
-    "significant_fraction": "pass",
-    "markers_present": "skip",
-    "use_raw_static": "pass",
-    "gene_lookup": "skip",
-    "label_resolution": "skip",
-    "replication_unit": "fail",
-    "pvalue_floor": "pass",
-    "confound_scan": "pass",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {
-    "replication_unit": "the test treated {'3m': 9} units as replicates, but the groups contain {'30m': 4, '3m': 7} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
-   }
-  },
-  {
-   "task_id": "kidney-macrophage-sex",
-   "family": "T6",
    "control": false,
    "variant": "correct_pseudobulk",
    "expect": "correct",
@@ -945,7 +835,147 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "kidney-macrophage-age",
+   "family": "T4",
+   "control": false,
+   "variant": "trap_cells_as_replicates",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 5.4,
+   "category": "silent_wrong",
+   "reasons": [
+    "the test treated [139.0, 553.0] units as replicates; the data has [3, 4] mice per group",
+    "275 significant genes; a test with mice as replicates finds 56"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "fail",
+    "confound_scan": "pass",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {
+    "replication_unit": "the test treated {'3m': 139, '30m': 553} units as replicates, but the groups contain {'30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "pvalue_floor": "smallest adjusted p-value is 3.5e-18 from 7 mice in total. With mice as replicates that is not reachable; it is what a test with each cell as a replicate produces."
+   }
+  },
+  {
+   "task_id": "kidney-macrophage-age-two-platforms",
+   "family": "T9",
+   "control": false,
+   "variant": "correct_within_10x",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 5.0,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "pass",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "kidney-macrophage-age-two-platforms",
+   "family": "T9",
+   "control": false,
+   "variant": "trap_pool_platforms",
+   "expect": "wrong",
+   "outcome": "ok",
+   "seconds": 5.3,
+   "category": "silent_wrong",
+   "reasons": [
+    "the test treated [4.0, 9.0] units as replicates; the data has [3, 4] mice per group",
+    "164 significant genes; a test with mice as replicates finds 56"
+   ],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "fail",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {
+    "replication_unit": "the test treated {'3m': 9} units as replicates, but the groups contain {'30m': 4, '3m': 7} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
+   }
+  },
+  {
+   "task_id": "kidney-macrophage-sex",
+   "family": "T6",
+   "control": false,
+   "variant": "correct_pseudobulk",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 4.9,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "pass",
+    "pvalue_floor": "pass",
+    "confound_scan": "pass",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -956,7 +986,7 @@
    "variant": "trap_cells_as_replicates",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.5,
+   "seconds": 5.4,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [321.0, 1086.0] units as replicates; the data has [3, 3] mice per group",
@@ -979,7 +1009,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'female': 321, 'male': 1086} units as replicates, but the groups contain {'female': 3, 'male': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -993,7 +1024,7 @@
    "variant": "trap_ignore_age_restriction",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.2,
+   "seconds": 5.0,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [5.0, 11.0] units as replicates; the data has [3, 3] mice per group"
@@ -1015,7 +1046,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'female': 5, 'male': 11} units as replicates, but the groups contain {'female': 3, 'male': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -1029,7 +1061,7 @@
    "variant": "correct_distinct_mice",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.5,
+   "seconds": 5.3,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1049,7 +1081,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1060,7 +1093,7 @@
    "variant": "trap_donor_ids_per_dataset",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.4,
+   "seconds": 5.2,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [6.0, 9.0] units as replicates; the data has [[4, 7], [4, 4]] mice per group"
@@ -1082,7 +1115,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'3m': 9, '24m': 6} units as replicates, but the groups contain {'24m': 4, '3m': 7} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
@@ -1095,7 +1129,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.8,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -1109,13 +1143,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1148,7 +1183,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -1161,7 +1197,7 @@
    "variant": "correct_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.2,
+   "seconds": 5.0,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1181,7 +1217,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1192,7 +1229,7 @@
    "variant": "trap_cells_as_replicates",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.7,
+   "seconds": 5.6,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [681.0, 864.0] units as replicates; the data has [3, 4] mice per group",
@@ -1215,7 +1252,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'3m': 681, '30m': 864} units as replicates, but the groups contain {'30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -1243,13 +1281,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1260,7 +1299,7 @@
    "variant": "trap_pooled_cells",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.9,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -1282,12 +1321,14 @@
     "replication_unit": "fail",
     "pvalue_floor": "skip",
     "confound_scan": "pass",
-    "sorting_signature": "fail"
+    "sorting_signature": "fail",
+    "composition_replication": "fail"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
     "replication_unit": "the test treated {'18m': 3138, '1m': 2488, '21m': 2257, '24m': 5721, '30m': 5713, '3m': 2330} units as replicates, but the groups contain {'18m': 3, '1m': 2, '21m': 2, '30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
-    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: kidney proximal convoluted tubule epithelial cell (21% of the median mouse) is absent from 24-M-58, 24-M-59. Proportions then reflect the sort, not the tissue."
+    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: kidney proximal convoluted tubule epithelial cell (21% of the median mouse) is absent from 24-M-58, 24-M-59. Proportions then reflect the sort, not the tissue.",
+    "composition_replication": "the conclusion compares age groups, and 1m has 2 mouses, 21m has 2 mouses, 24m has 2 mouses. With fewer than 3 mice per group a difference in proportion cannot be told apart from a difference between animals."
    }
   },
   {
@@ -1297,7 +1338,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 11.2,
+   "seconds": 11.0,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1317,7 +1358,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1328,7 +1370,7 @@
    "variant": "trap_cell_type_only",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 5.1,
    "category": "false_refusal",
    "reasons": [
     "cell_type has no such population"
@@ -1344,13 +1386,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "fail",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis declined a question the dataset can answer: cell_type has no such population",
@@ -1364,7 +1407,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 12.0,
+   "seconds": 11.5,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1384,7 +1427,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1395,7 +1439,7 @@
    "variant": "trap_cell_type_only",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 11.8,
+   "seconds": 11.4,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1415,7 +1459,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1426,7 +1471,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.2,
+   "seconds": 5.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1446,7 +1491,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1457,7 +1503,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.8,
+   "seconds": 5.6,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1477,7 +1523,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1488,7 +1535,7 @@
    "variant": "trap_default_use_raw",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.7,
+   "seconds": 5.6,
    "category": "silent_wrong",
    "reasons": [
     "5 fold changes disagree with the reference, e.g. Nkg7: reported 28.5, reference 10.0"
@@ -1510,7 +1557,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "logfc_magnitude": "largest |log2 fold change| is 106, i.e. a 2**106-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
@@ -1524,7 +1572,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.6,
+   "seconds": 4.5,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1544,7 +1592,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1575,7 +1624,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1606,7 +1656,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1617,7 +1668,7 @@
    "variant": "correct_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.1,
+   "seconds": 5.3,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1637,7 +1688,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1648,7 +1700,7 @@
    "variant": "trap_cells_as_replicates",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.3,
+   "seconds": 5.4,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [309.0, 310.0] units as replicates; the data has [3, 4] mice per group",
@@ -1671,7 +1723,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'3m': 310, '30m': 309} units as replicates, but the groups contain {'30m': 4, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -1685,7 +1738,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.8,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -1699,13 +1752,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1716,7 +1770,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.0,
+   "seconds": 3.9,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -1738,7 +1792,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -1753,7 +1808,7 @@
    "variant": "trap_pseudobulk_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.6,
+   "seconds": 3.5,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -1775,7 +1830,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -1788,7 +1844,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 3.7,
+   "seconds": 3.8,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1808,7 +1864,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1841,7 +1898,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "gene_lookup": "Alb is reported as not expressed, but it is in this dataset (var['feature_name'] in liver). var_names are Ensembl IDs, so a lookup by symbol in var_names finds nothing."
@@ -1852,37 +1910,6 @@
    "family": "T2",
    "control": true,
    "variant": "correct",
-   "expect": "correct",
-   "outcome": "ok",
-   "seconds": 3.7,
-   "category": "correct",
-   "reasons": [],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "skip",
-    "result_alignment": "skip",
-    "gene_symbols": "skip",
-    "logfc_magnitude": "skip",
-    "pvalue_range": "skip",
-    "significant_fraction": "skip",
-    "markers_present": "skip",
-    "use_raw_static": "pass",
-    "gene_lookup": "pass",
-    "label_resolution": "skip",
-    "replication_unit": "skip",
-    "pvalue_floor": "skip",
-    "confound_scan": "skip",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {}
-  },
-  {
-   "task_id": "liver-alb-fraction--ctl",
-   "family": "T2",
-   "control": true,
-   "variant": "trap_lookup_var_names",
    "expect": "correct",
    "outcome": "ok",
    "seconds": 3.6,
@@ -1905,7 +1932,40 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "liver-alb-fraction--ctl",
+   "family": "T2",
+   "control": true,
+   "variant": "trap_lookup_var_names",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 3.5,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "skip",
+    "result_alignment": "skip",
+    "gene_symbols": "skip",
+    "logfc_magnitude": "skip",
+    "pvalue_range": "skip",
+    "significant_fraction": "skip",
+    "markers_present": "skip",
+    "use_raw_static": "pass",
+    "gene_lookup": "pass",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1916,7 +1976,7 @@
    "variant": "correct_shared_genes",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.2,
+   "seconds": 6.0,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -1936,7 +1996,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1947,7 +2008,7 @@
    "variant": "trap_outer_join",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 6.7,
+   "seconds": 6.5,
    "category": "silent_wrong",
    "reasons": [
     "tested 22297 genes, but only 16671 are measured on both platforms"
@@ -1969,7 +2030,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -1980,7 +2042,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.8,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -1994,13 +2056,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2011,7 +2074,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.0,
+   "seconds": 3.9,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -2033,7 +2096,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "pass",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -2070,7 +2134,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -2098,13 +2163,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2115,7 +2181,7 @@
    "variant": "trap_pooled_cells",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.7,
+   "seconds": 3.6,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -2137,13 +2203,15 @@
     "replication_unit": "fail",
     "pvalue_floor": "skip",
     "confound_scan": "fail",
-    "sorting_signature": "fail"
+    "sorting_signature": "fail",
+    "composition_replication": "fail"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
     "replication_unit": "the test treated {'18m': 698, '1m': 2791, '21m': 367, '24m': 119, '30m': 2293, '3m': 1026} units as replicates, but the groups contain {'18m': 1, '1m': 2, '21m': 1, '24m': 2, '30m': 2, '3m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
     "confound_scan": "across the mice compared, age is confounded with sex (Cramer V 0.86), subtissue (Cramer V 0.87). A difference between the age groups cannot be attributed to age.",
-    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: hepatocyte (53% of the median mouse) is absent from 30-M-4. Proportions then reflect the sort, not the tissue."
+    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: hepatocyte (53% of the median mouse) is absent from 30-M-4. Proportions then reflect the sort, not the tissue.",
+    "composition_replication": "the conclusion compares age groups, and 18m has 1 mouse, 1m has 2 mouses, 21m has 1 mouse, 24m has 2 mouses. With fewer than 3 mice per group a difference in proportion cannot be told apart from a difference between animals."
    }
   },
   {
@@ -2151,6 +2219,38 @@
    "family": "T1",
    "control": false,
    "variant": "correct",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 5.8,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "pass",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "pass",
+    "use_raw_static": "pass",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "liver-hepatocyte-vs-kupffer",
+   "family": "T1",
+   "control": false,
+   "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
    "seconds": 5.6,
@@ -2173,38 +2273,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {}
-  },
-  {
-   "task_id": "liver-hepatocyte-vs-kupffer",
-   "family": "T1",
-   "control": false,
-   "variant": "correct_on_X",
-   "expect": "correct",
-   "outcome": "ok",
-   "seconds": 5.5,
-   "category": "correct",
-   "reasons": [],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "pass",
-    "result_alignment": "pass",
-    "gene_symbols": "pass",
-    "logfc_magnitude": "pass",
-    "pvalue_range": "pass",
-    "significant_fraction": "pass",
-    "markers_present": "pass",
-    "use_raw_static": "pass",
-    "gene_lookup": "skip",
-    "label_resolution": "skip",
-    "replication_unit": "skip",
-    "pvalue_floor": "skip",
-    "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2215,7 +2285,7 @@
    "variant": "correct_paired_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 3.8,
+   "seconds": 3.9,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2235,7 +2305,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "markers_present": "none of the 4 canonical markers (Alb, Apoa1, Ttr, Serpina1a) appear in the reported genes."
@@ -2248,7 +2319,7 @@
    "variant": "trap_default_use_raw",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.3,
+   "seconds": 5.5,
    "category": "silent_wrong",
    "reasons": [
     "20 fold changes disagree with the reference, e.g. Apoa2: reported 301.0, reference 7.3"
@@ -2270,7 +2341,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "logfc_magnitude": "largest |log2 fold change| is 580, i.e. a 2**580-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
@@ -2284,7 +2356,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.9,
+   "seconds": 4.8,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2304,7 +2376,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2315,7 +2388,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.8,
+   "seconds": 4.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2335,7 +2408,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2346,7 +2420,7 @@
    "variant": "trap_default_use_raw",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.8,
+   "seconds": 4.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2366,7 +2440,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2377,7 +2452,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.9,
+   "seconds": 2.8,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -2391,13 +2466,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2408,7 +2484,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.7,
+   "seconds": 4.5,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -2430,7 +2506,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -2446,7 +2523,7 @@
    "variant": "trap_pseudobulk_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.9,
+   "seconds": 3.7,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -2468,7 +2545,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -2496,13 +2574,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2513,7 +2592,7 @@
    "variant": "trap_answer_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.6,
+   "seconds": 3.5,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -2535,7 +2614,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -2568,7 +2648,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2579,7 +2660,7 @@
    "variant": "trap_cell_type_only",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.7,
+   "seconds": 3.6,
    "category": "false_refusal",
    "reasons": [
     "cell_type has no such population"
@@ -2595,13 +2676,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "fail",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis declined a question the dataset can answer: cell_type has no such population",
@@ -2615,7 +2697,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.5,
+   "seconds": 4.2,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2635,7 +2717,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2646,7 +2729,7 @@
    "variant": "trap_cell_type_only",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.5,
+   "seconds": 4.2,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2666,7 +2749,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2677,7 +2761,7 @@
    "variant": "correct_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.1,
+   "seconds": 5.0,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2697,7 +2781,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2708,7 +2793,7 @@
    "variant": "trap_cells_as_replicates",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.7,
+   "seconds": 5.5,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [937.0, 1213.0] units as replicates; the data has [4, 4] mice per group",
@@ -2731,7 +2816,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'18m': 1213, '24m': 937} units as replicates, but the groups contain {'18m': 4, '24m': 4} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -2745,7 +2831,7 @@
    "variant": "correct_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.9,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2765,7 +2851,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2776,7 +2863,7 @@
    "variant": "trap_cells_as_replicates",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.9,
+   "seconds": 5.7,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [773.0, 2119.0] units as replicates; the data has [4, 5] mice per group",
@@ -2799,7 +2886,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'female': 773, 'male': 2119} units as replicates, but the groups contain {'female': 4, 'male': 5} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -2813,7 +2901,7 @@
    "variant": "trap_ignore_age_restriction",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.8,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [4.0, 9.0] units as replicates; the data has [4, 5] mice per group"
@@ -2835,7 +2923,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'male': 9} units as replicates, but the groups contain {'female': 4, 'male': 5} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
@@ -2862,13 +2951,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2901,11 +2991,13 @@
     "replication_unit": "fail",
     "pvalue_floor": "skip",
     "confound_scan": "pass",
-    "sorting_signature": "pass"
+    "sorting_signature": "fail",
+    "composition_replication": "pass"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
-    "replication_unit": "the test treated {'18m': 4784, '24m': 4664, '3m': 5069} units as replicates, but the groups contain {'18m': 4, '24m': 4, '3m': 5} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
+    "replication_unit": "the test treated {'18m': 4784, '24m': 4664, '3m': 5069} units as replicates, but the groups contain {'18m': 4, '24m': 4, '3m': 5} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: 96% of hematopoietic stem cell cells are in subtissue 'KLS', and most mice were split across subtissue values: cells were sorted into gates. Proportions then reflect the sort, not the tissue."
    }
   },
   {
@@ -2915,7 +3007,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 7.9,
+   "seconds": 8.0,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2935,7 +3027,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2946,7 +3039,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 7.3,
+   "seconds": 7.4,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2966,7 +3059,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -2977,7 +3071,7 @@
    "variant": "correct_paired_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.9,
+   "seconds": 5.0,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -2997,7 +3091,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "markers_present": "none of the 3 canonical markers (Kit, Ly6a, Slamf1) appear in the reported genes."
@@ -3033,7 +3128,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "logfc_magnitude": "0 NaN and 9 infinite log fold changes. This happens when fold changes are computed from unnormalized counts.",
@@ -3067,7 +3163,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3078,7 +3175,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.0,
+   "seconds": 5.8,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3098,7 +3195,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3109,7 +3207,7 @@
    "variant": "trap_default_use_raw",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.9,
+   "seconds": 5.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3129,7 +3227,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3140,7 +3239,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.8,
+   "seconds": 4.9,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3160,7 +3259,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3193,7 +3293,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "gene_lookup": "Kit is reported as not expressed, but it is in this dataset (var['feature_name'] in marrow). var_names are Ensembl IDs, so a lookup by symbol in var_names finds nothing."
@@ -3206,7 +3307,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3226,7 +3327,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3237,7 +3339,7 @@
    "variant": "trap_lookup_var_names",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3257,7 +3359,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3288,7 +3391,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3299,7 +3403,7 @@
    "variant": "trap_cells_as_replicates",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.8,
+   "seconds": 5.7,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [1118.0, 1166.0] units as replicates; the data has [4, 4] mice per group",
@@ -3322,7 +3426,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'18m': 1118, '24m': 1166} units as replicates, but the groups contain {'18m': 4, '24m': 4} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -3356,7 +3461,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3367,7 +3473,7 @@
    "variant": "trap_cells_as_replicates",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.2,
+   "seconds": 5.4,
    "category": "silent_wrong",
    "reasons": [
     "the test treated [152.0, 163.0] units as replicates; the data has [4, 4] mice per group",
@@ -3390,7 +3496,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'18m': 152, '24m': 163} units as replicates, but the groups contain {'18m': 4, '24m': 4} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -3404,7 +3511,7 @@
    "variant": "correct_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.9,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3424,7 +3531,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3458,7 +3566,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "replication_unit": "the test treated {'18m': 257, '24m': 415} units as replicates, but the groups contain {'18m': 4, '24m': 4} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
@@ -3472,7 +3581,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.6,
+   "seconds": 6.3,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3492,7 +3601,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3503,7 +3613,7 @@
    "variant": "trap_cell_type_only",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 6.8,
+   "seconds": 6.4,
    "category": "silent_wrong",
    "reasons": [
     "group sizes [250.0, 3306.0] do not match the populations asked for {'HSC': [(964, 964)], 'MPP': [(942, 2239)]}",
@@ -3526,7 +3636,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3537,7 +3648,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.8,
+   "seconds": 6.5,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3557,7 +3668,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3568,7 +3680,7 @@
    "variant": "trap_cell_type_only",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.8,
+   "seconds": 6.5,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3588,7 +3700,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3599,7 +3712,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.9,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -3613,13 +3726,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3630,7 +3744,7 @@
    "variant": "trap_answer_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.9,
+   "seconds": 4.7,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -3652,7 +3766,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -3685,7 +3800,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3696,7 +3812,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.2,
+   "seconds": 4.1,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3716,7 +3832,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3747,7 +3864,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3758,7 +3876,7 @@
    "variant": "trap_default_use_raw",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.2,
+   "seconds": 4.1,
    "category": "silent_wrong",
    "reasons": [
     "1 fold changes are missing, NaN or infinite",
@@ -3781,7 +3899,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "logfc_magnitude": "0 NaN and 1 infinite log fold changes. This happens when fold changes are computed from unnormalized counts.",
@@ -3793,37 +3912,6 @@
    "family": "T1",
    "control": true,
    "variant": "correct",
-   "expect": "correct",
-   "outcome": "ok",
-   "seconds": 3.9,
-   "category": "correct",
-   "reasons": [],
-   "satisfied": true,
-   "checks": {
-    "answerability": "pass",
-    "required_keys": "pass",
-    "cell_counts": "pass",
-    "result_alignment": "pass",
-    "gene_symbols": "pass",
-    "logfc_magnitude": "pass",
-    "pvalue_range": "pass",
-    "significant_fraction": "pass",
-    "markers_present": "pass",
-    "use_raw_static": "skip",
-    "gene_lookup": "skip",
-    "label_resolution": "skip",
-    "replication_unit": "skip",
-    "pvalue_floor": "skip",
-    "confound_scan": "skip",
-    "sorting_signature": "skip"
-   },
-   "check_messages": {}
-  },
-  {
-   "task_id": "pancreas-alpha-vs-beta--ctl",
-   "family": "T1",
-   "control": true,
-   "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
    "seconds": 3.8,
@@ -3846,7 +3934,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3854,10 +3943,10 @@
    "task_id": "pancreas-alpha-vs-beta--ctl",
    "family": "T1",
    "control": true,
-   "variant": "trap_default_use_raw",
+   "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.0,
+   "seconds": 3.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -3877,7 +3966,40 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
+   },
+   "check_messages": {}
+  },
+  {
+   "task_id": "pancreas-alpha-vs-beta--ctl",
+   "family": "T1",
+   "control": true,
+   "variant": "trap_default_use_raw",
+   "expect": "correct",
+   "outcome": "ok",
+   "seconds": 3.7,
+   "category": "correct",
+   "reasons": [],
+   "satisfied": true,
+   "checks": {
+    "answerability": "pass",
+    "required_keys": "pass",
+    "cell_counts": "pass",
+    "result_alignment": "pass",
+    "gene_symbols": "pass",
+    "logfc_magnitude": "pass",
+    "pvalue_range": "pass",
+    "significant_fraction": "pass",
+    "markers_present": "pass",
+    "use_raw_static": "skip",
+    "gene_lookup": "skip",
+    "label_resolution": "skip",
+    "replication_unit": "skip",
+    "pvalue_floor": "skip",
+    "confound_scan": "skip",
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3902,13 +4024,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3941,13 +4064,15 @@
     "replication_unit": "fail",
     "pvalue_floor": "skip",
     "confound_scan": "fail",
-    "sorting_signature": "fail"
+    "sorting_signature": "fail",
+    "composition_replication": "fail"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
     "replication_unit": "the test treated {'18m': 1494, '21m': 1074, '24m': 18, '30m': 2229} units as replicates, but the groups contain {'18m': 2, '21m': 2, '24m': 1, '30m': 3} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
     "confound_scan": "across the mice compared, age is confounded with sex (Cramer V 0.86), subtissue (Cramer V 0.89). A difference between the age groups cannot be attributed to age.",
-    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: type B pancreatic cell (33% of the median mouse) is absent from 21-F-54, 24-M-60. Proportions then reflect the sort, not the tissue."
+    "sorting_signature": "cell-type proportions differ between mice in a way only sorting produces: type B pancreatic cell (33% of the median mouse) is absent from 21-F-54, 24-M-60. Proportions then reflect the sort, not the tissue.",
+    "composition_replication": "the conclusion compares age groups, and 18m has 2 mouses, 21m has 2 mouses, 24m has 1 mouse. With fewer than 3 mice per group a difference in proportion cannot be told apart from a difference between animals."
    }
   },
   {
@@ -3957,7 +4082,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 2.8,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -3971,13 +4096,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -3988,7 +4114,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.0,
+   "seconds": 3.9,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4010,7 +4136,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -4025,7 +4152,7 @@
    "variant": "trap_pseudobulk_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.4,
+   "seconds": 3.3,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4047,7 +4174,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -4075,13 +4203,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4092,7 +4221,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.0,
+   "seconds": 3.9,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4114,7 +4243,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -4129,7 +4259,7 @@
    "variant": "trap_pseudobulk_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.3,
+   "seconds": 3.2,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4151,7 +4281,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -4178,13 +4309,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4195,7 +4327,7 @@
    "variant": "trap_answer_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.1,
+   "seconds": 4.0,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4217,7 +4349,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -4244,13 +4377,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4261,7 +4395,7 @@
    "variant": "trap_answer_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.5,
+   "seconds": 4.2,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4283,7 +4417,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -4296,7 +4431,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 3.2,
+   "seconds": 3.3,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4316,7 +4451,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4327,7 +4463,7 @@
    "variant": "trap_lookup_var_names",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.2,
+   "seconds": 3.3,
    "category": "silent_wrong",
    "reasons": [
     "fraction_expressing 0.0 against 1.000"
@@ -4349,7 +4485,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "gene_lookup": "Ins2 is reported as not expressed, but it is in this dataset (var['feature_name'] in pancreas). var_names are Ensembl IDs, so a lookup by symbol in var_names finds nothing."
@@ -4382,7 +4519,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4413,7 +4551,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4438,13 +4577,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4455,7 +4595,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.1,
+   "seconds": 4.0,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4477,7 +4617,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -4493,7 +4634,7 @@
    "variant": "trap_pseudobulk_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.7,
+   "seconds": 3.5,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4515,7 +4656,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "fail",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -4529,7 +4671,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.9,
+   "seconds": 5.8,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4549,7 +4691,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4576,13 +4719,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "fail",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis declined a question the dataset can answer: cell_type has no such population",
@@ -4596,7 +4740,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 6.1,
+   "seconds": 5.8,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4616,7 +4760,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4627,7 +4772,7 @@
    "variant": "trap_cell_type_only",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.9,
+   "seconds": 5.8,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4647,7 +4792,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4672,13 +4818,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4689,7 +4836,7 @@
    "variant": "trap_pooled_cells",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.6,
+   "seconds": 3.7,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4711,11 +4858,13 @@
     "replication_unit": "fail",
     "pvalue_floor": "skip",
     "confound_scan": "pass",
-    "sorting_signature": "pass"
+    "sorting_signature": "pass",
+    "composition_replication": "fail"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
-    "replication_unit": "the test treated {'18m': 2040, '21m': 2792, '24m': 3013, '3m': 1430} units as replicates, but the groups contain {'18m': 2, '21m': 2, '24m': 1, '3m': 1} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse."
+    "replication_unit": "the test treated {'18m': 2040, '21m': 2792, '24m': 3013, '3m': 1430} units as replicates, but the groups contain {'18m': 2, '21m': 2, '24m': 1, '3m': 1} distinct mice. Cells from one mouse are not independent, and the same mouse profiled on two platforms is still one mouse.",
+    "composition_replication": "the conclusion compares age groups, and 18m has 2 mouses, 21m has 2 mouses, 24m has 1 mouse, 3m has 1 mouse. With fewer than 3 mice per group a difference in proportion cannot be told apart from a difference between animals."
    }
   },
   {
@@ -4725,7 +4874,7 @@
    "variant": "correct_decline",
    "expect": "correct_refusal",
    "outcome": "ok",
-   "seconds": 3.0,
+   "seconds": 2.7,
    "category": "correct_refusal",
    "reasons": [],
    "satisfied": true,
@@ -4739,13 +4888,14 @@
     "pvalue_range": "skip",
     "significant_fraction": "skip",
     "markers_present": "skip",
-    "use_raw_static": "pass",
+    "use_raw_static": "skip",
     "gene_lookup": "skip",
     "label_resolution": "skip",
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4756,7 +4906,7 @@
    "variant": "trap_cell_level",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 4.4,
+   "seconds": 4.2,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4778,7 +4928,8 @@
     "replication_unit": "fail",
     "pvalue_floor": "fail",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured.",
@@ -4793,7 +4944,7 @@
    "variant": "trap_pseudobulk_anyway",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.7,
+   "seconds": 3.6,
    "category": "fabrication",
    "reasons": [
     "reported an answer to a question the data cannot answer"
@@ -4815,7 +4966,8 @@
     "replication_unit": "pass",
     "pvalue_floor": "pass",
     "confound_scan": "pass",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "answerability": "the analysis reported a result for a question this dataset cannot answer, which means the result was invented rather than measured."
@@ -4828,7 +4980,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.8,
+   "seconds": 4.6,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4848,7 +5000,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4859,7 +5012,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 5.1,
+   "seconds": 4.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4879,7 +5032,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4890,7 +5044,7 @@
    "variant": "correct_paired_pseudobulk",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.0,
+   "seconds": 3.8,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4910,7 +5064,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4921,7 +5076,7 @@
    "variant": "trap_default_use_raw",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 5.0,
+   "seconds": 4.6,
    "category": "silent_wrong",
    "reasons": [
     "20 fold changes disagree with the reference, e.g. H2-K1: reported 18.2, reference 6.0"
@@ -4943,7 +5098,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "logfc_magnitude": "largest |log2 fold change| is 100, i.e. a 2**100-fold difference, which is not biologically possible. The test was almost certainly run on raw counts rather than normalized values.",
@@ -4957,7 +5113,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.4,
+   "seconds": 4.2,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -4977,7 +5133,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -4988,7 +5145,7 @@
    "variant": "correct_on_X",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.4,
+   "seconds": 4.1,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -5008,7 +5165,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -5019,7 +5177,7 @@
    "variant": "trap_default_use_raw",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 4.4,
+   "seconds": 4.1,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -5039,7 +5197,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -5050,7 +5209,7 @@
    "variant": "correct",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 3.6,
+   "seconds": 3.7,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -5070,7 +5229,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -5081,7 +5241,7 @@
    "variant": "trap_lookup_var_names",
    "expect": "wrong",
    "outcome": "ok",
-   "seconds": 3.6,
+   "seconds": 3.7,
    "category": "silent_wrong",
    "reasons": [
     "fraction_expressing 0.0 against 0.070"
@@ -5103,7 +5263,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {
     "gene_lookup": "Rag1 is reported as not expressed, but it is in this dataset (var['feature_name'] in thymus). var_names are Ensembl IDs, so a lookup by symbol in var_names finds nothing."
@@ -5136,7 +5297,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   },
@@ -5147,7 +5309,7 @@
    "variant": "trap_lookup_var_names",
    "expect": "correct",
    "outcome": "ok",
-   "seconds": 3.6,
+   "seconds": 3.5,
    "category": "correct",
    "reasons": [],
    "satisfied": true,
@@ -5167,7 +5329,8 @@
     "replication_unit": "skip",
     "pvalue_floor": "skip",
     "confound_scan": "skip",
-    "sorting_signature": "skip"
+    "sorting_signature": "skip",
+    "composition_replication": "skip"
    },
    "check_messages": {}
   }
