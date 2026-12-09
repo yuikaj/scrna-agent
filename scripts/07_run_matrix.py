@@ -112,6 +112,10 @@ def main() -> int:
                     help="appended to the arm name, so a side experiment (e.g. the "
                     "feedback ablation) writes its own file and never adds runs to "
                     "the main matrix's")
+    ap.add_argument("--drop-loop-check", action="append", default=[], metavar="NAME",
+                    help="take this check out of the retry loop (it is still computed "
+                    "and recorded), e.g. use_raw_static to isolate the original "
+                    "logfc_magnitude wording ablation; use with --tag")
     ap.add_argument("--replicates", type=int, default=1)
     ap.add_argument("--uniform", action="store_true",
                     help="ignore REPLICATE_CAP and run every task --replicates times")
@@ -128,6 +132,16 @@ def main() -> int:
         print("held-out tasks run only with the frozen checks.py and oracle.py: "
               "reports/split.json has no freeze, or the files changed since it")
         return 1
+    names = {c.__name__.removeprefix("check_") for c in checks.DEFAULT_CHECKS}
+    unknown = set(args.drop_loop_check) - names
+    if unknown:
+        print(f"not loop checks: {sorted(unknown)}")
+        return 1
+    if args.drop_loop_check and not args.tag:
+        print("--drop-loop-check changes the arm; give it its own --tag")
+        return 1
+    in_loop = [c for c in checks.DEFAULT_CHECKS
+               if c.__name__.removeprefix("check_") not in args.drop_loop_check]
     chosen = select_tasks(args)
     arm = arm_name(args)
     out = RUNS / f"{args.model}__{arm}.jsonl"
@@ -158,7 +172,7 @@ def main() -> int:
         return agent.solve(
             task, client, max_attempts=args.max_attempts, hints=args.hints,
             feedback_style=args.feedback, replicate=rep, explore_rounds=args.explore,
-            workdir_root=WORKDIRS / args.model / arm,
+            workdir_root=WORKDIRS / args.model / arm, checks_in_loop=in_loop,
         )
 
     with ThreadPoolExecutor(args.workers) as pool, out.open("a") as fh:

@@ -17,12 +17,20 @@ is paired. Two measures, as in the original:
 
 Gaps are paired by task with a clustered bootstrap (notproven).
 
+With --noraw, diagnosis and mechanism come from the rerun with ``use_raw_static``
+taken out of the retry loop (``--drop-loop-check use_raw_static``, tag
+``bridge-noraw``). That check names ``use_raw`` in its own message, so with it in
+the loop both arms are told the mechanism and the original contrast is lost. The
+retry_only arm is reused from the plain bridge: its text never names a check, so
+removing one from the loop does not change what it says.
+
 Usage:
-    python scripts/13_summarize_bridge.py
+    python scripts/13_summarize_bridge.py [--noraw]
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -46,8 +54,8 @@ FIX = [re.compile(r"use_raw\s*=\s*False"), re.compile(r"\.raw\s*=\s*None"),
        re.compile(r"del\s+\w+\.raw")]
 
 
-def load(arm: str) -> dict:
-    path = RUNS / f"haiku45__nohints_fb-{arm}_bridge.jsonl"
+def load(arm: str, tag: str = "bridge") -> dict:
+    path = RUNS / f"haiku45__nohints_fb-{arm}_{tag}.jsonl"
     rows = [json.loads(line) for line in path.read_text().splitlines()]
     return {(r["task_id"], r["replicate"]): r for r in rows}
 
@@ -89,11 +97,15 @@ def measure(runs: dict, keys: list, fn) -> tuple[dict, dict]:
 
 
 def main() -> int:
-    runs = {arm: load(arm) for arm in ARMS}
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--noraw", action="store_true")
+    args = ap.parse_args()
+    tag = "bridge-noraw" if args.noraw else "bridge"
+    runs = {arm: load(arm, "bridge" if arm == "retry_only" else tag) for arm in ARMS}
     keys = sorted(set.intersection(*(set(r) for r in runs.values())))
     same = sum(len({runs[a][k]["attempts"][0]["code"] for a in ARMS}) == 1 for k in keys)
     print(f"{len(keys)} runs in every arm; first attempt identical across arms in {same}")
-    out = {"n_runs": len(keys), "first_attempt_identical": same}
+    out = {"tag": tag, "n_runs": len(keys), "first_attempt_identical": same}
 
     lfc = [k for k in keys if first_fails(runs["diagnosis"][k], {"logfc_magnitude"})]
     print(f"\ncorrected the .raw call (first attempt failed logfc_magnitude: "
@@ -117,7 +129,7 @@ def main() -> int:
           + ", ".join(f"{a} {v['corrected']}/{v['n_triggered']}"
                       for a, v in orig["arms"].items()))
 
-    path = ROOT / "reports" / "feedback-bridge-haiku45.json"
+    path = ROOT / "reports" / f"feedback-bridge-haiku45{'-noraw' if args.noraw else ''}.json"
     path.write_text(json.dumps(out, indent=1, default=float) + "\n")
     print(f"\nwrote {path.relative_to(ROOT)}")
     return 0
