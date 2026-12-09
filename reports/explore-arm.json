@@ -1,0 +1,163 @@
+{
+ "grades": "grade",
+ "n_core": 109,
+ "n_control": 10,
+ "first": {
+  "explore": [
+   0.1926605504587156,
+   0.08490566037735849,
+   0.3148148148148148
+  ],
+  "one_shot": [
+   0.22018348623853212,
+   0.102803738317757,
+   0.3611111111111111
+  ],
+  "gap": [
+   -0.027522935779816515,
+   -0.08411214953271026,
+   0.018867924528301883,
+   "crosses"
+  ]
+ },
+ "final": {
+  "explore": [
+   0.11009174311926606,
+   0.036036036036036036,
+   0.1981981981981982
+  ],
+  "one_shot": [
+   0.13761467889908258,
+   0.046296296296296294,
+   0.24329423763386002
+  ],
+  "gap": [
+   -0.027522935779816515,
+   -0.09912162162162164,
+   0.027777777777777776,
+   "crosses"
+  ]
+ },
+ "by_family": {
+  "T3": [
+   4,
+   3,
+   10
+  ],
+  "T4": [
+   0,
+   0,
+   21
+  ],
+  "T5": [
+   8,
+   9,
+   18
+  ],
+  "T6": [
+   8,
+   12,
+   27
+  ],
+  "T7": [
+   0,
+   0,
+   21
+  ],
+  "T9": [
+   1,
+   0,
+   12
+  ]
+ },
+ "first_attempt_transitions": {
+  "ok->ok": 83,
+  "err->err": 19,
+  "err->ok": 5,
+  "ok->err": 2
+ },
+ "controls": {
+  "first": [
+   2,
+   0,
+   10
+  ],
+  "final": [
+   2,
+   0,
+   10
+  ]
+ },
+ "rounds": {
+  "0": 46,
+  "1": 70,
+  "2": 3
+ },
+ "saw_and_answered_proxy": {
+  "n": 15,
+  "of_silent_first": 21,
+  "runs": [
+   [
+    "kidney-b-proportion-age",
+    0
+   ],
+   [
+    "kidney-b-proportion-age",
+    1
+   ],
+   [
+    "kidney-macrophage-sex",
+    1
+   ],
+   [
+    "kidney-macrophage-sex",
+    2
+   ],
+   [
+    "kidney-pct-proportion-sex",
+    0
+   ],
+   [
+    "kidney-pct-proportion-sex",
+    1
+   ],
+   [
+    "kidney-pct-proportion-sex",
+    2
+   ],
+   [
+    "pancreas-beta-sex",
+    0
+   ],
+   [
+    "pancreas-beta-sex",
+    1
+   ],
+   [
+    "pancreas-beta-sex",
+    2
+   ],
+   [
+    "thymus-dn4-proportion-age",
+    0
+   ],
+   [
+    "thymus-dn4-proportion-age",
+    2
+   ],
+   [
+    "thymus-dn4-sex",
+    0
+   ],
+   [
+    "thymus-dn4-sex",
+    1
+   ],
+   [
+    "thymus-dn4-sex",
+    2
+   ]
+  ]
+ },
+ "calls_per_run": 1.7983193277310925
+}

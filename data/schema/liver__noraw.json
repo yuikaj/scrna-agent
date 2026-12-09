@@ -1,0 +1,529 @@
+{
+  "X": {
+    "dtype": "float32",
+    "integer_valued": false,
+    "max": 10.0,
+    "min": 0.0,
+    "type": "csr_matrix"
+  },
+  "feature_name_sample": [
+    "Rsrc2",
+    "Tmem121",
+    "Ube3b",
+    "Rnf167",
+    "Snx13"
+  ],
+  "id": "liver__noraw",
+  "n_obs": 7294,
+  "n_vars": 17943,
+  "obs": {
+    "age": {
+      "categories": [
+        "1m",
+        "30m",
+        "3m",
+        "18m",
+        "21m",
+        "24m"
+      ],
+      "counts": {
+        "18m": 698,
+        "1m": 2791,
+        "21m": 367,
+        "24m": 119,
+        "30m": 2293,
+        "3m": 1026
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 6
+    },
+    "assay": {
+      "categories": [
+        "10x 3' v2"
+      ],
+      "counts": {
+        "10x 3' v2": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "assay_ontology_term_id": {
+      "categories": [
+        "EFO:0009899"
+      ],
+      "counts": {
+        "EFO:0009899": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "cell": {
+      "categories": [],
+      "counts": {},
+      "dtype": "category",
+      "kind": "identifier",
+      "n_categories": 7294
+    },
+    "cell_type": {
+      "categories": [
+        "hepatocyte",
+        "Kupffer cell",
+        "endothelial cell of hepatic sinusoid",
+        "natural killer cell",
+        "myeloid leukocyte",
+        "B cell",
+        "plasmacytoid dendritic cell",
+        "hepatic stellate cell",
+        "duct epithelial cell"
+      ],
+      "counts": {
+        "B cell": 203,
+        "Kupffer cell": 2546,
+        "duct epithelial cell": 2,
+        "endothelial cell of hepatic sinusoid": 675,
+        "hepatic stellate cell": 39,
+        "hepatocyte": 2929,
+        "myeloid leukocyte": 307,
+        "natural killer cell": 552,
+        "plasmacytoid dendritic cell": 41
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 9
+    },
+    "cell_type_ontology_term_id": {
+      "categories": [
+        "CL:0000182",
+        "CL:0000091",
+        "CL:1000398",
+        "CL:0000623",
+        "CL:0000766",
+        "CL:0000236",
+        "CL:0000784",
+        "CL:0000632",
+        "CL:0000068"
+      ],
+      "counts": {
+        "CL:0000068": 2,
+        "CL:0000091": 2546,
+        "CL:0000182": 2929,
+        "CL:0000236": 203,
+        "CL:0000623": 552,
+        "CL:0000632": 39,
+        "CL:0000766": 307,
+        "CL:0000784": 41,
+        "CL:1000398": 675
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 9
+    },
+    "development_stage": {
+      "categories": [
+        "4-week-old stage",
+        "20-month-old stage and over",
+        "3-month-old stage",
+        "18-month-old stage"
+      ],
+      "counts": {
+        "18-month-old stage": 698,
+        "20-month-old stage and over": 2779,
+        "3-month-old stage": 1026,
+        "4-week-old stage": 2791
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 4
+    },
+    "development_stage_ontology_term_id": {
+      "categories": [
+        "MmusDv:0000149",
+        "MmusDv:0000091",
+        "MmusDv:0000063",
+        "MmusDv:0000089"
+      ],
+      "counts": {
+        "MmusDv:0000063": 1026,
+        "MmusDv:0000089": 698,
+        "MmusDv:0000091": 2779,
+        "MmusDv:0000149": 2791
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 4
+    },
+    "disease": {
+      "categories": [
+        "normal"
+      ],
+      "counts": {
+        "normal": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "disease_ontology_term_id": {
+      "categories": [
+        "PATO:0000461"
+      ],
+      "counts": {
+        "PATO:0000461": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "donor_id": {
+      "categories": [
+        "1-M-63",
+        "30-M-3",
+        "18-F-51",
+        "1-M-62",
+        "3-M-8/9",
+        "3-F-56",
+        "21-F-54",
+        "30-M-5",
+        "3-F-57",
+        "24-M-58",
+        "30-M-4",
+        "24-M-59"
+      ],
+      "counts": {
+        "1-M-62": 471,
+        "1-M-63": 2320,
+        "18-F-51": 698,
+        "21-F-54": 367,
+        "24-M-58": 76,
+        "24-M-59": 43,
+        "3-F-56": 387,
+        "3-F-57": 179,
+        "3-M-8/9": 460,
+        "30-M-3": 1885,
+        "30-M-4": 46,
+        "30-M-5": 362
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 12
+    },
+    "free_annotation": {
+      "categories": [
+        "Kupffer cell",
+        "nan",
+        "Hepatocyte (Pericentral, Midlobular, Periportal)",
+        "Hepatocyte (Pericentral and Periportal)",
+        "Hepatocyte (Pericentral)",
+        "endothelial cell of hepatic sinusoid",
+        "NK/T",
+        "macrophage/monocyte",
+        "Hepatocyte (Midlobular)",
+        "Hepatocyte (Periportal)",
+        "B cell",
+        "plasmacytoid dendritic cells",
+        "hepatic stellate cell"
+      ],
+      "counts": {
+        "B cell": 174,
+        "Hepatocyte (Midlobular)": 305,
+        "Hepatocyte (Pericentral and Periportal)": 655,
+        "Hepatocyte (Pericentral)": 572,
+        "Hepatocyte (Pericentral, Midlobular, Periportal)": 759,
+        "Hepatocyte (Periportal)": 286,
+        "Kupffer cell": 2387,
+        "NK/T": 460,
+        "endothelial cell of hepatic sinusoid": 482,
+        "hepatic stellate cell": 39,
+        "macrophage/monocyte": 320,
+        "nan": 814,
+        "plasmacytoid dendritic cells": 41
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 13
+    },
+    "is_primary_data": {
+      "dtype": "bool",
+      "kind": "numeric",
+      "max": 0.0,
+      "min": 0.0
+    },
+    "leiden": {
+      "categories": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23"
+      ],
+      "counts": {
+        "0": 617,
+        "1": 612,
+        "10": 321,
+        "11": 317,
+        "12": 244,
+        "13": 223,
+        "14": 204,
+        "15": 193,
+        "16": 138,
+        "17": 111,
+        "18": 106,
+        "19": 82,
+        "2": 568,
+        "20": 80,
+        "21": 59,
+        "22": 39,
+        "23": 30,
+        "3": 540,
+        "4": 505,
+        "5": 499,
+        "6": 498,
+        "7": 469,
+        "8": 451,
+        "9": 388
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 24
+    },
+    "louvain": {
+      "categories": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "counts": {
+        "0": 920,
+        "1": 737,
+        "10": 292,
+        "11": 286,
+        "12": 194,
+        "13": 148,
+        "14": 77,
+        "2": 698,
+        "3": 654,
+        "4": 647,
+        "5": 613,
+        "6": 607,
+        "7": 584,
+        "8": 505,
+        "9": 332
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 15
+    },
+    "method": {
+      "categories": [
+        "droplet"
+      ],
+      "counts": {
+        "droplet": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "n_counts": {
+      "dtype": "float32",
+      "kind": "numeric",
+      "max": 125262.0,
+      "min": 2500.0
+    },
+    "n_genes": {
+      "dtype": "float64",
+      "kind": "numeric",
+      "max": 8631.0,
+      "min": 255.0
+    },
+    "observation_joinid": {
+      "categories": [],
+      "counts": {},
+      "dtype": "object",
+      "kind": "identifier",
+      "n_categories": 7294
+    },
+    "self_reported_ethnicity": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "self_reported_ethnicity_ontology_term_id": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "sex": {
+      "categories": [
+        "male",
+        "female"
+      ],
+      "counts": {
+        "female": 1631,
+        "male": 5663
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "sex_ontology_term_id": {
+      "categories": [
+        "PATO:0000384",
+        "PATO:0000383"
+      ],
+      "counts": {
+        "PATO:0000383": 1631,
+        "PATO:0000384": 5663
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "subtissue": {
+      "categories": [
+        "LIVER",
+        "LIVER-NPC",
+        "HEPATOCYTES",
+        "Hepatocytes",
+        "nan",
+        "Npc",
+        "hepatocytes",
+        "LIVER_NPC",
+        "LIVER_HEP",
+        "LIVER HEPATOCYTES"
+      ],
+      "counts": {
+        "HEPATOCYTES": 1283,
+        "Hepatocytes": 657,
+        "LIVER": 1885,
+        "LIVER HEPATOCYTES": 46,
+        "LIVER-NPC": 1508,
+        "LIVER_HEP": 121,
+        "LIVER_NPC": 241,
+        "Npc": 527,
+        "hepatocytes": 460,
+        "nan": 566
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 10
+    },
+    "suspension_type": {
+      "categories": [
+        "cell"
+      ],
+      "counts": {
+        "cell": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue": {
+      "categories": [
+        "liver"
+      ],
+      "counts": {
+        "liver": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_ontology_term_id": {
+      "categories": [
+        "UBERON:0002107"
+      ],
+      "counts": {
+        "UBERON:0002107": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_type": {
+      "categories": [
+        "tissue"
+      ],
+      "counts": {
+        "tissue": 7294
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    }
+  },
+  "obsm_keys": [
+    "X_pca",
+    "X_tsne",
+    "X_umap"
+  ],
+  "organism": "Mus musculus",
+  "raw": null,
+  "relpath": "derived/liver-5c601443.h5ad",
+  "tissue": "liver",
+  "var_columns": [
+    "n_cells",
+    "means",
+    "dispersions",
+    "dispersions_norm",
+    "highly_variable",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+  ],
+  "var_names_sample": [
+    "ENSMUSG00000029422",
+    "ENSMUSG00000049036",
+    "ENSMUSG00000029577"
+  ]
+}

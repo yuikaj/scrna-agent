@@ -1,0 +1,378 @@
+{
+  "X": {
+    "dtype": "float32",
+    "integer_valued": false,
+    "max": 10.0,
+    "min": 0.0,
+    "type": "csr_matrix"
+  },
+  "feature_name_sample": [
+    "Rsrc2",
+    "Tmem121",
+    "Ube3b",
+    "Rnf167",
+    "Snx13"
+  ],
+  "id": "thymus__relabel",
+  "n_obs": 9275,
+  "n_vars": 17943,
+  "obs": {
+    "age": {
+      "categories": [
+        "24m",
+        "21m",
+        "18m",
+        "3m"
+      ],
+      "counts": {
+        "18m": 2040,
+        "21m": 2792,
+        "24m": 3013,
+        "3m": 1430
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 4
+    },
+    "assay": {
+      "categories": [
+        "10x 3' v2"
+      ],
+      "counts": {
+        "10x 3' v2": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "assay_ontology_term_id": {
+      "categories": [
+        "EFO:0009899"
+      ],
+      "counts": {
+        "EFO:0009899": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "cell": {
+      "categories": [],
+      "counts": {},
+      "dtype": "category",
+      "kind": "identifier",
+      "n_categories": 9275
+    },
+    "cell_type": {
+      "categories": [
+        "DN4 thymocyte",
+        "B cell",
+        "thymocyte",
+        "immature T cell",
+        "double negative thymocyte",
+        "professional antigen presenting cell",
+        "DN3 thymocyte"
+      ],
+      "counts": {
+        "B cell": 1959,
+        "DN3 thymocyte": 146,
+        "DN4 thymocyte": 1995,
+        "double negative thymocyte": 971,
+        "immature T cell": 1784,
+        "professional antigen presenting cell": 528,
+        "thymocyte": 1892
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 7
+    },
+    "cell_type_ontology_term_id": {
+      "categories": [
+        "CL:0000145",
+        "CL:0000808",
+        "CL:0000893",
+        "CL:0002420",
+        "CL:0002489",
+        "CL:0000807"
+      ],
+      "counts": {
+        "CL:0000145": 2482,
+        "CL:0000807": 146,
+        "CL:0000808": 2000,
+        "CL:0000893": 1892,
+        "CL:0002420": 1784,
+        "CL:0002489": 971
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 6
+    },
+    "development_stage": {
+      "categories": [
+        "20-month-old stage and over",
+        "18-month-old stage",
+        "3-month-old stage"
+      ],
+      "counts": {
+        "18-month-old stage": 2040,
+        "20-month-old stage and over": 5805,
+        "3-month-old stage": 1430
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 3
+    },
+    "development_stage_ontology_term_id": {
+      "categories": [
+        "MmusDv:0000091",
+        "MmusDv:0000089",
+        "MmusDv:0000063"
+      ],
+      "counts": {
+        "MmusDv:0000063": 1430,
+        "MmusDv:0000089": 2040,
+        "MmusDv:0000091": 5805
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 3
+    },
+    "disease": {
+      "categories": [
+        "normal"
+      ],
+      "counts": {
+        "normal": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "disease_ontology_term_id": {
+      "categories": [
+        "PATO:0000461"
+      ],
+      "counts": {
+        "PATO:0000461": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "donor_id": {
+      "categories": [
+        "24-M-60",
+        "21-F-54",
+        "3-F-56",
+        "21-F-55",
+        "18-F-50",
+        "18-M-52"
+      ],
+      "counts": {
+        "18-F-50": 1178,
+        "18-M-52": 862,
+        "21-F-54": 1480,
+        "21-F-55": 1312,
+        "24-M-60": 3013,
+        "3-F-56": 1430
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 6
+    },
+    "free_annotation": {
+      "categories": [
+        "B cell",
+        "DN4",
+        "nan",
+        "DN to DP transition, dividing (some are Cd8+/ Cd4+, some undergoing VDJ recombination)",
+        "Double negative Thymocyte, DN4 (Cd8-, Cd4-), some undergoing VDJ recombination ",
+        "DN to DP transition (some are Cd8+/ Cd4+, some undergoing VDJ recombination  )",
+        "DN to DP transition, dividing (more DN)",
+        "Macrophage",
+        "Double negative thymocyte, DN3 (Cd8-, Cd4-), some express pre TCR alpha",
+        "Plasma cells and B cells"
+      ],
+      "counts": {
+        "B cell": 1959,
+        "DN to DP transition (some are Cd8+/ Cd4+, some undergoing VDJ recombination  )": 746,
+        "DN to DP transition, dividing (more DN)": 549,
+        "DN to DP transition, dividing (some are Cd8+/ Cd4+, some undergoing VDJ recombination)": 1330,
+        "DN4": 1768,
+        "Double negative Thymocyte, DN4 (Cd8-, Cd4-), some undergoing VDJ recombination ": 787,
+        "Double negative thymocyte, DN3 (Cd8-, Cd4-), some express pre TCR alpha": 151,
+        "Macrophage": 196,
+        "Plasma cells and B cells": 84,
+        "nan": 1705
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 10
+    },
+    "is_primary_data": {
+      "dtype": "bool",
+      "kind": "numeric",
+      "max": 0.0,
+      "min": 0.0
+    },
+    "method": {
+      "categories": [
+        "droplet"
+      ],
+      "counts": {
+        "droplet": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "n_counts": {
+      "dtype": "float32",
+      "kind": "numeric",
+      "max": 53322.0,
+      "min": 2500.0
+    },
+    "n_genes": {
+      "dtype": "float64",
+      "kind": "numeric",
+      "max": 5764.0,
+      "min": 254.0
+    },
+    "observation_joinid": {
+      "categories": [],
+      "counts": {},
+      "dtype": "object",
+      "kind": "identifier",
+      "n_categories": 9275
+    },
+    "self_reported_ethnicity": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "self_reported_ethnicity_ontology_term_id": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "sex": {
+      "categories": [
+        "female",
+        "male"
+      ],
+      "counts": {
+        "female": 5400,
+        "male": 3875
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "sex_ontology_term_id": {
+      "categories": [
+        "PATO:0000383",
+        "PATO:0000384"
+      ],
+      "counts": {
+        "PATO:0000383": 5400,
+        "PATO:0000384": 3875
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "suspension_type": {
+      "categories": [
+        "cell"
+      ],
+      "counts": {
+        "cell": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue": {
+      "categories": [
+        "thymus"
+      ],
+      "counts": {
+        "thymus": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_ontology_term_id": {
+      "categories": [
+        "UBERON:0002370"
+      ],
+      "counts": {
+        "UBERON:0002370": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_type": {
+      "categories": [
+        "tissue"
+      ],
+      "counts": {
+        "tissue": 9275
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    }
+  },
+  "obsm_keys": [
+    "X_pca",
+    "X_tsne",
+    "X_umap"
+  ],
+  "organism": "Mus musculus",
+  "raw": {
+    "dtype": "float32",
+    "integer_valued": true,
+    "max": 3568.0,
+    "min": 0.0,
+    "shape": [
+      9275,
+      17943
+    ],
+    "type": "csr_matrix"
+  },
+  "relpath": "derived/thymus-723a7151.h5ad",
+  "tissue": "thymus",
+  "var_columns": [
+    "n_cells",
+    "means",
+    "dispersions",
+    "dispersions_norm",
+    "highly_variable",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+  ],
+  "var_names_sample": [
+    "ENSMUSG00000029422",
+    "ENSMUSG00000049036",
+    "ENSMUSG00000029577"
+  ]
+}

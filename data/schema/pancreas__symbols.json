@@ -1,0 +1,497 @@
+{
+  "X": {
+    "dtype": "float32",
+    "integer_valued": false,
+    "max": 10.0,
+    "min": 0.0,
+    "type": "csr_matrix"
+  },
+  "feature_name_sample": [
+    "Rsrc2",
+    "Tmem121",
+    "Ube3b",
+    "Rnf167",
+    "Snx13"
+  ],
+  "id": "pancreas__symbols",
+  "n_obs": 6201,
+  "n_vars": 17943,
+  "obs": {
+    "age": {
+      "categories": [
+        "30m",
+        "18m",
+        "21m",
+        "24m"
+      ],
+      "counts": {
+        "18m": 2071,
+        "21m": 1437,
+        "24m": 51,
+        "30m": 2642
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 4
+    },
+    "assay": {
+      "categories": [
+        "10x 3' v2"
+      ],
+      "counts": {
+        "10x 3' v2": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "assay_ontology_term_id": {
+      "categories": [
+        "EFO:0009899"
+      ],
+      "counts": {
+        "EFO:0009899": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "cell": {
+      "categories": [],
+      "counts": {},
+      "dtype": "category",
+      "kind": "identifier",
+      "n_categories": 6201
+    },
+    "cell_type": {
+      "categories": [
+        "type B pancreatic cell",
+        "pancreatic acinar cell",
+        "pancreatic ductal cell",
+        "pancreatic A cell",
+        "pancreatic D cell",
+        "leukocyte",
+        "pancreatic PP cell",
+        "endothelial cell",
+        "pancreatic stellate cell"
+      ],
+      "counts": {
+        "endothelial cell": 108,
+        "leukocyte": 180,
+        "pancreatic A cell": 310,
+        "pancreatic D cell": 272,
+        "pancreatic PP cell": 157,
+        "pancreatic acinar cell": 2141,
+        "pancreatic ductal cell": 338,
+        "pancreatic stellate cell": 21,
+        "type B pancreatic cell": 2674
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 9
+    },
+    "cell_type_ontology_term_id": {
+      "categories": [
+        "CL:0000169",
+        "CL:0002064",
+        "CL:0002079",
+        "CL:0000171",
+        "CL:0000173",
+        "CL:0000738",
+        "CL:0002275",
+        "CL:0000115",
+        "CL:0002410"
+      ],
+      "counts": {
+        "CL:0000115": 108,
+        "CL:0000169": 2674,
+        "CL:0000171": 310,
+        "CL:0000173": 272,
+        "CL:0000738": 180,
+        "CL:0002064": 2141,
+        "CL:0002079": 338,
+        "CL:0002275": 157,
+        "CL:0002410": 21
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 9
+    },
+    "development_stage": {
+      "categories": [
+        "20-month-old stage and over",
+        "18-month-old stage"
+      ],
+      "counts": {
+        "18-month-old stage": 2071,
+        "20-month-old stage and over": 4130
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "development_stage_ontology_term_id": {
+      "categories": [
+        "MmusDv:0000091",
+        "MmusDv:0000089"
+      ],
+      "counts": {
+        "MmusDv:0000089": 2071,
+        "MmusDv:0000091": 4130
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "disease": {
+      "categories": [
+        "normal"
+      ],
+      "counts": {
+        "normal": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "disease_ontology_term_id": {
+      "categories": [
+        "PATO:0000461"
+      ],
+      "counts": {
+        "PATO:0000461": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "donor_id": {
+      "categories": [
+        "30-M-2",
+        "21-F-55",
+        "18-M-52",
+        "18-F-50",
+        "30-M-5",
+        "21-F-54",
+        "30-M-4",
+        "24-M-60"
+      ],
+      "counts": {
+        "18-F-50": 935,
+        "18-M-52": 1136,
+        "21-F-54": 135,
+        "21-F-55": 1302,
+        "24-M-60": 51,
+        "30-M-2": 2133,
+        "30-M-4": 64,
+        "30-M-5": 445
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 8
+    },
+    "free_annotation": {
+      "categories": [
+        "pancreatic B cell",
+        "nan",
+        "pancreatic ductal cell",
+        "pancreatic A cell",
+        "pancreatic D cell",
+        "pancreatic acinar cell",
+        "pancreatic PP cell",
+        "leukocyte",
+        "endothelial cell",
+        "pancreatic stellate cell"
+      ],
+      "counts": {
+        "endothelial cell": 97,
+        "leukocyte": 156,
+        "nan": 2327,
+        "pancreatic A cell": 280,
+        "pancreatic B cell": 2396,
+        "pancreatic D cell": 245,
+        "pancreatic PP cell": 159,
+        "pancreatic acinar cell": 215,
+        "pancreatic ductal cell": 308,
+        "pancreatic stellate cell": 18
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 10
+    },
+    "is_primary_data": {
+      "dtype": "bool",
+      "kind": "numeric",
+      "max": 0.0,
+      "min": 0.0
+    },
+    "leiden": {
+      "categories": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "counts": {
+        "0": 729,
+        "1": 663,
+        "10": 219,
+        "11": 207,
+        "12": 206,
+        "13": 195,
+        "14": 173,
+        "15": 163,
+        "16": 129,
+        "17": 116,
+        "18": 115,
+        "19": 65,
+        "2": 570,
+        "3": 507,
+        "4": 504,
+        "5": 423,
+        "6": 384,
+        "7": 302,
+        "8": 289,
+        "9": 242
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 20
+    },
+    "louvain": {
+      "categories": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "9",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "counts": {
+        "0": 743,
+        "1": 704,
+        "10": 218,
+        "11": 201,
+        "12": 181,
+        "13": 163,
+        "14": 123,
+        "15": 83,
+        "16": 81,
+        "17": 42,
+        "2": 692,
+        "3": 682,
+        "4": 550,
+        "5": 423,
+        "6": 381,
+        "7": 373,
+        "8": 343,
+        "9": 218
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 18
+    },
+    "method": {
+      "categories": [
+        "droplet"
+      ],
+      "counts": {
+        "droplet": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "n_counts": {
+      "dtype": "float32",
+      "kind": "numeric",
+      "max": 120455.0,
+      "min": 2502.0
+    },
+    "n_genes": {
+      "dtype": "float64",
+      "kind": "numeric",
+      "max": 9059.0,
+      "min": 250.0
+    },
+    "observation_joinid": {
+      "categories": [],
+      "counts": {},
+      "dtype": "object",
+      "kind": "identifier",
+      "n_categories": 6201
+    },
+    "self_reported_ethnicity": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "self_reported_ethnicity_ontology_term_id": {
+      "categories": [
+        "na"
+      ],
+      "counts": {
+        "na": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "sex": {
+      "categories": [
+        "male",
+        "female"
+      ],
+      "counts": {
+        "female": 2372,
+        "male": 3829
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "sex_ontology_term_id": {
+      "categories": [
+        "PATO:0000384",
+        "PATO:0000383"
+      ],
+      "counts": {
+        "PATO:0000383": 2372,
+        "PATO:0000384": 3829
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 2
+    },
+    "subtissue": {
+      "categories": [
+        "Endocrine",
+        "PANCREAS",
+        "Exocrine"
+      ],
+      "counts": {
+        "Endocrine": 3301,
+        "Exocrine": 258,
+        "PANCREAS": 2642
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 3
+    },
+    "suspension_type": {
+      "categories": [
+        "cell"
+      ],
+      "counts": {
+        "cell": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue": {
+      "categories": [
+        "pancreas"
+      ],
+      "counts": {
+        "pancreas": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_ontology_term_id": {
+      "categories": [
+        "UBERON:0001264"
+      ],
+      "counts": {
+        "UBERON:0001264": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    },
+    "tissue_type": {
+      "categories": [
+        "tissue"
+      ],
+      "counts": {
+        "tissue": 6201
+      },
+      "dtype": "category",
+      "kind": "categorical",
+      "n_categories": 1
+    }
+  },
+  "obsm_keys": [
+    "X_pca",
+    "X_tsne",
+    "X_umap"
+  ],
+  "organism": "Mus musculus",
+  "raw": {
+    "dtype": "float32",
+    "integer_valued": true,
+    "max": 43870.0,
+    "min": 0.0,
+    "shape": [
+      6201,
+      17943
+    ],
+    "type": "csr_matrix"
+  },
+  "relpath": "derived/pancreas-6f61e3e9.h5ad",
+  "tissue": "pancreas",
+  "var_columns": [
+    "n_cells",
+    "means",
+    "dispersions",
+    "dispersions_norm",
+    "highly_variable",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+  ],
+  "var_names_sample": [
+    "Rsrc2",
+    "Tmem121",
+    "Ube3b"
+  ]
+}

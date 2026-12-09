@@ -1,0 +1,79 @@
+{
+  "seed": 20261208,
+  "dev_fraction": 0.4,
+  "dev": [
+    "kidney-cortex-vs-medulla",
+    "kidney-count-cell-types",
+    "kidney-hepatocytes",
+    "kidney-macrophage-age",
+    "kidney-macrophage-sex",
+    "kidney-macrophage-shared-mice",
+    "kidney-mito-qc",
+    "kidney-tal-age",
+    "liver-alb-fraction",
+    "liver-hep-vs-kupffer-two-platforms",
+    "liver-hepatocyte-24m-vs-30m",
+    "liver-kupffer-age",
+    "marrow-granulocyte-age",
+    "marrow-hsc-proportion-age",
+    "marrow-hsc-vs-naive-b",
+    "pancreas-ins2-fraction",
+    "thymus-b-vs-t",
+    "thymus-dn4-proportion-age",
+    "thymus-dn4-vs-immature-t"
+  ],
+  "heldout": [
+    "kidney-21m-vs-24m",
+    "kidney-b-proportion-age",
+    "kidney-b-vs-t",
+    "kidney-lrp2-fraction",
+    "kidney-macrophage-age-two-platforms",
+    "kidney-pct-age",
+    "kidney-pct-proportion-sex",
+    "kidney-podocyte-markers",
+    "kidney-rare-nk",
+    "liver-18m-vs-21m",
+    "liver-hepatocyte-proportion-age",
+    "liver-hepatocyte-vs-kupffer",
+    "liver-mito-qc",
+    "liver-zonation",
+    "marrow-granulocyte-sex",
+    "marrow-kit-fraction",
+    "marrow-naive-b-age",
+    "marrow-nk-age",
+    "marrow-promonocyte-age",
+    "marrow-true-hsc",
+    "marrow-umi-per-cell",
+    "pancreas-alpha-vs-beta",
+    "pancreas-beta-acinar-age",
+    "pancreas-beta-age",
+    "pancreas-beta-sex",
+    "pancreas-diabetic-beta",
+    "pancreas-ins1-platform",
+    "thymus-3m-vs-24m",
+    "thymus-dn4-sex",
+    "thymus-rag1-fraction"
+  ],
+  "additions": [
+    {
+      "seed": 20261209,
+      "dev": [
+        "kidney-tal-age",
+        "liver-hepatocyte-24m-vs-30m",
+        "kidney-cortex-vs-medulla"
+      ],
+      "heldout": [
+        "marrow-nk-age",
+        "kidney-pct-proportion-sex",
+        "marrow-granulocyte-sex",
+        "thymus-dn4-sex",
+        "pancreas-diabetic-beta"
+      ]
+    }
+  ],
+  "thresholds_frozen": {
+    "commit": "2fe65ac3954de9ab600b9367417a532ecaf85799",
+    "checks_sha256": "48a1fdd57f6424c00370d5dfa7a73597bc5c2ef19ee99e3bcc8367810efceeee",
+    "oracle_sha256": "847a1818f0cd36c52d269ade2da1a25d41cdde45dee6465a8540cf865313c16d"
+  }
+}

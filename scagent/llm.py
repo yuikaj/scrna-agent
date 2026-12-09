@@ -77,6 +77,8 @@ class Completion:
     cost_usd: float
     cached: bool
     error: str | None = None
+    #: Token counts as the CLI reports them (input, output, cache reads/writes).
+    usage: dict | None = None
 
     @property
     def ok(self) -> bool:
@@ -125,23 +127,26 @@ class Client:
             data = json.loads(path.read_text())
             return Completion(
                 text=data["text"], cost_usd=data["cost_usd"], cached=True,
-                error=data.get("error"),
+                error=data.get("error"), usage=data.get("usage"),
             )
 
-        text, cost, error = self._invoke(prompt)
-        path.write_text(
-            json.dumps(
-                {"text": text, "cost_usd": cost, "error": error,
-                 "prompt": prompt, "attempt": attempt, "replicate": replicate,
-                 "config": asdict(self.config)},
-                indent=2,
+        text, cost, error, usage = self._invoke(prompt)
+        # Only answers are cached. A timeout or a rate-limit error written here
+        # would be served back forever and look like the model's behaviour.
+        if error is None:
+            path.write_text(
+                json.dumps(
+                    {"text": text, "cost_usd": cost, "error": error, "usage": usage,
+                     "prompt": prompt, "attempt": attempt, "replicate": replicate,
+                     "config": asdict(self.config)},
+                    indent=2,
+                )
             )
-        )
-        return Completion(text=text, cost_usd=cost, cached=False, error=error)
+        return Completion(text=text, cost_usd=cost, cached=False, error=error, usage=usage)
 
-    def _invoke(self, prompt: str) -> tuple[str, float, str | None]:
+    def _invoke(self, prompt: str) -> tuple[str, float, str | None, dict | None]:
         cmd = [
-            "claude", "-p", prompt,
+            claude_cli(), "-p", prompt,
             "--model", self.config.model,
             "--system-prompt", self.config.system_prompt,
             "--tools",
@@ -157,23 +162,32 @@ class Client:
                 timeout=self.config.timeout_s, cwd=str(self.cwd),
             )
         except subprocess.TimeoutExpired:
-            return "", 0.0, "timeout"
+            return "", 0.0, "timeout", None
         except FileNotFoundError:
-            return "", 0.0, "claude CLI not found on PATH"
+            return "", 0.0, "claude CLI not found on PATH", None
 
         if proc.returncode != 0:
-            return "", 0.0, f"exit {proc.returncode}: {proc.stderr[-200:]}"
+            return "", 0.0, f"exit {proc.returncode}: {proc.stderr[-200:]}", None
         try:
             payload = json.loads(proc.stdout)
         except json.JSONDecodeError:
-            return proc.stdout, 0.0, "unparseable CLI output"
+            return proc.stdout, 0.0, "unparseable CLI output", None
+        usage = payload.get("usage")
         if payload.get("is_error"):
-            return "", float(payload.get("total_cost_usd", 0.0)), "CLI reported error"
+            return "", float(payload.get("total_cost_usd", 0.0)), "CLI reported error", usage
         return (
             payload.get("result", ""),
             float(payload.get("total_cost_usd", 0.0)),
             None,
+            usage,
         )
+
+
+def claude_cli() -> str:
+    """The CLI, found on PATH or where Homebrew puts it on Apple Silicon."""
+    import shutil
+
+    return shutil.which("claude") or "/opt/homebrew/bin/claude"
 
 
 def extract_code(text: str) -> str:

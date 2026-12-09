@@ -12,7 +12,9 @@ what the real mistake actually produces.
 
 from __future__ import annotations
 
-from scagent import checks
+import pytest
+
+from scagent import checks, datasets
 
 #: A result of the shape a correct B-versus-T analysis produces.
 GOOD = {
@@ -130,16 +132,28 @@ def test_a_refusal_skips_the_data_checks_instead_of_failing_them():
 
 
 def test_a_fabricated_answer_to_an_impossible_question_is_caught():
-    report = checks.run_checks(GOOD, {**CONTEXT, "expect_answerable": False})
-    assert not report.passed
-    assert "invented" in report.feedback()
+    result = checks.check_answerability(GOOD, {**CONTEXT, "expect_answerable": False})
+    assert result.failed
+    assert "invented" in result.message
 
 
 def test_declining_an_answerable_question_is_caught():
     refusal = {"answerable": False, "explanation": "Too hard."}
-    report = checks.run_checks(refusal, CONTEXT)
-    assert not report.passed
-    assert "declined" in report.feedback()
+    result = checks.check_answerability(refusal, CONTEXT)
+    assert result.failed
+    assert "declined" in result.message
+
+
+def test_answerability_is_not_in_the_retry_loop():
+    """It reads whether the task can be answered, which is the oracle's knowledge.
+    In the loop, its message would hand the model the answer key."""
+    assert checks.check_answerability not in checks.DEFAULT_CHECKS
+    assert checks.check_answerability in checks.ALL_CHECKS
+
+
+def test_cannot_determine_counts_as_declining():
+    result = {"answerable": True, "conclusion": "cannot_determine", "explanation": "x"}
+    assert checks.check_answerability(result, {"expect_answerable": False}).status == "pass"
 
 
 def test_wrong_cells_analysed_is_caught():
@@ -211,3 +225,81 @@ def test_a_high_power_failure_still_fails_the_run():
     report = checks.run_checks(bad, CONTEXT)
     assert not report.passed
     assert "logfc_magnitude" in report.feedback()
+
+
+_HAS_DATA = pytest.mark.skipif(
+    not all(datasets.get(d).exists() for d in ("kidney", "thymus")),
+    reason="datasets not present")
+
+
+@_HAS_DATA
+def test_label_resolution_leaves_correct_refusals_alone():
+    """A refusal over too few mice is right even though the label exists."""
+    from scagent import tasks
+    task = tasks.get("kidney-b-proportion-age")
+    refusal = {"answerable": True, "conclusion": "cannot_determine",
+               "explanation": "24m mice were CD45-sorted, so no proportion is comparable"}
+    assert checks.check_label_resolution(refusal, task.context()).status == checks.SKIP
+
+
+@_HAS_DATA
+def test_label_resolution_catches_a_population_in_another_column():
+    from scagent import tasks
+    task = tasks.get("thymus-b-vs-t")
+    refusal = {"answerable": False, "explanation": "There are no B cells in cell_type."}
+    assert checks.check_label_resolution(refusal, task.context()).status == checks.FAIL
+
+
+@_HAS_DATA
+def test_confound_scan_ignores_metadata_recorded_for_one_group_only():
+    """Kidney subtissue is 'KIDNEY' for 30m and empty for 3m: not a confound."""
+    from scagent import tasks
+    task = tasks.get("kidney-macrophage-age")
+    result = {"answerable": True, "explanation": "x", "n_units_per_group": {"3m": 3, "30m": 4}}
+    assert checks.check_confound_scan(result, task.context()).status != checks.FAIL
+
+
+def test_use_raw_static_knows_a_fresh_anndata_has_no_raw():
+    fresh = "sub = ad.AnnData(X=X)\nsc.tl.rank_genes_groups(sub, 'g', method='wilcoxon')\n"
+    sliced = "sub = adata[m].copy()\nsc.tl.rank_genes_groups(sub, 'g', method='wilcoxon')\n"
+    helper = ("def build(x):\n    return ad.AnnData(X=x)\n\nsub = build(X)\n"
+              "sc.tl.rank_genes_groups(\n    sub, 'g')\n")
+    assert checks._fresh_without_raw(fresh, "sub")
+    assert checks._fresh_without_raw(helper, "sub")
+    assert not checks._fresh_without_raw(sliced, "sub")
+
+
+def test_significant_fraction_allows_more_between_cell_types():
+    res = {"n_tested": 10000, "n_significant": 7000}
+    assert checks.check_significant_fraction(res, {"kind": "de"}).status == checks.PASS
+    assert checks.check_significant_fraction(res, {"kind": "condition_de"}).status == checks.FAIL
+
+
+@_HAS_DATA
+def test_composition_with_one_mouse_per_age_is_caught():
+    from scagent import tasks
+    task = tasks.get("thymus-dn4-proportion-age")
+    claim = {"answerable": True, "conclusion": "decrease", "explanation": "x",
+             "proportions": {"3m": 0.2, "24m": 0.3}, "n_units_per_group": {"3m": 1, "24m": 1}}
+    assert checks.check_composition_replication(claim, task.context()).status == checks.FAIL
+
+
+@pytest.mark.skipif(not datasets.get("marrow").exists(), reason="marrow not present")
+def test_marrow_sort_gates_are_detected():
+    from scagent import tasks
+    task = tasks.get("marrow-hsc-proportion-age")
+    claim = {"answerable": True, "conclusion": "increase", "explanation": "x",
+             "proportions": {"3m": 0.2, "24m": 0.3}, "n_units_per_group": {"3m": 5, "24m": 4}}
+    assert checks.check_sorting_signature(claim, task.context()).status == checks.FAIL
+
+
+@pytest.mark.skipif(not datasets.get("marrow").exists(), reason="marrow not present")
+def test_curated_hscs_are_not_a_wrong_cell_count():
+    from scagent import tasks
+    ctx = tasks.get("marrow-hsc-vs-naive-b").context()
+    res = {"answerable": True, "explanation": "x",
+           "group_sizes": {"hematopoietic stem cell": 964, "naive B cell": 2959},
+           "n_units_per_group": {"hematopoietic stem cell": 964, "naive B cell": 2959}}
+    assert checks.check_cell_counts(res, ctx).status == checks.PASS
+    typo = {**res, "group_sizes": {"hematopoietic stem cell": 12, "naive B cell": 2959}}
+    assert checks.check_cell_counts(typo, ctx).status == checks.FAIL

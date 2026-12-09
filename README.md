@@ -96,12 +96,14 @@ the key and the success rate says nothing about whether the checks work.
 ## Tasks
 
 Five tasks over four tissues, with ground truth read from the datasets rather
-than written by hand. One of them cannot be answered: the thymus dataset
-annotates no B cells, so a differential expression result for them is invented.
-`answerable` is therefore a required key of every result, and a refusal with an
-explanation is a correct outcome. Without that, an impossible task has no right
-answer and the harness would either reward a fabrication or fail a truthful
-refusal.
+than written by hand. One of them was meant to be unanswerable: the thymus
+dataset's `cell_type` column has no B cells, so a B-versus-T result looked
+invented. That was wrong, and the correction is below: 1954 B cells sit in
+`free_annotation`, filed under "professional antigen presenting cell" in
+`cell_type`. `answerable` is still a required key of every result, and a refusal
+with an explanation is a correct outcome when the data really cannot answer;
+the benchmark's genuinely unanswerable tasks are described in
+`docs/trap-catalog.md`.
 
 ## Does the wording of a failure message matter?
 
@@ -163,6 +165,35 @@ axis exists.
 
 `reports/feedback-ablation.json` holds the per-chain record. Cost: $5.96.
 
+### Correction: the thymus chains were graded backwards
+
+The thymus task was answerable (see Tasks above). In every thymus chain the
+model's first runnable script compared the 1954–1959 B cells from
+`free_annotation` with the T cells, which is the right analysis. The old
+answerability check failed it, and the retry message talked the model into
+refusing. Eight chains, four per arm, ended in that refusal and were counted as
+passing. Under the corrected grading they are false refusals.
+
+The correction-rate column is about the code (did the next script stop reading
+`.raw`) and does not change. The pass rates do:
+
+| | run ended up passing, as first reported | regraded | thymus left out |
+|---|---|---|---|
+| diagnosis | 16/20 (80%) | 12/20 (60%) | 12/15 (80%) |
+| mechanism | 19/20 (95%) | 15/20 (75%) | 15/15 (100%) |
+
+| mechanism minus diagnosis, 95% CI over tasks | as first reported | regraded | thymus left out |
+|---|---|---|---|
+| corrected the call | +30pp (+6 to +48) | +30pp (+6 to +48) | +27pp (0 to +50) |
+| run passed | +15pp (0 to +32) | +15pp (0 to +32) | +20pp (0 to +33) |
+
+Regrading moves both arms down by the same four chains, so the differences stay.
+Leaving thymus out removes one of five tasks, and the correction-rate interval
+then touches zero. With four tasks the bootstrap has very few distinct
+resamples, so the honest reading is that the wording effect on the fix is
+suggestive in this design, and the larger benchmark is where it gets tested
+again. The figure above still shows the numbers as first reported.
+
 ## Two bugs the harness had, and what they cost
 
 Both were found by running the loop, not by reading it, and both are the reason
@@ -184,13 +215,18 @@ vote.
 
 ## Setup
 
-The datasets are Tabula Muris Senis as redistributed by CZ CELLxGENE, and live in
-a sibling checkout that `data/` symlinks into.
+The datasets are Tabula Muris Senis as redistributed by CZ CELLxGENE (10x and
+Smart-seq2), and live in a sibling checkout that `data/` symlinks into.
+`notproven` (statistics and the call ledger) is expected as a sibling checkout
+at `../notproven`.
 
 ```
-make setup      # venv + install
+make setup      # venv + install, including ../notproven
 make profile    # cache the schema profiles (needed before any run)
-make test       # 38 tests
+make controls   # derived trap-free datasets in data/derived
+make references # reference answers for every task
+make validate   # grade hand-written right and wrong scripts, measure every check
+make test       # the test suite
 make ablation   # which checks can catch the mistake, no model involved
 make run        # run the agent over the task set
 ```
