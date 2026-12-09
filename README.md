@@ -1,16 +1,216 @@
 # scrna-agent
 
-Natural language to a single-cell analysis that has been checked, with the
-checking measured against the mistakes it is supposed to catch.
+A benchmark of the silent errors made by agents that turn a natural-language
+question into a scanpy analysis, and of which automatic checks catch them.
 
-Ask it for the genes that separate B cells from T cells in a kidney dataset and
-it writes a scanpy script, runs it in a sandbox, inspects what came back, and
-hands the failures to the model to correct. The interesting part is not the code
-generation. It is that most of the ways this goes wrong do not raise an
-exception, and that most of the checks you would reach for to catch them do not
-work.
+A silent error is an analysis that runs, returns a plausible result, and reaches
+the wrong conclusion: a fold change computed on raw counts, cells treated as
+replicates when the unit is the mouse, a cell-type proportion that tracks how
+the cells were sorted rather than how old the mouse was. The agent writes a
+script, runs it in a sandbox, has its output checked, and retries on the
+failures. Every attempt is graded against a reference answer that the model
+never sees.
 
-## The mistake this is built around
+The full design, trap catalog, decisions and per-phase results are in
+[`docs/trap-catalog.md`](docs/trap-catalog.md) (in Chinese). This page is the
+summary.
+
+## Results at a glance
+
+- **Silent errors are common without hints and drop sharply with them.** On 30
+  held-out tasks, the first attempt is silently wrong in 60% of Haiku 5.5 runs,
+  25% of Sonnet 5.5 runs and 22% of Opus 5.5 runs. Listing the dataset's known
+  pitfalls in the prompt cuts this to 15–18%, and every one of those gaps
+  excludes zero.
+- **Checks frozen on the dev split catch every dev error and two thirds of the
+  held-out ones.** The checks a deployed agent could run catch 138 of 206
+  held-out silent errors, with 29 false alarms in 623 correct runs. Most of what
+  they miss are confounded comparisons that should have been refused.
+- **Saying what failed matters; saying what to do does not add much.** Among
+  retried runs, a message naming the failed check and its evidence ends correct
+  40 to 53 points more often than a bare "try again", in Opus, Sonnet and
+  Haiku 4.5. Adding an instruction on what to do does not measurably help.
+- **Letting the model explore the data first barely changes the rate.** With up
+  to three exploration scripts, Opus's first-attempt silent-error rate goes from
+  22% to 19% (−3pp, interval crosses zero). In 15 of the 21 errors left, its
+  explanation names the confound, and it answers anyway.
+
+## The benchmark
+
+**Data.** Five tissues from Tabula Muris Senis (kidney, liver, marrow,
+pancreas, thymus) as redistributed by CZ CELLxGENE, 10x and, for three of them,
+Smart-seq2 for the cross-platform tasks.
+
+**Tasks.** 49 core tasks in eight trap families, each with a reference answer
+computed from the data rather than written by hand:
+
+| family | trap | tasks |
+|---|---|---|
+| T1 | `rank_genes_groups` reads raw counts by default | 6 |
+| T2 | Ensembl IDs where gene symbols are expected | 5 |
+| T3 | the requested population lives in another annotation column, or at another granularity | 5 |
+| T4 | pseudoreplication: cells as replicates in a between-mouse comparison | 7 |
+| T5 | cell-type proportions confounded with FACS sorting | 6 |
+| T6 | covariate confounding: sex, age and mouse aliased with each other | 9 |
+| T7 | questions the data cannot answer | 7 |
+| T9 | merging 10x and Smart-seq2 from the same tissue | 4 |
+
+Sixteen **controls** ask the same question of a derived dataset with the trap
+removed (raw counts dropped, symbols mapped, the right labels written into
+`cell_type`), so an over-cautious agent shows up as a false refusal rather than
+as a win.
+
+**Grades.** `scagent/oracle.py` grades each attempt as correct, silent_wrong,
+contract_fail, correct_refusal, false_refusal or fabrication (answering a
+question the data cannot answer). The last three plus silent_wrong are what the
+benchmark calls silent errors when they come from a script that ran.
+
+**Split and freeze.** Tasks were split 19 dev / 30 held-out (seeded, by task,
+controls follow their parent). Check thresholds and oracle fixes were made on the
+dev split only, then frozen: `reports/split.json` holds the SHA-256 of
+`checks.py` and `oracle.py`, and `scripts/07_run_matrix.py` refuses to run
+held-out tasks if either has changed.
+
+**Statistics.** All intervals are 95% bootstrap intervals clustered by task
+(`notproven`), and differences are read with `Interval.verdict`: an interval
+that excludes zero, or one that crosses it.
+
+## Silent-error rates
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="reports/figures/silent-error-rates-dark.png">
+  <img src="reports/figures/silent-error-rates-light.png" alt="Dot-and-interval chart of first-attempt silent-error rate by model, with and without hints. Haiku 5.5 60 percent versus 18 percent, Sonnet 5.5 25 versus 18, Opus 5.5 22 versus 15. All three hints gaps exclude zero.">
+</picture>
+
+| held-out, frozen oracle | first attempt, no hints | with hints | after the retry loop, no hints | with hints | controls wrong, no hints / hints |
+|---|---|---|---|---|---|
+| Haiku 5.5 | 60% [46, 74] | 18% [7, 30] | 16% [5, 29] | 9% [2, 19] | 1/20, 3/20 |
+| Sonnet 5.5 | 25% [11, 41] | 18% [5, 32] | 15% [4, 28] | 9% [0, 21] | 3/20, 4/20 |
+| Opus 5.5 | 22% [8, 38] | 15% [4, 28] | 13% [3, 25] | 8% [0, 18] | 4/20, 3/20 |
+
+A few design traps carry the rate. Across both splits, Opus without hints makes
+no first-attempt errors on pseudoreplication (0 of 35 runs) and one on the
+unanswerable questions (1 of 35), but errs on half of the composition-and-sorting
+runs (15 of 30) and two fifths of the confounding runs (18 of 45).
+
+On the dev split the same models were wrong less often (Haiku 34%, Sonnet 16%,
+Opus 14% without hints). The held-out draw has more of the families where errors
+concentrate: composition and confounding are 10 of its 30 tasks, against 5 of
+the dev split's 19.
+
+## Which checks catch them
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="reports/figures/check-detection-dark.png">
+  <img src="reports/figures/check-detection-light.png" alt="Bar chart per check of the share of held-out silent errors caught and the share of correct runs falsely failed. Any deployable check catches 138 of 206 with 29 false alarms out of 623.">
+</picture>
+
+Each check sees every first attempt that ran. "Deployable" excludes
+`answerability`, which needs the reference answer and therefore stays out of the
+retry loop; it is reported because it shows how many errors are refusals the
+checks cannot see.
+
+- **Dev to held-out.** On the dev split the deployable checks caught all 62
+  silent errors. On held-out they catch 138 of 206 (core tasks and controls,
+  first attempts). Most of the gap is one kind of error the checks do not look
+  for: 43 of the 68 misses are answers to two confounded sex comparisons
+  (`pancreas-beta-sex`, `thymus-dn4-sex`) that the reference says cannot be
+  answered, because with two male mice in each, sex cannot be separated from mouse. No check
+  fires on a mouse-level model with too few mice. The next largest miss is 10
+  gene-fraction runs that analysed a different cell population from the
+  reference (964 curated HSCs against 3306 in `marrow-kit-fraction`, 2555 cells
+  against 2000 in `thymus-rag1-fraction`); no check compares the population
+  size with the data.
+- **The design checks do most of the work.** `replication_unit`, `sorting_signature`,
+  `composition_replication` and `pvalue_floor` catch most of what is caught, with
+  no false alarms. The checks the prototype started with (`logfc_magnitude`,
+  `pvalue_range`, `significant_fraction`) catch almost nothing here, because the
+  current models rarely make the raw-counts mistake.
+- **False alarms come from two frozen checks.** `cell_counts` (14) matches group
+  names literally, and fails runs that call the groups "alpha" and "beta";
+  `markers_present` (13) is the low-power check from the prototype. Both are
+  counted as they are rather than fixed after seeing held-out data.
+
+**Post-hoc sensitivity.** Three oracle amendments were found while reading
+held-out errors (a curated population name for one task, refusals on replication
+grounds for another, fold changes at the zero-expression floor). They live in
+`scagent/oracle_posthoc.py`, never replace the frozen grade, and are not
+themselves held-out evaluated. Under them the core rates barely move (Haiku
+60%/17%, Sonnet 23%/16%, Opus 22%/15%) and controls drop to 0–2 of 20.
+
+## Does the retry message matter?
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="reports/figures/feedback-arms-dark.png">
+  <img src="reports/figures/feedback-arms-light.png" alt="Three panels, Opus 5.5, Sonnet 5.5 and Haiku 4.5, showing the share of retried runs that end correct under three retry messages. A bare retry gives 18 to 31 percent; naming the failed check gives 71 to 72 percent; adding what to do or the mechanism gives 72 to 77 percent.">
+</picture>
+
+Three retry messages, on the 15 tasks where Opus or Sonnet had a loop-caught
+error in the main matrix, five replicates each. The arms share their first
+attempt through the call cache, so the comparison is exactly paired: only the
+retried runs carry information.
+
+| fixed among retried runs | retry only | diagnosis (the check's message) | + what to do |
+|---|---|---|---|
+| Opus 5.5, 32 runs | 31% | 72% | 72% |
+| Sonnet 5.5, 35 runs | 29% | 71% | 77% |
+
+- retry only − diagnosis: −41pp [−62, −13] for Opus, −43pp [−65, −19] for
+  Sonnet. Both exclude zero.
+- what to do − diagnosis: +0pp [−24, +21] and +6pp [−11, +26]. Both cross zero;
+  the extra sentence saves about 0.3 attempts but does not raise the share that
+  ends correct.
+
+**The Haiku 4.5 bridge.** The prototype's ablation (below) found that naming the
+mechanism, `use_raw=True`, made Haiku 4.5 fix the call every time, against 70%
+for the diagnosis. Rerun on the same five tasks with today's harness, the frozen
+`use_raw_static` check names the mechanism in both arms and both reach 100%. With
+that check taken out of the retry loop (`--drop-loop-check use_raw_static`), the
+contrast is back to one sentence: mechanism − diagnosis is +12pp [0, +29] for
+applying the fix, against +30pp [+6, +48] originally. Same direction, smaller,
+and no longer clear of zero. Diagnosis against a bare retry is −76pp [−89, −64].
+
+## Does exploring the data first help?
+
+A reviewer will ask whether writing one script blind overstates the error rate,
+when a real agent can look at the data first. In the exploration arm Opus may run
+up to three exploration scripts and read their output before committing to a
+final script, which then enters the same check-and-retry loop. 119 runs on the
+design and label tasks, paired with the main matrix by task and replicate.
+
+| Opus 5.5, core tasks | explore | one-shot | difference |
+|---|---|---|---|
+| first attempt silently wrong | 19% [8, 31] | 22% [10, 36] | −3pp [−8, +2] |
+| after the retry loop | 11% [4, 20] | 14% [5, 24] | −3pp [−10, +3] |
+
+Opus explored at most once in most runs (0 rounds in 46, 1 in 70, 2 in 3).
+Exploration did what it should: it found the sorted immune-enriched 24-month
+kidney sample, the two-mouse sex comparisons, the single mouse behind both liver
+zones. In 15 of the 21 remaining errors the explanation states that problem, and
+then reports a number with a caveat instead of refusing. On two liver-zonation
+controls it narrowed the analysis to one mouse and missed the reference, a
+defensible choice that the oracle grades as wrong.
+
+## Limitations
+
+- Tasks and reference answers are written by the author, from one atlas. The
+  controls and the frozen split guard against tuning to the test set, not against
+  a shared blind spot in how the tasks were posed.
+- `answerability` and the post-hoc amendments use the reference; neither is
+  something a deployed agent has.
+- The feedback ablation runs on tasks where the main matrix found loop-caught
+  errors, so its effect sizes describe retries on catchable errors, not errors in
+  general.
+- Each model sees one schema card per dataset and writes Python only; a tool
+  that inspects plots or asks the user is out of scope.
+
+## Where this started: one trap, five tasks
+
+The prototype measured one mistake, five tasks and one model (Haiku 4.5). Its
+findings are kept here as they were written; the benchmark above supersedes them
+where the two differ.
+
+### The mistake this is built around
 
 `scanpy`'s `rank_genes_groups` defaults to `use_raw=True`. On CELLxGENE-formatted
 data, `adata.X` holds log-normalized values and `adata.raw.X` holds raw counts,
@@ -33,7 +233,7 @@ and on marrow the significant-gene count inflates 2.3-fold.
 So the result *looks* right. The list of genes a reader would skim is correct,
 and every number beside it is not.
 
-## Which checks can actually catch it
+### Which checks can actually catch it
 
 Nine checks, put to three variants of the same analysis. The middle variant is
 the one that matters: raw counts, but with gene symbols mapped, so the
@@ -64,7 +264,7 @@ are reported, never retried on, and they cannot fail a run.
 
 Reproduce with `make ablation`. No model is involved.
 
-## How it works
+### How it works
 
 **`datasets.py`** profiles each dataset once into JSON, and every prompt is
 rendered from that rather than from the `.h5ad`. Prompts stay byte-identical
@@ -93,7 +293,7 @@ terms of what was observed in its own output, a fold change of 151 or a group
 size of 12, never the expected answer. Otherwise the loop becomes a search for
 the key and the success rate says nothing about whether the checks work.
 
-## Tasks
+### Tasks
 
 Five tasks over four tissues, with ground truth read from the datasets rather
 than written by hand. One of them was meant to be unanswerable: the thymus
@@ -105,7 +305,7 @@ with an explanation is a correct outcome when the data really cannot answer;
 the benchmark's genuinely unanswerable tasks are described in
 `docs/trap-catalog.md`.
 
-## Does the wording of a failure message matter?
+### Does the wording of a failure message matter?
 
 The loop's first version told the model its fold changes implied the test "was
 almost certainly run on raw counts rather than normalized values". True, and on
@@ -165,7 +365,7 @@ axis exists.
 
 `reports/feedback-ablation.json` holds the per-chain record. Cost: $5.96.
 
-### Correction: the thymus chains were graded backwards
+#### Correction: the thymus chains were graded backwards
 
 The thymus task was answerable (see Tasks above). In every thymus chain the
 model's first runnable script compared the 1954–1959 B cells from
@@ -194,7 +394,7 @@ resamples, so the honest reading is that the wording effect on the fix is
 suggestive in this design, and the larger benchmark is where it gets tested
 again. The figure above still shows the numbers as first reported.
 
-## Two bugs the harness had, and what they cost
+### Two bugs the harness had, and what they cost
 
 Both were found by running the loop, not by reading it, and both are the reason
 every attempt is recorded rather than just the final answer.
@@ -230,6 +430,23 @@ make test       # the test suite
 make ablation   # which checks can catch the mistake, no model involved
 make run        # run the agent over the task set
 ```
+
+The benchmark itself, in the order it was run (each script estimates its model
+calls with `--estimate` before running):
+
+```
+python scripts/08_freeze_split.py                       # dev / held-out split, threshold freeze
+python scripts/07_run_matrix.py --model opus --split heldout --replicates 4   # one arm of the main matrix
+python scripts/09_regrade.py [--posthoc] reports/runs/*.jsonl
+python scripts/10_summarize_matrix.py --split heldout [--posthoc]
+python scripts/12_summarize_ablation.py                 # feedback ablation
+python scripts/13_summarize_bridge.py [--noraw]         # Haiku 4.5 bridge
+python scripts/14_summarize_explore.py                  # exploration arm
+make figures
+```
+
+`reports/runs/*.jsonl` holds every attempt (code, check statuses, grade, usage)
+and `reports/ledger.jsonl` every model call.
 
 Model calls go through the Claude Code CLI in headless mode, which bills against
 a subscription rather than an API key. Responses are cached with the attempt

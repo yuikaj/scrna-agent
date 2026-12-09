@@ -137,6 +137,12 @@
    "ok_fail": 9,
    "ok_n": 460
   },
+  "ANY LOOP CHECK": {
+   "err_fail": 62,
+   "err_n": 62,
+   "ok_fail": 9,
+   "ok_n": 460
+  },
   "answerability": {
    "err_fail": 36,
    "err_n": 62,

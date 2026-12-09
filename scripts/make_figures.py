@@ -272,11 +272,179 @@ def figure_feedback_wording(t: dict, path: Path) -> None:
     plt.close(fig)
 
 
+# --------------------------------------------------------------------------
+# Benchmark figures (docs/trap-catalog.md §15–§17)
+# --------------------------------------------------------------------------
+
+MODEL_LABELS = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5"}
+
+
+def _interval(ax, lo, hi, point, y, colour, t):
+    ax.plot([lo, hi], [y, y], color=colour, linewidth=2, zorder=2,
+            solid_capstyle="round")
+    ax.plot([point], [y], "o", markersize=9, color=colour, zorder=3,
+            markeredgecolor=t["surface"], markeredgewidth=1.5)
+
+
+def figure_silent_error_rates(t: dict, path: Path) -> None:
+    data = _load("matrix-summary-heldout.json")
+    rates, gaps = data["rates"], data["hints_gap"]
+    models = ["haiku", "sonnet", "opus"]
+    series = [("nohints", "no hints", t["b"], 0.14), ("hints", "with hints", t["a"], -0.14)]
+
+    fig, ax = plt.subplots(figsize=(8.6, 3.6), dpi=200)
+    _style(fig, [ax], t)
+    for i, m in enumerate(models):
+        y = len(models) - 1 - i
+        for arm, _, colour, dy in series:
+            point, lo, hi = rates[f"{m}/{arm}"]["first"]
+            _interval(ax, lo, hi, point, y + dy, colour, t)
+            ax.text(hi + 0.012, y + dy, f"{point:.0%}", va="center", fontsize=9,
+                    color=t["ink2"])
+        g = gaps[m]
+        ax.text(0.80, y, f"{g[0] * 100:+.0f}pp\n[{g[1] * 100:+.0f}, {g[2] * 100:+.0f}]",
+                va="center", ha="left", fontsize=8.5, color=t["ink"])
+    ax.text(0.80, len(models) - 0.45, "hints minus\nno hints", ha="left",
+            va="bottom", fontsize=8.5, color=t["ink2"])
+    ax.set_yticks(range(len(models)))
+    ax.set_yticklabels([MODEL_LABELS[m] for m in reversed(models)], fontsize=10,
+                       color=t["ink"])
+    ax.set_xlim(0, 0.92)
+    ax.set_ylim(-0.6, len(models) - 0.1)
+    ax.set_xticks([0, 0.2, 0.4, 0.6])
+    ax.set_xticklabels(["0%", "20%", "40%", "60%"])
+    ax.xaxis.grid(True, color=t["grid"], linewidth=0.7, zorder=0)
+    ax.set_axisbelow(True)
+    handles = [plt.Line2D([], [], marker="o", linestyle="", markersize=8,
+                          color=c, label=lab) for _, lab, c, _ in series]
+    ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(0.86, 0.0),
+              frameon=False, fontsize=9, labelcolor=t["ink2"], handletextpad=0.4)
+    n = rates["opus/nohints"]["n_tasks"]
+    fig.suptitle("First-attempt silent-error rate on held-out tasks",
+                 x=0.012, ha="left", fontsize=13, color=t["ink"], y=0.975)
+    fig.text(0.012, 0.86,
+             f"{n} core tasks, 4 runs each per model and arm; 95% CI clustered by task. "
+             "Every hints gap excludes zero.",
+             ha="left", fontsize=9, color=t["ink2"])
+    fig.subplots_adjust(left=0.13, right=0.985, top=0.76, bottom=0.12)
+    fig.savefig(path, facecolor=t["surface"])
+    plt.close(fig)
+
+
+def figure_check_detection(t: dict, path: Path) -> None:
+    cells = _load("matrix-summary-heldout.json")["checks"]
+    rows = [k for k, c in cells.items() if c["err_fail"] or c["ok_fail"]]
+    rows.sort(key=lambda k: (k not in ("ANY CHECK", "ANY LOOP CHECK"),
+                             -cells[k]["err_fail"], cells[k]["ok_fail"]))
+    labels = {"ANY CHECK": "any check, incl. answerability",
+              "ANY LOOP CHECK": "any deployable check",
+              "answerability": "answerability (needs the reference)"}
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 5.4), dpi=200, sharey=True,
+                                   gridspec_kw={"width_ratios": [1.25, 1]})
+    _style(fig, [ax1, ax2], t)
+    h = 0.62
+    for i, k in enumerate(rows):
+        c = cells[k]
+        y = i
+        for ax, num, den, colour, span in ((ax1, c["err_fail"], c["err_n"], t["a"], 1.18),
+                                           (ax2, c["ok_fail"], c["ok_n"], t["b"], 0.12)):
+            r = num / den
+            if r > 0:
+                _rounded(ax, 0, y - h / 2, r, h, colour, 0.9, radius=0.008 * span)
+            ax.text(r + 0.012 * span, y, f"{num}/{den}", va="center", fontsize=8.5,
+                    color=t["ink2"])
+    ax1.set_yticks(range(len(rows)))
+    ax1.set_yticklabels([labels.get(k, k) for k in rows], fontsize=9.5,
+                        color=t["ink"])
+    for lab in ax1.get_yticklabels()[:2]:
+        lab.set_fontweight("bold")
+    ax1.set_ylim(len(rows) - 0.4, -0.6)
+    ax1.set_xlim(0, 1.18)
+    ax1.set_xticks([0, 0.5, 1])
+    ax1.set_xticklabels(["0%", "50%", "100%"])
+    ax2.set_xlim(0, 0.12)
+    ax2.set_xticks([0, 0.05, 0.10])
+    ax2.set_xticklabels(["0%", "5%", "10%"])
+    for ax in (ax1, ax2):
+        ax.xaxis.grid(True, color=t["grid"], linewidth=0.7, zorder=0)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0)
+    ax1.set_title("caught: share of silent errors it fails", fontsize=10,
+                  color=t["ink2"], loc="left", pad=8)
+    ax2.set_title("false alarm: share of correct runs it fails", fontsize=10,
+                  color=t["ink2"], loc="left", pad=8)
+    loop = cells["ANY LOOP CHECK"]
+    fig.suptitle(
+        f"Checks a deployed agent can run catch {loop['err_fail']} of "
+        f"{loop['err_n']} held-out silent errors",
+        x=0.012, ha="left", fontsize=13, color=t["ink"], y=0.98)
+    fig.text(0.012, 0.905,
+             "Thresholds frozen on the dev split, where the same checks caught every "
+             "error. First attempts, all models and arms pooled; frozen oracle.",
+             ha="left", fontsize=9, color=t["ink2"])
+    fig.subplots_adjust(left=0.30, right=0.985, top=0.83, bottom=0.07, wspace=0.08)
+    fig.savefig(path, facecolor=t["surface"])
+    plt.close(fig)
+
+
+def figure_feedback_arms(t: dict, path: Path) -> None:
+    v2 = _load("feedback-ablation-v2.json")["models"]
+    bridge = _load("feedback-bridge-haiku45-noraw.json")["fixed"]
+    panels = [
+        ("Opus 5.5", [(a, v2["opus"][a]["fixed"]) for a in
+                      ("retry_only", "diagnosis", "prescription")], v2["opus"]["n_runs"]),
+        ("Sonnet 5.5", [(a, v2["sonnet"][a]["fixed"]) for a in
+                        ("retry_only", "diagnosis", "prescription")], v2["sonnet"]["n_runs"]),
+        ("Haiku 4.5", [(a, bridge[a]["rate"]) for a in
+                                       ("retry_only", "diagnosis", "mechanism")],
+         bridge["diagnosis"]["n"]),
+    ]
+    names = {"retry_only": "retry only", "diagnosis": "diagnosis",
+             "prescription": "+ what to do", "mechanism": "+ mechanism"}
+
+    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.3), dpi=200, sharex=True)
+    _style(fig, list(axes), t)
+    for ax, (title, arms, n) in zip(axes, panels):
+        for i, (arm, (point, lo, hi)) in enumerate(arms):
+            y = len(arms) - 1 - i
+            colour = t["muted"] if arm == "retry_only" else t["a"]
+            _interval(ax, lo, hi, point, y, colour, t)
+            ax.text(point, y + 0.32, f"{point:.0%}", ha="center", fontsize=9,
+                    color=t["ink2"])
+        ax.set_yticks(range(len(arms)))
+        ax.set_yticklabels([names[a] for a, _ in reversed(arms)], fontsize=9.5,
+                           color=t["ink"])
+        ax.tick_params(axis="y", length=0)
+        ax.set_ylim(-0.5, len(arms) - 0.2)
+        ax.set_xlim(0, 1.02)
+        ax.set_xticks([0, 0.5, 1])
+        ax.set_xticklabels(["0%", "50%", "100%"])
+        ax.xaxis.grid(True, color=t["grid"], linewidth=0.7, zorder=0)
+        ax.set_axisbelow(True)
+        ax.set_title(f"{title}, {n} retried runs", fontsize=9.5, color=t["ink2"],
+                     loc="left", pad=8)
+    fig.suptitle("Share of retried runs that end correct, by what the retry message says",
+                 x=0.012, ha="left", fontsize=13, color=t["ink"], y=0.975)
+    fig.text(0.012, 0.885, va="top", s=
+             "Naming the failed check and its evidence beats a bare retry in every "
+             "model (intervals exclude zero); adding what to do does not measurably help.\n"
+             "Haiku 4.5 reruns the original five-task ablation with use_raw_static out of "
+             "the loop, so diagnosis and mechanism differ in one sentence.",
+             ha="left", fontsize=9, color=t["ink2"], linespacing=1.5)
+    fig.subplots_adjust(left=0.115, right=0.985, top=0.64, bottom=0.12, wspace=0.55)
+    fig.savefig(path, facecolor=t["surface"])
+    plt.close(fig)
+
+
 def main() -> int:
     FIGURES.mkdir(parents=True, exist_ok=True)
     for name, fn in [
         ("checks-power", figure_checks_power),
         ("feedback-wording", figure_feedback_wording),
+        ("silent-error-rates", figure_silent_error_rates),
+        ("check-detection", figure_check_detection),
+        ("feedback-arms", figure_feedback_arms),
     ]:
         for mode, theme in THEMES.items():
             path = FIGURES / f"{name}-{mode}.png"
