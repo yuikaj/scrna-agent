@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from notproven import ledger  # noqa: E402
 
-from scagent import agent, checks, datasets, llm, tasks  # noqa: E402
+from scagent import agent, checks, datasets, feedback_wording, llm, tasks  # noqa: E402
 
 REPORTS = datasets.ROOT / "reports"
 RUNS = REPORTS / "runs"
@@ -93,6 +93,8 @@ def arm_name(args) -> str:
     if args.explore:
         parts.append(f"explore{args.explore}")
     parts.append(f"fb-{args.feedback}" if args.max_attempts > 1 else "first-only")
+    if args.tag:
+        parts.append(args.tag)
     return "_".join(parts)
 
 
@@ -101,9 +103,15 @@ def main() -> int:
     ap.add_argument("--model", choices=sorted(MODELS), required=True)
     ap.add_argument("--hints", action="store_true")
     ap.add_argument("--explore", type=int, default=0, metavar="ROUNDS")
-    ap.add_argument("--feedback", choices=[checks.DIAGNOSIS, checks.MECHANISM],
+    ap.add_argument("--feedback",
+                    choices=sorted({checks.DIAGNOSIS, checks.MECHANISM,
+                                    *feedback_wording.STYLES}),
                     default=checks.DIAGNOSIS)
     ap.add_argument("--max-attempts", type=int, default=3)
+    ap.add_argument("--tag", default="",
+                    help="appended to the arm name, so a side experiment (e.g. the "
+                    "feedback ablation) writes its own file and never adds runs to "
+                    "the main matrix's")
     ap.add_argument("--replicates", type=int, default=1)
     ap.add_argument("--uniform", action="store_true",
                     help="ignore REPLICATE_CAP and run every task --replicates times")

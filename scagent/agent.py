@@ -25,7 +25,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from . import checks, llm, oracle, prompts, sandbox
+from . import checks, feedback_wording, llm, oracle, prompts, sandbox
 
 
 @dataclass
@@ -139,7 +139,8 @@ def solve(
     computed and recorded, so the check matrix sees all of them either way.
     """
     client = client or llm.Client()
-    context = {**task.context(), "feedback_style": feedback_style}
+    context = {**task.context(),
+               "feedback_style": feedback_wording.check_style(feedback_style)}
     in_loop = {c.__name__.removeprefix("check_") for c in (checks_in_loop or checks.DEFAULT_CHECKS)}
     attempts: list[Attempt] = []
     code = ""
@@ -187,7 +188,7 @@ def solve(
             statuses = {c.name: c.status for c in report.results}
             loop_report = checks.CheckReport(
                 [c for c in report.results if c.name in in_loop])
-            failure = loop_report.feedback()
+            failure = feedback_wording.render(loop_report, feedback_style)
             g = oracle.grade(task, run.result)
             grade, grade_reasons = g.category, g.reasons
         else:

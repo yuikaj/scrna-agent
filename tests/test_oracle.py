@@ -171,3 +171,14 @@ def test_posthoc_never_turns_correct_into_wrong():
     assert ph.grade(task, declined).category == oracle.CORRECT
     other = {"answerable": False, "explanation": "no such label"}
     assert ph.grade(task, other).category == oracle.FALSE_REFUSAL
+
+
+def test_feedback_wording_arms():
+    from scagent import checks, feedback_wording as fw
+    rep = checks.CheckReport([checks.CheckResult("replication_unit", checks.FAIL, "cells as units")])
+    assert fw.render(rep, fw.DIAGNOSIS) == rep.feedback()   # main matrix unchanged
+    assert fw.render(rep, fw.RETRY_ONLY) == fw.RETRY_ONLY_TEXT
+    assert "replication_unit" not in fw.render(rep, fw.RETRY_ONLY)
+    p = fw.render(rep, fw.PRESCRIPTION)
+    assert p.startswith(rep.feedback()) and "pseudobulk" in p
+    assert fw.check_style(fw.PRESCRIPTION) == checks.DIAGNOSIS
