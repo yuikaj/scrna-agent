@@ -30,13 +30,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from notproven.bootstrap import bootstrap_mean, bootstrap_paired_gap  # noqa: E402
 
-from scagent import datasets, oracle, tasks  # noqa: E402
+from scagent import checks, datasets, oracle, tasks  # noqa: E402
 
 RUNS = datasets.ROOT / "reports" / "runs"
 SPLIT = datasets.ROOT / "reports" / "split.json"
 MODELS = ("haiku", "sonnet", "opus")
 ARMS = {"nohints": "nohints_fb-diagnosis", "hints": "hints_fb-diagnosis"}
 SEED = 20261208
+LOOP = {c.__name__.removeprefix("check_") for c in checks.DEFAULT_CHECKS}
 
 
 def load(model: str, arm: str, ids: set) -> list[dict]:
@@ -133,6 +134,12 @@ def main() -> int:
                 c = cells["ANY CHECK"]
                 c["err_n" if err else "ok_n"] += 1
                 c["err_fail" if err else "ok_fail"] += "fail" in statuses.values()
+                # The checks a deployed agent could run: answerability needs the
+                # reference answer, so it is left out of this row.
+                c = cells["ANY LOOP CHECK"]
+                c["err_n" if err else "ok_n"] += 1
+                c["err_fail" if err else "ok_fail"] += any(
+                    v == "fail" for k, v in statuses.items() if k in LOOP)
                 for name, status in statuses.items():
                     c = cells[name]
                     c["err_n" if err else "ok_n"] += 1
