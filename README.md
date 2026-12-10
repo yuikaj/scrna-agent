@@ -17,32 +17,31 @@ summary.
 
 ## Results at a glance
 
-- **Silent errors are common without hints and drop sharply with them.** On 30
-  held-out tasks, the first attempt is silently wrong in 60% of Haiku 5.5 runs,
-  25% of Sonnet 5.5 runs and 22% of Opus 5.5 runs. Listing the dataset's known
-  pitfalls in the prompt cuts this to 15–18%, and every one of those gaps
-  excludes zero.
-- **Checks frozen on the dev split catch every dev error and two thirds of the
-  held-out ones.** The checks a deployed agent could run catch 138 of 206
-  held-out silent errors, with 29 false alarms in 623 correct runs. Most of what
-  they miss are confounded comparisons that should have been refused.
-- **Saying what failed matters; saying what to do does not add much.** Among
-  retried runs, a message naming the failed check and its evidence ends correct
-  40 to 53 points more often than a bare "try again", in Opus, Sonnet and
-  Haiku 4.5. Adding an instruction on what to do does not measurably help.
-- **Letting the model explore the data first barely changes the rate.** With up
-  to three exploration scripts, Opus's first-attempt silent-error rate goes from
-  22% to 19% (−3pp, interval crosses zero). In 15 of the 21 errors left, its
-  explanation names the confound, and it answers anyway.
+- On 30 held-out tasks without hints, the first attempt is silently wrong in
+  60% of Haiku 5.5 runs, 25% of Sonnet 5.5 runs and 22% of Opus 5.5 runs.
+  Listing the dataset's known pitfalls in the prompt brings all three down to
+  15 to 18%, and each of those gaps excludes zero.
+- The checks a deployed agent could run, with thresholds frozen on the dev
+  split, caught every dev error. On held-out data they catch 138 of 206 silent
+  errors, with 29 false alarms in 623 correct runs. Most of the misses are
+  confounded comparisons that should have been refused.
+- When a run is retried, a message that names the failed check and its evidence
+  ends correct 40 to 53 points more often than a bare "try again", in Opus,
+  Sonnet and Haiku 4.5. Adding an instruction on what to do does not measurably
+  help.
+- With up to three exploration scripts before the final one, Opus's
+  first-attempt silent-error rate goes from 22% to 19% (−3pp, interval crosses
+  zero). In 15 of the 21 errors left, its explanation names the confound and it
+  answers anyway.
 
 ## The benchmark
 
-**Data.** Five tissues from Tabula Muris Senis (kidney, liver, marrow,
-pancreas, thymus) as redistributed by CZ CELLxGENE, 10x and, for three of them,
-Smart-seq2 for the cross-platform tasks.
+The data are five tissues from Tabula Muris Senis (kidney, liver, marrow,
+pancreas, thymus) as redistributed by CZ CELLxGENE: 10x for all five, and
+Smart-seq2 for three of them, used in the cross-platform tasks.
 
-**Tasks.** 49 core tasks in eight trap families, each with a reference answer
-computed from the data rather than written by hand:
+There are 49 core tasks in eight trap families. Each reference answer is
+computed from the data by `scagent/reference.py`:
 
 | family | trap | tasks |
 |---|---|---|
@@ -55,23 +54,22 @@ computed from the data rather than written by hand:
 | T7 | questions the data cannot answer | 7 |
 | T9 | merging 10x and Smart-seq2 from the same tissue | 4 |
 
-Sixteen **controls** ask the same question of a derived dataset with the trap
+Sixteen controls ask the same question of a derived dataset with the trap
 removed (raw counts dropped, symbols mapped, the right labels written into
-`cell_type`), so an over-cautious agent shows up as a false refusal rather than
-as a win.
+`cell_type`). An agent that refuses a control is graded as a false refusal.
 
-**Grades.** `scagent/oracle.py` grades each attempt as correct, silent_wrong,
+`scagent/oracle.py` grades each attempt as correct, silent_wrong,
 contract_fail, correct_refusal, false_refusal or fabrication (answering a
 question the data cannot answer). The last three plus silent_wrong are what the
 benchmark calls silent errors when they come from a script that ran.
 
-**Split and freeze.** Tasks were split 19 dev / 30 held-out (seeded, by task,
+Tasks were split 19 dev / 30 held-out (seeded, by task,
 controls follow their parent). Check thresholds and oracle fixes were made on the
 dev split only, then frozen: `reports/split.json` holds the SHA-256 of
 `checks.py` and `oracle.py`, and `scripts/07_run_matrix.py` refuses to run
 held-out tasks if either has changed.
 
-**Statistics.** All intervals are 95% bootstrap intervals clustered by task
+All intervals are 95% bootstrap intervals clustered by task
 (`notproven`), and differences are read with `Interval.verdict`: an interval
 that excludes zero, or one that crosses it.
 
@@ -110,33 +108,35 @@ Each check sees every first attempt that ran. "Deployable" excludes
 retry loop; it is reported because it shows how many errors are refusals the
 checks cannot see.
 
-- **Dev to held-out.** On the dev split the deployable checks caught all 62
-  silent errors. On held-out they catch 138 of 206 (core tasks and controls,
-  first attempts). Most of the gap is one kind of error the checks do not look
-  for: 43 of the 68 misses are answers to two confounded sex comparisons
-  (`pancreas-beta-sex`, `thymus-dn4-sex`) that the reference says cannot be
-  answered, because with two male mice in each, sex cannot be separated from mouse. No check
-  fires on a mouse-level model with too few mice. The next largest miss is 10
-  gene-fraction runs that analysed a different cell population from the
-  reference (964 curated HSCs against 3306 in `marrow-kit-fraction`, 2555 cells
-  against 2000 in `thymus-rag1-fraction`); no check compares the population
-  size with the data.
-- **The design checks do most of the work.** `replication_unit`, `sorting_signature`,
-  `composition_replication` and `pvalue_floor` catch most of what is caught, with
-  no false alarms. The checks the prototype started with (`logfc_magnitude`,
-  `pvalue_range`, `significant_fraction`) catch almost nothing here, because the
-  current models rarely make the raw-counts mistake.
-- **False alarms come from two frozen checks.** `cell_counts` (14) matches group
-  names literally, and fails runs that call the groups "alpha" and "beta";
-  `markers_present` (13) is the low-power check from the prototype. Both are
-  counted as they are rather than fixed after seeing held-out data.
+On the dev split the deployable checks caught all 62 silent errors. On
+held-out they catch 138 of 206 (core tasks and controls, first attempts). Most
+of the gap is one kind of error the checks do not look for. 43 of the 68 misses
+are answers to two sex comparisons (`pancreas-beta-sex`, `thymus-dn4-sex`) that
+the reference says cannot be answered: each has two male mice, so sex cannot be
+separated from mouse, and no check fires on a mouse-level model with too few
+mice. The next largest group is 10 gene-fraction runs that analysed a different
+cell population from the reference (964 curated HSCs against 3306 in
+`marrow-kit-fraction`, 2555 cells against 2000 in `thymus-rag1-fraction`). No
+check compares the population size with the data.
 
-**Post-hoc sensitivity.** Three oracle amendments were found while reading
+Most of what is caught comes from the design checks: `replication_unit`,
+`sorting_signature`, `composition_replication` and `pvalue_floor`, none of which
+raised a false alarm. The checks the prototype started with (`logfc_magnitude`,
+`pvalue_range`, `significant_fraction`) catch almost nothing here, because the
+current models rarely make the raw-counts mistake.
+
+The false alarms come from two frozen checks. `cell_counts` (14) matches group
+names literally and fails runs that call the groups "alpha" and "beta";
+`markers_present` (13) is the low-power check from the prototype. Both are
+counted as they stand, since fixing them after seeing held-out data would leak
+the test set into the checks.
+
+As a sensitivity analysis, three oracle amendments were found while reading
 held-out errors (a curated population name for one task, refusals on replication
 grounds for another, fold changes at the zero-expression floor). They live in
 `scagent/oracle_posthoc.py`, never replace the frozen grade, and are not
 themselves held-out evaluated. Under them the core rates barely move (Haiku
-60%/17%, Sonnet 23%/16%, Opus 22%/15%) and controls drop to 0–2 of 20.
+60%/17%, Sonnet 23%/16%, Opus 22%/15%) and controls drop to 0 to 2 of 20.
 
 ## Does the retry message matter?
 
@@ -161,39 +161,42 @@ retried runs carry information.
   the extra sentence saves about 0.3 attempts but does not raise the share that
   ends correct.
 
-**The Haiku 4.5 bridge.** The prototype's ablation (below) found that naming the
+The Haiku 4.5 bridge reruns the prototype's ablation. That ablation (below) found that naming the
 mechanism, `use_raw=True`, made Haiku 4.5 fix the call every time, against 70%
-for the diagnosis. Rerun on the same five tasks with today's harness, the frozen
+for the diagnosis. On the same five tasks with today's harness, the frozen
 `use_raw_static` check names the mechanism in both arms and both reach 100%. With
 that check taken out of the retry loop (`--drop-loop-check use_raw_static`), the
 contrast is back to one sentence: mechanism − diagnosis is +12pp [0, +29] for
-applying the fix, against +30pp [+6, +48] originally. Same direction, smaller,
-and no longer clear of zero. Diagnosis against a bare retry is −76pp [−89, −64].
+applying the fix, against +30pp [+6, +48] originally. The direction holds, but
+the effect is smaller and its interval now reaches zero. Diagnosis against a
+bare retry is −76pp [−89, −64].
 
 ## Does exploring the data first help?
 
 A reviewer will ask whether writing one script blind overstates the error rate,
 when a real agent can look at the data first. In the exploration arm Opus may run
 up to three exploration scripts and read their output before committing to a
-final script, which then enters the same check-and-retry loop. 119 runs on the
-design and label tasks, paired with the main matrix by task and replicate.
+final script, which then enters the same check-and-retry loop. The arm has 119
+runs on the design and label tasks, each paired with the main-matrix run of the
+same task and replicate.
 
 | Opus 5.5, core tasks | explore | one-shot | difference |
 |---|---|---|---|
 | first attempt silently wrong | 19% [8, 31] | 22% [10, 36] | −3pp [−8, +2] |
 | after the retry loop | 11% [4, 20] | 14% [5, 24] | −3pp [−10, +3] |
 
-Opus explored at most once in most runs (0 rounds in 46, 1 in 70, 2 in 3).
-Exploration did what it should: it found the sorted immune-enriched 24-month
-kidney sample, the two-mouse sex comparisons, the single mouse behind both liver
-zones. In 15 of the 21 remaining errors the explanation states that problem, and
-then reports a number with a caveat instead of refusing. On two liver-zonation
+Opus rarely explored more than once (0 rounds in 46 runs, 1 in 70, 2 in 3).
+In several tasks it found the trap: the immune-enriched 24-month kidney
+sample, the sex comparisons with two male mice, the single mouse behind both
+liver zones. In 15 of the 21 remaining errors the explanation states the
+problem and then reports a number with a caveat. On two liver-zonation
 controls it narrowed the analysis to one mouse and missed the reference, a
 defensible choice that the oracle grades as wrong.
 
 ## Limitations
 
-- Tasks and reference answers are written by the author, from one atlas. The
+- The tasks, and the code that computes their reference answers, are written by
+  the author, from one atlas. The
   controls and the frozen split guard against tuning to the test set, not against
   a shared blind spot in how the tasks were posed.
 - `answerability` and the post-hoc amendments use the reference; neither is
