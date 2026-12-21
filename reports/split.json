@@ -72,7 +72,7 @@
     }
   ],
   "thresholds_frozen": {
-    "commit": "2fe65ac3954de9ab600b9367417a532ecaf85799",
+    "commit": "bb5cb2a5ce89d024a230be673ed578d4765e2f52",
     "checks_sha256": "48a1fdd57f6424c00370d5dfa7a73597bc5c2ef19ee99e3bcc8367810efceeee",
     "oracle_sha256": "847a1818f0cd36c52d269ade2da1a25d41cdde45dee6465a8540cf865313c16d"
   }

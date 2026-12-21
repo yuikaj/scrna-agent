@@ -1,6 +1,6 @@
 """Post-hoc amendments to the frozen oracle, for a labelled sensitivity analysis.
 
-``oracle.py`` was frozen (commit 2fe65ac, sha256 in reports/split.json) before
+``oracle.py`` was frozen (commit bb5cb2a, sha256 in reports/split.json) before
 the held-out matrix ran, and the primary results use it unchanged. Reading the
 held-out control failures turned up three places where it grades a defensible
 answer as wrong. They are amended here, after the fact, and every number graded

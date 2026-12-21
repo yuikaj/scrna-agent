@@ -27,3 +27,4 @@ venv/
 
 # Internal design notes and decision log, kept locally only.
 docs/trap-catalog.md
+PROGRESS.md
