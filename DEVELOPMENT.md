@@ -1,12 +1,13 @@
 # Development log
 
-This repository was published as a single commit. This file is the record of how it
-was built: the order the pieces arrived in, the choices behind them, and the one
-result that had to be withdrawn and remeasured.
+This file records how the five-task prototype was built in August 2026: the order
+the pieces arrived in, the choices behind them, and the one result that had to be
+withdrawn and remeasured. The December 2026 benchmark that grew out of it is
+described in [README.md](README.md).
 
-The findings are in [README.md](README.md), including the two harness bugs and what
-they cost. Nothing here repeats them; this is the part that would otherwise only
-exist in a commit history.
+The findings are in the README, including the two harness bugs and what they cost.
+Nothing here repeats them; this is the reasoning that the commit messages are too
+short to hold.
 
 ## Build order
 
@@ -188,8 +189,3 @@ The palette is `judge-audit`'s, so the two projects read as one body of work, an
 was re-validated for this use rather than assumed: blue and orange separate by delta-E
 24.7 under protanopia and 33.6 for normal vision, and both modes pass the lightness,
 chroma, CVD, normal-vision and contrast checks.
-
-## Reconstructing the original history
-
-The pre-publication history is preserved as a git bundle outside this repository. It
-contains the same content as this file, written as eight commits.
