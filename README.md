@@ -420,8 +420,8 @@ vote.
 
 The datasets are Tabula Muris Senis as redistributed by CZ CELLxGENE (10x and
 Smart-seq2), and live in a sibling checkout that `data/` symlinks into.
-`notproven` (statistics and the call ledger) is expected as a sibling checkout
-at `../notproven`.
+[`notproven`](https://github.com/yuikaj/notproven) (statistics and the call
+ledger) is expected as a sibling checkout at `../notproven`.
 
 ```
 make setup      # venv + install, including ../notproven
@@ -458,3 +458,11 @@ genuinely separate call.
 
 On Intel macOS, `numba` and `llvmlite` are pinned: the current releases ship no
 x86_64 wheels and building `llvmlite` from source fails.
+
+## License and data
+
+The code is released under the MIT License (see `LICENSE`). The datasets are
+Tabula Muris Senis (The Tabula Muris Consortium, Nature 2020) as distributed by
+CZ CELLxGENE under CC BY 4.0. They are not included in this repository;
+`data/schema/` holds only profiled metadata (column names, categories, counts)
+derived from them.
