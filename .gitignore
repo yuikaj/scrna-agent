@@ -24,3 +24,6 @@ data/*
 venv/
 .ipynb_checkpoints/
 *.egg-info/
+
+# Internal design notes and decision log, kept locally only.
+docs/trap-catalog.md

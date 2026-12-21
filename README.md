@@ -11,10 +11,6 @@ script, runs it in a sandbox, has its output checked, and retries on the
 failures. Every attempt is graded against a reference answer that the model
 never sees.
 
-The full design, trap catalog, decisions and per-phase results are in
-[`docs/trap-catalog.md`](docs/trap-catalog.md) (in Chinese). This page is the
-summary.
-
 ## Results at a glance
 
 - On 30 held-out tasks without hints, the first attempt is silently wrong in
@@ -305,8 +301,7 @@ invented. That was wrong, and the correction is below: 1954 B cells sit in
 `free_annotation`, filed under "professional antigen presenting cell" in
 `cell_type`. `answerable` is still a required key of every result, and a refusal
 with an explanation is a correct outcome when the data really cannot answer;
-the benchmark's genuinely unanswerable tasks are described in
-`docs/trap-catalog.md`.
+the benchmark's genuinely unanswerable tasks are family T7 in `scagent/tasks.py`.
 
 ### Does the wording of a failure message matter?
 

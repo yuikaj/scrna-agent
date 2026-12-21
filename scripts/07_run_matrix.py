@@ -51,7 +51,7 @@ MODELS = {
 }
 
 
-#: Replicate caps by family, decided from the dev pilot (docs/trap-catalog.md §11).
+#: Replicate caps by family, decided from the dev pilot.
 REPLICATE_CAP = {"T1": 2, "T2": 2, "T3": 2}
 
 

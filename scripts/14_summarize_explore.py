@@ -1,4 +1,4 @@
-"""Summarise the exploration arm against the one-shot main matrix (docs §18).
+"""Summarise the exploration arm against the one-shot main matrix.
 
 Each exploration run (Opus, no hints, ``--explore 3``) is paired with the run of
 the same task and replicate in ``opus__nohints_fb-diagnosis.jsonl``. Measures:

@@ -273,7 +273,7 @@ def figure_feedback_wording(t: dict, path: Path) -> None:
 
 
 # --------------------------------------------------------------------------
-# Benchmark figures (docs/trap-catalog.md §15–§17)
+# Benchmark figures
 # --------------------------------------------------------------------------
 
 MODEL_LABELS = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5"}

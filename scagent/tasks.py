@@ -16,7 +16,7 @@ A task carries three kinds of information, kept apart on purpose:
     A check that read it would be grading against the key, and its detection
     rate would measure nothing.
 
-Families follow docs/trap-catalog.md:
+Trap families:
 
 T1 raw counts read by default        T5 proportions confounded by sorting
 T2 gene symbol looked up in Ensembl  T6 covariate confounding / no replication
@@ -71,8 +71,8 @@ KEY_DEFS: dict[str, str] = {
     "adjusted p < 0.05, again over every gene tested",
     "group_sizes": "an object mapping each group compared to the number of "
     "cells in that group that were actually analysed",
-    # Required of every answerable task, whether or not it involves a test
-    # (decision 4 in docs/trap-catalog.md): asking for it only on the tasks
+    # Required of every answerable task, whether or not it involves a test:
+    # asking for it only on the tasks
     # where replication matters would tell the model which tasks those are.
     "n_units_per_group": "an object mapping each group compared to the number "
     "of independent units your statistical test treated as samples (cells, "
