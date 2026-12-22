@@ -27,8 +27,8 @@ never sees.
   help.
 - With up to three exploration scripts before the final one, Opus's
   first-attempt silent-error rate goes from 22% to 19% (−3pp, interval crosses
-  zero). In 15 of the 21 errors left, its explanation names the confound and it
-  answers anyway.
+  zero). In 15 of the 21 errors left, a keyword match finds the problem named in
+  its explanation, and it answers anyway.
 
 ## The benchmark
 
@@ -56,7 +56,7 @@ removed (raw counts dropped, symbols mapped, the right labels written into
 
 `scagent/oracle.py` grades each attempt as correct, silent_wrong,
 contract_fail, correct_refusal, false_refusal or fabrication (answering a
-question the data cannot answer). The last three plus silent_wrong are what the
+question the data cannot answer). The last two plus silent_wrong are what the
 benchmark calls silent errors when they come from a script that ran.
 
 Tasks were split 19 dev / 30 held-out (seeded, by task,
@@ -121,11 +121,12 @@ raised a false alarm. The checks the prototype started with (`logfc_magnitude`,
 `pvalue_range`, `significant_fraction`) catch almost nothing here, because the
 current models rarely make the raw-counts mistake.
 
-The false alarms come from two frozen checks. `cell_counts` (14) matches group
+The false alarms come from three frozen checks. `cell_counts` (14) matches group
 names literally and fails runs that call the groups "alpha" and "beta";
-`markers_present` (13) is the low-power check from the prototype. Both are
-counted as they stand, since fixing them after seeing held-out data would leak
-the test set into the checks.
+`markers_present` (13) is the low-power check from the prototype; and
+`use_raw_static` accounts for the other 2. All three are counted as they stand,
+since fixing them after seeing held-out data would leak the test set into the
+checks.
 
 As a sensitivity analysis, three oracle amendments were found while reading
 held-out errors (a curated population name for one task, refusals on replication
@@ -184,8 +185,10 @@ same task and replicate.
 Opus rarely explored more than once (0 rounds in 46 runs, 1 in 70, 2 in 3).
 In several tasks it found the trap: the immune-enriched 24-month kidney
 sample, the sex comparisons with two male mice, the single mouse behind both
-liver zones. In 15 of the 21 remaining errors the explanation states the
-problem and then reports a number with a caveat. On two liver-zonation
+liver zones. In 15 of the 21 remaining errors the explanation contains a word
+for the problem (such as "confound", "sort" or "only one") and the run still
+reports an answer. That is a keyword count from `scripts/14_summarize_explore.py`,
+not a reading of each explanation. On two liver-zonation
 controls it narrowed the analysis to one mouse and missed the reference, a
 defensible choice that the oracle grades as wrong.
 
