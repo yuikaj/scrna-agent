@@ -159,6 +159,12 @@ def test_health_and_steps_when_docker_is_down(serve):
     assert step(c, e, REFUSE).json()["reward"] == 1.0
 
 
+def test_a_missing_reference_is_a_clear_error(serve, monkeypatch, tmp_path):
+    c = serve()
+    monkeypatch.setattr("scagent.reference.CACHE_DIR", tmp_path)
+    assert error(c.post("/episodes", json={"task_id": DE})) == (503, "reference_missing")
+
+
 def test_a_server_error_does_not_quote_itself(serve):
     c = serve()
     e = start(c)

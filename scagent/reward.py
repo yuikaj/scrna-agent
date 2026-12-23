@@ -100,6 +100,19 @@ def verify_frozen() -> None:
                 f"scagent/{name}.py does not match the hash frozen in reports/split.json")
 
 
+class ReferenceMissing(RuntimeError):
+    """The operator has not built the reference this task is graded against."""
+
+
+def require_reference(task) -> None:
+    """Raise now rather than after the agent has done the work."""
+    path = _evidence_path(task) if task.spec.get("units_only") else \
+        reference._path(task.control_of or task.id)
+    if not path.exists():
+        raise ReferenceMissing(f"no reference for {task.control_of or task.id}; run "
+                               "scripts/env_build_references.py")
+
+
 def score(task, result) -> Score:
     """Grade one final answer. Never raises on anything the agent wrote."""
     oversized = _oversized(result)

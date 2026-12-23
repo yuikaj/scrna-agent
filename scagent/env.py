@@ -152,6 +152,7 @@ class ScAgentEnv:
         task_id = task_id or (options or {}).get("task_id") or self._rng.choice(
             sorted(self.catalog.dev))
         task = self.catalog.get(task_id, self.evaluation)
+        reward.require_reference(task)
         static = {
             "question": task.question,
             "schema_card": datasets.schema_cards(task.datasets, hints=self.hints),

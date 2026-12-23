@@ -132,6 +132,12 @@ def test_unusable_code_is_refused_without_a_step(catalog, code):
     assert e.steps == 0
 
 
+def test_a_missing_reference_is_reported_before_any_work(catalog, monkeypatch, tmp_path):
+    monkeypatch.setattr(reference, "CACHE_DIR", tmp_path)
+    with pytest.raises(reward.ReferenceMissing, match="env_build_references"):
+        make(catalog).reset(DE)
+
+
 def test_step_before_reset_is_an_error(catalog):
     with pytest.raises(env.EpisodeOver):
         make(catalog).step("x")
@@ -212,10 +218,11 @@ def test_the_reference_is_in_no_observation_and_no_info(catalog):
         assert gene in first[0]["schema_card"] or gene not in text
 
 
-def test_no_real_task_shows_its_spec_family_or_notes():
+def test_no_real_task_shows_its_spec_family_or_notes(monkeypatch):
     """Every benchmark task: what reset would return, against what only we may know."""
     from scagent import datasets
 
+    monkeypatch.setattr(reward, "require_reference", lambda task: None)
     c = env.Catalog.benchmark()
     e = env.ScAgentEnv(Stub(), catalog=c, evaluation=True)
     for task_id in e.task_ids():

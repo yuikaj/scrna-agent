@@ -31,6 +31,7 @@ from . import datasets
 from .env import (DEFAULT_MAX_STEPS, MAX_CODE_CHARS, Catalog, HeldOutError, OperatorLog,
                   ScAgentEnv)
 from .executor import DockerExecutor, ExecutorError
+from .reward import ReferenceMissing
 
 
 class ApiError(Exception):
@@ -194,6 +195,8 @@ def create_app(settings: Settings) -> FastAPI:
                 observation, info = env.reset(body.task_id)
             except KeyError as e:
                 raise ApiError(404, "unknown_task", f"no task {body.task_id!r}") from e
+            except ReferenceMissing as e:
+                raise ApiError(503, "reference_missing", str(e)) from e
             except HeldOutError as e:
                 raise ApiError(403, "held_out_task", str(e)) from e
             return Episode(env, observation, info)
