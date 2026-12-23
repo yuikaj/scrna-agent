@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # No datasets and no model calls: the environment tests build a small synthetic
+    # dataset, and the benchmark tests that need the real files skip.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the pinned packages
+        run: |
+          pip install --require-hashes --only-binary :all: -r docker/requirements-env.txt
+          pip install "pytest>=8,<10" "httpx>=0.27,<1"
+      - name: Build both images
+        run: |
+          docker build -f docker/Dockerfile --target runner -t scrna-agent-runner .
+          docker build -f docker/Dockerfile --target env -t scrna-agent-env .
+      - name: Tests, the reward-gaming ones included
+        env:
+          SCAGENT_REQUIRE_DOCKER: "1"
+        run: python -m pytest -q -rs
+      - name: One episode from inside the environment image
+        run: |
+          mkdir -p "$PWD/.runs/demo"
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$PWD/.runs/demo:/demo" -e SCAGENT_HOST_DATA_ROOT="$PWD/.runs/demo" \
+            scrna-agent-env python scripts/env_example.py --synthetic /demo

@@ -192,6 +192,38 @@ not a reading of each explanation. On two liver-zonation
 controls it narrowed the analysis to one mouse and missed the reference, a
 defensible choice that the oracle grades as wrong.
 
+## The tasks as an environment
+
+The tasks can also be run as an episodic environment, for evaluating an agent or as a
+reward signal. The agent gets a question and a description of the data, runs scripts in
+a container without network, and is graded once. This is an environment only: no model
+has been trained with it.
+
+```
+docker build -f docker/Dockerfile --target runner -t scrna-agent-runner .
+docker build -f docker/Dockerfile --target env -t scrna-agent-env .
+mkdir -p .runs/demo     # made-up data, so nothing to download
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/.runs/demo:/demo" \
+  -e SCAGENT_HOST_DATA_ROOT="$PWD/.runs/demo" \
+  scrna-agent-env python scripts/env_example.py --synthetic /demo
+```
+
+| final answer | reward |
+|---|---|
+| correct, or a correct refusal | +1 |
+| unusable, unsupported, crashed, or none given | 0 |
+| silently wrong, a false refusal, or a fabrication | −1 |
+
+The frozen oracle can be satisfied by an empty gene list, so the reward wraps it with
+checks that the evidence is there. That does not affect the results above: no published
+answer relied on it. Dev tasks are offered by default. Held-out tasks need an
+evaluation flag and never return a reward.
+
+Known limits: the reference answers are public in this repository, some answers can be
+guessed from general knowledge, 19 dev tasks is a small set, and containers are not a
+defence against a kernel exploit. [docs/environment.md](docs/environment.md) has the
+setup with the real data, the HTTP API, the reward in full and the threat model.
+
 ## Limitations
 
 - The tasks, and the code that computes their reference answers, are written by

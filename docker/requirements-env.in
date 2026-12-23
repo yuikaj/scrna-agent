@@ -1,0 +1,4 @@
+# The trusted side: the grader and the HTTP API, on top of the runner's packages.
+-r requirements-runner.in
+fastapi
+uvicorn

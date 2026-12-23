@@ -170,7 +170,7 @@ def _rss_mb(pid: int) -> float:
         return 0.0
 
 
-def _child_env(workdir: Path) -> dict[str, str]:
+def _child_env(workdir: Path, data_root: Path | str | None = None) -> dict[str, str]:
     """A minimal environment: enough to import scanpy, nothing project-specific."""
     return {
         "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
@@ -178,7 +178,7 @@ def _child_env(workdir: Path) -> dict[str, str]:
         "TMPDIR": str(workdir),
         "MPLBACKEND": "Agg",  # no window server access from a subprocess
         "PYTHONDONTWRITEBYTECODE": "1",
-        "SCAGENT_DATA_ROOT": str(ROOT / "data"),
+        "SCAGENT_DATA_ROOT": str(data_root or ROOT / "data"),
         # Thread pools sized to the machine, not to the container-less default,
         # so four parallel runs do not oversubscribe four cores.
         "OMP_NUM_THREADS": "2",
@@ -195,6 +195,7 @@ def run(
     mem_limit_gb: float = DEFAULT_MEM_LIMIT_GB,
     workdir: Path | str | None = None,
     keep_workdir: bool = True,
+    data_root: Path | str | None = None,
 ) -> ExecResult:
     """Execute ``code`` in an isolated working directory and collect what it wrote."""
     tmp_created = workdir is None
@@ -208,7 +209,7 @@ def run(
     proc = subprocess.Popen(
         [str(PYTHON), str(script)],
         cwd=str(workdir),
-        env=_child_env(workdir),
+        env=_child_env(workdir, data_root),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
