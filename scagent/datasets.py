@@ -25,6 +25,7 @@ and exists so the two prompting regimes can be compared.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -32,8 +33,10 @@ import anndata as ad
 
 #: Repo root, so callers get the same paths regardless of their working directory.
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data"
-SCHEMA_DIR = DATA_DIR / "schema"
+#: The environment image mounts the .h5ad files elsewhere and keeps the committed
+#: schema profiles in the repo, so only the first of these can be moved.
+DATA_DIR = Path(os.environ.get("SCAGENT_DATA_DIR") or ROOT / "data")
+SCHEMA_DIR = ROOT / "data" / "schema"
 
 
 @dataclass(frozen=True)
