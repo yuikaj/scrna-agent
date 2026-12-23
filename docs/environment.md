@@ -78,7 +78,8 @@ measures it, with thresholds set on dev answers:
 
 Answers with invented genes and the right number of mice pass the oracle alone every
 time on all eleven answerable age and sex tasks. None passed the wrapper in 300 tries
-per task. The published results use the oracle alone and are
+per task. On the other differential-expression tasks the wrapper let through 2 of 300
+on `marrow-hsc-vs-naive-b` and none elsewhere. The published results use the oracle alone and are
 unchanged. None of the published answers used either hole: all 857 differential-
 expression answers graded correct had complete gene lists.
 
