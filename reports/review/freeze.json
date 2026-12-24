@@ -1,0 +1,28 @@
+{
+ "sha256": {
+  "scagent/review_prompts/checklist.txt": "268f044ec7ff89fca4e8b2ac3cac00628c9a59f5cbf3e6098c725699f9eb6e1e",
+  "scagent/review_prompts/reason.txt": "319ad0b0c81d89ad02a58077a764840070791c898a1ecf6862f97e1380665260",
+  "scagent/review_prompts/reason_schema.json": "31f94343f987eedc877bb6a5a8d750af693168e6e294105dbb124d1ddef9fb27",
+  "scagent/review_prompts/reason_system.txt": "523cf8f577e3de2e4b30490636f6075ac648e361ee4e5198919c0cc42ec7d36c",
+  "scagent/review_prompts/review.txt": "5dfa64fa75e19c5c6f48b8838cabb1834af0465cf238bc2cf8596b2537281414",
+  "scagent/review_prompts/schema.json": "33eb2c36a52ecf0964ab0fcfee7e636ff5f9d5b9121cc4610d0c772ead9cbdab",
+  "scagent/review_prompts/system.txt": "8959e0dc091c7b84871fca75b1e06d0b2b6b16b5ff897546d9f952f16b7b6b61",
+  "scagent/review.py": "4f6397db231d359d9b9a97e82b53e62dc4429177869ad8f3dfbef1b11b4d5791",
+  "scagent/review_metrics.py": "fa849182c18ed3449266830db4b09690d9a5f3ac109acdd8b36ce17eb0d29ca9",
+  "scagent/prompts.py": "b11623c2e552fb5dda3058f192ef32fbfd7a32ae835d6c532e19a14ee9dd0460",
+  "scagent/tasks.py": "622fb011fc9db2b6fe152e958971fd78e348f912c3afd0a668f8aff9a8de1fee",
+  "scagent/datasets.py": "8bf3b1e3a118e12556b59139d520b6b3e212a65c03ca547724a4e56341f8185c",
+  "scripts/16_run_review.py": "e3d3e1d5b87241b67024eb3cdacbfbb33adc92271925f4e60169ffb443c738cc",
+  "scripts/17_score_review_reasons.py": "b8d5bf9d23437337477efe124b71ebab88cf5872094e69d527210a89149648a7",
+  "scripts/18_summarize_review.py": "f79e557180d61e5ce5957046c1b3eaf95a3f5f87731ce55d2cf77c674c276714",
+  "reports/review/sample-heldout.json": "5d07e05b1b9c9a3e0705da3cb7786be26f67b72ba07aa24704816b6f0fe2275b"
+ },
+ "plan_sha256": "e4ddc00c5c6c56dc4bfd5be09d944ccc9c3ec1b03451c42ac71b7aa15771b383",
+ "reviewers": {
+  "haiku": "claude-haiku-5-5",
+  "sonnet": "claude-sonnet-5-5",
+  "opus": "claude-opus-5-5"
+ },
+ "reason_judge": "claude-opus-5-6",
+ "effort": "high"
+}

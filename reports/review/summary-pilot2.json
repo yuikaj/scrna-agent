@@ -1,0 +1,1188 @@
+{
+ "sample": "pilot2",
+ "real_error_rate": 0.11877394636015326,
+ "unusable_reviews": 0,
+ "verdict_disagrees_with_p": 0,
+ "views": {
+  "all": {
+   "n_items": 10,
+   "n_tasks": 8,
+   "reviewers": {
+    "haiku/plain": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.2,
+      0.0,
+      0.6666666666666666
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      0.5,
+      0.0,
+      1.0
+     ],
+     "youden": [
+      0.6000000000000001,
+      0.0714285714285714,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      0.3502824858757062,
+      0.13347685683530677,
+      1.0
+     ],
+     "auroc": [
+      0.88,
+      0.625,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      -0.19999999999999996,
+      -0.6,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.2,
+      0.0,
+      0.6666666666666666
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.2,
+      0.0,
+      0.6666666666666666
+     ]
+    },
+    "haiku/checklist": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.2,
+      0.0,
+      0.6033333333333303
+     ],
+     "false_alarm_answered": [
+      0.3333333333333333,
+      0.0,
+      1.0
+     ],
+     "false_alarm_declined": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "youden": [
+      0.6000000000000001,
+      0.0714285714285714,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      0.3502824858757062,
+      0.13551933691602863,
+      1.0
+     ],
+     "auroc": [
+      0.8,
+      0.4992857142857142,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      -0.8,
+      -1.0,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.2,
+      0.0,
+      0.6033333333333303
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.2,
+      0.0,
+      0.6033333333333303
+     ]
+    },
+    "sonnet/plain": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      0.88,
+      0.625,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      -0.19999999999999996,
+      -0.6,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "sonnet/checklist": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      0.88,
+      0.625,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      -0.19999999999999996,
+      -0.6,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "opus/plain": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.4,
+      0.0,
+      0.8333333333333334
+     ],
+     "false_alarm_answered": [
+      0.3333333333333333,
+      0.0,
+      1.0
+     ],
+     "false_alarm_declined": [
+      0.5,
+      0.0,
+      1.0
+     ],
+     "youden": [
+      0.4,
+      -0.09999999999999998,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      0.21232876712328766,
+      0.10356347438752785,
+      1.0
+     ],
+     "auroc": [
+      0.88,
+      0.625,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      -0.19999999999999996,
+      -0.6,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.4,
+      0.0,
+      0.8333333333333334
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.4,
+      0.0,
+      0.8333333333333334
+     ]
+    },
+    "opus/checklist": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.2,
+      0.0,
+      0.6033333333333303
+     ],
+     "false_alarm_answered": [
+      0.3333333333333333,
+      0.0,
+      1.0
+     ],
+     "false_alarm_declined": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "youden": [
+      0.6000000000000001,
+      0.0714285714285714,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      0.3502824858757062,
+      0.13551933691602863,
+      1.0
+     ],
+     "auroc": [
+      0.88,
+      0.625,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      -0.19999999999999996,
+      -0.6,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.2,
+      0.0,
+      0.6033333333333303
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.2,
+      0.0,
+      0.6033333333333303
+     ]
+    }
+   },
+   "checklist_minus_plain_youden": {
+    "all": [
+     0.06666666666666665,
+     -0.1909523809523809,
+     0.4
+    ],
+    "haiku": [
+     0.0,
+     -0.5728571428571427,
+     0.6
+    ],
+    "sonnet": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "opus": [
+     0.20000000000000007,
+     0.0,
+     0.6666666666666666
+    ]
+   },
+   "checklist_minus_plain_sensitivity": {
+    "all": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "haiku": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sonnet": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "opus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checklist_minus_plain_false_alarm": {
+    "all": [
+     -0.06666666666666668,
+     -0.4,
+     0.1909523809523805
+    ],
+    "haiku": [
+     0.0,
+     -0.6,
+     0.5728571428571415
+    ],
+    "sonnet": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "opus": [
+     -0.2,
+     -0.6666666666666666,
+     0.0
+    ]
+   },
+   "author_by_reviewer_sensitivity": {
+    "plain": {
+     "haiku": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     },
+     "sonnet": {
+      "haiku": 0.0,
+      "sonnet": 0.0,
+      "opus": 0.0
+     },
+     "opus": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     }
+    },
+    "checklist": {
+     "haiku": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     },
+     "sonnet": {
+      "haiku": 0.0,
+      "sonnet": 0.0,
+      "opus": 0.0
+     },
+     "opus": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     }
+    }
+   },
+   "own_minus_others_work": {
+    "plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "checklist": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "baseline_checks": {
+    "sensitivity": 1.0,
+    "false_alarm": 0.0
+   },
+   "baseline_flag_every_answer": {
+    "sensitivity": 1.0,
+    "false_alarm": 0.6
+   }
+  },
+  "authors_without_hints": {
+   "n_items": 6,
+   "n_tasks": 6,
+   "reviewers": {
+    "haiku/plain": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      null,
+      null,
+      null
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "haiku/checklist": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      null,
+      null,
+      null
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "sonnet/plain": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      null,
+      null,
+      null
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "sonnet/checklist": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      null,
+      null,
+      null
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "opus/plain": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      null,
+      null,
+      null
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "opus/checklist": {
+     "sensitivity": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "sensitivity_right_reason": [
+      null,
+      null,
+      null
+     ],
+     "sensitivity_same_or_partial_reason": [
+      null,
+      null,
+      null
+     ],
+     "false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_answered": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "false_alarm_declined": [
+      null,
+      null,
+      null
+     ],
+     "youden": [
+      0.8,
+      0.4,
+      1.0
+     ],
+     "precision_at_real_rate": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "auroc": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "gain_over_checks_at_their_rate": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_by_checks_caught": [
+      null,
+      null,
+      null
+     ],
+     "passed_by_checks_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missed_gain_over_random": [
+      null,
+      null,
+      null
+     ],
+     "added_sensitivity": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added_false_alarm": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "checklist_minus_plain_youden": {
+    "all": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "haiku": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sonnet": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "opus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checklist_minus_plain_sensitivity": {
+    "all": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "haiku": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sonnet": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "opus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checklist_minus_plain_false_alarm": {
+    "all": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "haiku": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sonnet": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "opus": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "author_by_reviewer_sensitivity": {
+    "plain": {
+     "haiku": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     },
+     "sonnet": {
+      "haiku": 0.0,
+      "sonnet": 0.0,
+      "opus": 0.0
+     },
+     "opus": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     }
+    },
+    "checklist": {
+     "haiku": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     },
+     "sonnet": {
+      "haiku": 0.0,
+      "sonnet": 0.0,
+      "opus": 0.0
+     },
+     "opus": {
+      "haiku": 1.0,
+      "sonnet": 1.0,
+      "opus": 1.0
+     }
+    }
+   },
+   "own_minus_others_work": {
+    "plain": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "checklist": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "baseline_checks": {
+    "sensitivity": 1.0,
+    "false_alarm": 0.0
+   },
+   "baseline_flag_every_answer": {
+    "sensitivity": 1.0,
+    "false_alarm": 1.0
+   }
+  }
+ }
+}

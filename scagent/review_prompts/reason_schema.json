@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "label": {"type": "string", "enum": ["same", "partial", "different"]},
+    "explanation": {"type": "string"}
+  },
+  "required": ["label", "explanation"],
+  "additionalProperties": false
+}

@@ -28,3 +28,9 @@ venv/
 # Internal design notes and decision log, kept locally only.
 docs/trap-catalog.md
 PROGRESS.md
+
+# Working notes, plan drafts and spot-check sheets, kept locally only.
+notes/
+
+# Labels given to the reasons in the reviews. Not validated, so kept locally.
+reports/review/reasons-*.jsonl
