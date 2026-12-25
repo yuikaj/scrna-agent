@@ -1,0 +1,22 @@
+A data analysis is known to be wrong. A reviewer who did not know this said it was wrong and gave a reason. Decide whether the reviewer named the known error.
+
+<question>
+{question}
+</question>
+
+<known_error>
+{key}
+</known_error>
+
+<reviewer_reason>
+{reason}
+</reviewer_reason>
+
+Labels:
+- "same": the reason names the known error, or a direct statement of it in other words. Extra remarks do not matter.
+- "partial": the reason names part of the known error or a consequence of it, but misses what makes the answer wrong.
+- "different": the reason is about something else, even if that something else is a real flaw.
+
+If the known error is that the data cannot answer the question, "same" needs the flaw that makes it unanswerable, such as too few subjects or two variables that cannot be separated. A reason that only says cells were used as replicates, and implies that a better test would answer the question, is "partial".
+
+Give the label and one sentence of explanation.

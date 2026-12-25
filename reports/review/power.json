@@ -1,0 +1,58 @@
+{
+ "all errors, ICC 0.3": {
+  "errors": 206,
+  "tasks": 26,
+  "half_width": 0.13754741043847227,
+  "coverage": 0.905,
+  "detectable_paired_gap": 0.14
+ },
+ "all errors, ICC 0.6": {
+  "errors": 206,
+  "tasks": 26,
+  "half_width": 0.1926561253655649,
+  "coverage": 0.8975,
+  "detectable_paired_gap": 0.12
+ },
+ "all errors, without sex tasks, ICC 0.3": {
+  "errors": 157,
+  "tasks": 24,
+  "half_width": 0.14228845032377438,
+  "coverage": 0.905,
+  "detectable_paired_gap": 0.14
+ },
+ "all errors, without sex tasks, ICC 0.6": {
+  "errors": 157,
+  "tasks": 24,
+  "half_width": 0.1926912749648242,
+  "coverage": 0.925,
+  "detectable_paired_gap": 0.14
+ },
+ "missed by checks, ICC 0.3": {
+  "errors": 68,
+  "tasks": 9,
+  "half_width": 0.2065127345527786,
+  "coverage": 0.885,
+  "detectable_paired_gap": 0.25
+ },
+ "missed by checks, ICC 0.6": {
+  "errors": 68,
+  "tasks": 9,
+  "half_width": 0.27716781812245583,
+  "coverage": 0.8775,
+  "detectable_paired_gap": 0.25
+ },
+ "missed by checks, without sex tasks, ICC 0.3": {
+  "errors": 25,
+  "tasks": 7,
+  "half_width": 0.23274998860679041,
+  "coverage": 0.885,
+  "detectable_paired_gap": null
+ },
+ "missed by checks, without sex tasks, ICC 0.6": {
+  "errors": 25,
+  "tasks": 7,
+  "half_width": 0.28063678633057004,
+  "coverage": 0.87,
+  "detectable_paired_gap": null
+ }
+}

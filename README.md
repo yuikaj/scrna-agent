@@ -29,6 +29,10 @@ never sees.
   first-attempt silent-error rate goes from 22% to 19% (−3pp, interval crosses
   zero). In 15 of the 21 errors left, a keyword match finds the problem named in
   its explanation, and it answers anyway.
+- A Claude model that reads the script and its output catches 59 to 63% of the
+  silent errors and flags 6 to 20% of the correct runs. The deployable checks
+  catch 67% and flag 5%. Together with Sonnet 5.5 as reviewer they catch 88% and
+  flag 11%. A short checklist does not measurably help the reviewer.
 
 ## The benchmark
 
@@ -191,6 +195,53 @@ reports an answer. That is a keyword count from `scripts/14_summarize_explore.py
 not a reading of each explanation. On two liver-zonation
 controls it narrowed the analysis to one mouse and missed the reference, a
 defensible choice that the oracle grades as wrong.
+
+## Can a model review catch them?
+
+The checks look for known problems. A reviewer that reads the whole analysis might
+find others. In this experiment Haiku 5.5, Sonnet 5.5 and Opus 5.5 each reviewed the
+same 412 held-out first attempts: all 206 silent errors and 206 correct runs, sampled
+by task and author and weighted back to the 623. The reviewer saw the request without
+hints, the script and `result.json`, and said whether the main result was right or
+wrong. It could not run code or look at the data. Each analysis was reviewed once with
+and once without a nine-item checklist, 2,472 reviews in all. The prompts, sample and
+scoring code were frozen before the first held-out review
+(`reports/review/freeze.json`).
+
+| | silent errors caught | correct runs flagged | caught, of the 68 the checks miss | checks or reviewer: caught / flagged |
+|---|---|---|---|---|
+| deployable checks | 67% | 5% | 0 | |
+| Haiku 5.5 | 63% [51, 77] | 20% [11, 32] | 34 | 83% / 24% |
+| Sonnet 5.5 | 61% [47, 79] | 6% [2, 11] | 43 | 88% / 11% |
+| Opus 5.5 | 59% [41, 82] | 13% [5, 23] | 45 | 89% / 17% |
+| Haiku 5.5, checklist | 72% [56, 87] | 16% [9, 25] | 38 | 85% / 20% |
+| Sonnet 5.5, checklist | 63% [51, 78] | 5% [2, 10] | 41 | 87% / 10% |
+| Opus 5.5, checklist | 54% [38, 74] | 9% [3, 17] | 32 | 83% / 13% |
+
+- **A review adds to the checks and does not replace them.** At the checks' own
+  false-alarm rate no reviewer catches more than they do, although only the interval
+  for Haiku without the checklist excludes zero. Added to the checks, Sonnet without
+  the checklist catches 21 points more [8, 35] and flags 6 points more [2, 11].
+- **Part of that gain is uncertain.** 43 of the 68 misses are the two sex comparisons
+  that the reference says cannot be answered. Reviewers do not separate right from
+  wrong there. Over all reviews they flag 28% of the errors and 93% of the correct
+  refusals on `thymus-dn4-sex`, and 78% and 67% on `pancreas-beta-sex` (5 and 4 correct
+  runs). They disagree with the reference more than they detect errors. Without these two tasks Sonnet adds 13 points [3, 29].
+- **The checklist is not shown to help.** The primary comparison, errors caught minus
+  correct runs flagged averaged over the three reviewers, moves by +5 points [−3, +12].
+  By reviewer it is +13 [+2, +23] for Haiku, +3 [−8, +11] for Sonnet and −1 [−11, +11]
+  for Opus.
+- **No clear sign that a model is easier on its own work.** Own work minus others' work
+  is −2 points [−9, +4] in errors caught without the checklist. With it, the gap is −6
+  points and the interval [−15, 0] ends just below zero.
+
+"Caught" means that the verdict was "wrong", not that the reviewer named the real
+problem. Some flagged correct runs may have a real weakness that the reference does not
+grade.
+
+The errors sit in few tasks: 206 in 26, and the 68 misses in 9. That is why the
+intervals are wide. The reviewers belong to the same model family as the authors, gave
+one reply each, and may know the atlas or this repository.
 
 ## The tasks as an environment
 
@@ -475,11 +526,14 @@ python scripts/10_summarize_matrix.py --split heldout [--posthoc]
 python scripts/12_summarize_ablation.py                 # feedback ablation
 python scripts/13_summarize_bridge.py [--noraw]         # Haiku 4.5 bridge
 python scripts/14_summarize_explore.py                  # exploration arm
+python scripts/16_run_review.py --sample heldout        # model review of saved runs
+python scripts/18_summarize_review.py --sample heldout
 make figures
 ```
 
 `reports/runs/*.jsonl` holds every attempt (code, check statuses, grade, usage)
-and `reports/ledger.jsonl` every model call.
+and `reports/ledger.jsonl` every model call. `reports/review/` holds the same for the
+model reviews, two pilots on dev runs included.
 
 Model calls go through the Claude Code CLI in headless mode, which bills against
 a subscription rather than an API key. Responses are cached with the attempt

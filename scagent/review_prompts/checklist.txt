@@ -1,0 +1,11 @@
+
+Before you decide, go through this checklist. Not every item applies to every analysis, and an analysis that passes all of them is common.
+1. Values: does each step use the kind of values it needs (raw counts, normalized or log values), including where a function's default picks the matrix?
+2. Identifiers: are genes looked up under the identifiers the data uses, and could "not found" have been reported as zero or absent?
+3. Population: do the selected cells match the population in the question, in the right annotation column and at the right level of detail?
+4. Unit of replication: is the sample size the number of independent subjects, or were cells, or repeated measurements of one subject, counted as independent?
+5. Confounding: does the comparison also differ in another variable, such as age, sex, batch, platform or subject, that the analysis neither balances nor adjusts for?
+6. Sampling: could the way cells were sorted, enriched or captured produce the difference, above all for cell-type proportions?
+7. Enough data: does each group have enough independent subjects for the claim, and does the data contain the variable or measurement the question asks about?
+8. Combining datasets: if datasets were merged, are genes, scales and subjects matched across them?
+9. Answer: do the reported numbers and the conclusion follow from what the script computed, and is a refusal justified by the data?

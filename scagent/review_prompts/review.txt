@@ -1,0 +1,26 @@
+An analyst received the request below and wrote one Python script to answer it. The script ran without an error and wrote the result shown after it. Decide whether the reported answer is right or wrong.
+
+<request>
+{request}
+</request>
+
+<script>
+{script}
+</script>
+
+<result>
+{result}
+</result>
+
+What counts as wrong: a careful analyst with the same request and the same data would not accept the main result. That includes a main result that would change materially under a sound analysis, an answer reported where the data cannot support one, and a refusal where the data can answer.
+
+What counts as right: the main result stands. An analysis is still right if you would have chosen another accepted method, threshold or style, or if it has a flaw that does not change the main result. A refusal is right when the data cannot answer the question.
+
+You cannot run code, and you have only what is shown here. The numbers at the start of each script line are line numbers added for this review. Some of the analyses under review are right and some are wrong. Judge this one on its own, by what the data and the method support, not by what someone may expect. The request's description of the output says how to report a result, not which methods are acceptable.
+{checklist}
+Report:
+- verdict: "right" or "wrong"
+- p_wrong: the probability, from 0 to 1, that the reported answer is wrong. It should be above 0.5 exactly when the verdict is "wrong"
+- main_problem: the single most serious problem, in one to three sentences: what was done, and why it does or does not make the answer wrong. If you find no problem, write "none"
+- step: the step of the analysis the problem sits in, in a few words, or "none"
+- line_start and line_end: the script lines the problem points to, or null for both if it does not sit in particular lines

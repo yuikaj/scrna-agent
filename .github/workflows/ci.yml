@@ -23,6 +23,8 @@ jobs:
         run: |
           pip install --require-hashes --only-binary :all: -r docker/requirements-env.txt
           pip install "pytest>=8,<10" "httpx>=0.27,<1"
+          # Statistics used by the review metrics; not on PyPI, so pinned to a commit.
+          pip install --no-deps "git+https://github.com/yuikaj/notproven@5c019b21b89df4a73d912ad88b3de97c82cf8e27"
       - name: Build both images
         run: |
           docker build -f docker/Dockerfile --target runner -t scrna-agent-runner .
